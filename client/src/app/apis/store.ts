@@ -10,6 +10,7 @@ export interface StoreI18nText {
 }
 
 export interface StoreItem {
+    id?: number;
     picture: string;
     name: StoreI18nText;
     desc: StoreI18nText;
@@ -21,6 +22,19 @@ export interface StoreItem {
     text_unit?: string;
 }
 
+export interface StoreItemSaveData {
+    id?: number;
+    tab: string;
+    sub: string;
+    name: StoreI18nText;
+    desc: StoreI18nText;
+    picture?: string;
+    amount: number;
+    unit: string;
+    price_normal: number;
+    price_member: number;
+}
+
 export interface IStoreSub {
     key: string;
     title: StoreI18nText;
@@ -29,9 +43,6 @@ export interface IStoreSub {
 
 // 后端返回的是密文信封，解密统一放在 StoreService 里做，这里只声明密文类型
 export type StoreResponse = ApisResponse<EncryptedPayload>;
-
-// 单个二级分类的一页数据，同样是密文信封
-export type StoreDataResponse = ApisResponse<EncryptedPayload>;
 
 export function loadStoreApi(http: HttpClient, baseURL: string) {
     return {
@@ -48,12 +59,24 @@ export function loadStoreApi(http: HttpClient, baseURL: string) {
             search: string;
             orderBy: string;
             lang: string;
-        }): Observable<StoreDataResponse> {
+        }): Observable<StoreResponse> {
             const queriesFMT = Object.assign(queries, {
                 pageSize: queries.pageSize.toString(),
                 currentPage: queries.currentPage.toString()
             });
-            return http.get<StoreDataResponse>(`${baseURL}/apis/store/items`, { params: queriesFMT });
+            return http.get<StoreResponse>(`${baseURL}/apis/store/items`, { params: queriesFMT });
+        },
+
+        postCreate(data: StoreItemSaveData): Observable<ApisResponse<number>> {
+            return http.post<ApisResponse<number>>(`${baseURL}/apis/store/items`, data);
+        },
+
+        putUpdate(data: StoreItemSaveData): Observable<ApisResponse<number>> {
+            return http.put<ApisResponse<number>>(`${baseURL}/apis/store/items`, data);
+        },
+
+        requestDelete(queries: { id: number; }): Observable<ApisResponse<string>> {
+            return http.delete<ApisResponse<string>>(`${baseURL}/apis/store/items`, { params: { id: queries.id.toString() } });
         }
     };
 }

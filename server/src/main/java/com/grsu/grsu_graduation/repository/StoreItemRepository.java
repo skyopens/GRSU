@@ -6,18 +6,19 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 // name and price are inside the payload JSON, so json_extract is the only way to filter or sort on them.
 public interface StoreItemRepository extends JpaRepository<StoreItem, Long> {
-    String FILTER = " FROM store_item WHERE sub_id = :subId"
+    String FILTER = " FROM store_item WHERE sub_id = :subId AND is_deleted = FALSE"
         + " AND json_extract(payload, :namePath) LIKE :keyword ESCAPE '\\'";
 
-    @Query(
-        value = "SELECT *" + FILTER
-            + " ORDER BY sort_order ASC"
-            + " LIMIT :size OFFSET :offset",
-        nativeQuery = true
-    )
+    Optional<StoreItem> findByIdAndIsDeletedFalse(Long id);
+
+    // Deleted rows also occupy their old sort positions, so a replacement must not reuse them.
+    Optional<StoreItem> findTopBySubIdOrderBySortOrderDesc(Long subId);
+
+    @Query(value = "SELECT *" + FILTER + " ORDER BY sort_order ASC" + " LIMIT :size OFFSET :offset", nativeQuery = true)
     List<StoreItem> findPageDefault(
         @Param("subId") Long subId,
         @Param("namePath") String namePath,

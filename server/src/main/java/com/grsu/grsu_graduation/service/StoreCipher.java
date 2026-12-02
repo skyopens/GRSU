@@ -55,6 +55,27 @@ public class StoreCipher {
     }
 
     /**
+     * Picture bytes -> [12-byte IV][ciphertext and 16-byte GCM tag], the raw layout protect.cjs writes.
+     * The text method above returns a base64 envelope, so uploaded pictures need this separate one.
+     */
+    public byte[] encryptBytes(byte[] plain) {
+        byte[] iv = new byte[IV_LEN];
+        random.nextBytes(iv);
+
+        try {
+            Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+            cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, iv));
+            byte[] body = cipher.doFinal(plain);
+            byte[] result = new byte[iv.length + body.length];
+            System.arraycopy(iv, 0, result, 0, iv.length);
+            System.arraycopy(body, 0, result, iv.length, body.length);
+            return result;
+        } catch (GeneralSecurityException ex) {
+            throw new IllegalStateException("商城图片加密失败", ex);
+        }
+    }
+
+    /**
      * Original relative path -> hashed name. Same rule as hashName in protect.cjs:
      * the input is salt + "store/" + relative path, take the first 16 hex chars of sha256, keep the extension.
      * For example pet/skill/1.png -> pet/skill/ee6eded97ca6165b.png

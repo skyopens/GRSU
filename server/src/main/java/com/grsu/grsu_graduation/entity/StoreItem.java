@@ -31,6 +31,9 @@ public class StoreItem {
     @Column(name = "payload", nullable = false, columnDefinition = "TEXT")
     private String payload;
 
+    @Column(name = "is_deleted", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean isDeleted = false;
+
     public StoreItem() {
     }
 
@@ -44,24 +47,12 @@ public class StoreItem {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public Long getSubId() {
         return subId;
     }
 
-    public void setSubId(Long subId) {
-        this.subId = subId;
-    }
-
     public Integer getSortOrder() {
         return sortOrder;
-    }
-
-    public void setSortOrder(Integer sortOrder) {
-        this.sortOrder = sortOrder;
     }
 
     public String getPayload() {
@@ -70,5 +61,9 @@ public class StoreItem {
 
     public void setPayload(String payload) {
         this.payload = payload;
+    }
+
+    public void setIsDeleted(Boolean isDeleted) {
+        this.isDeleted = isDeleted;
     }
 }

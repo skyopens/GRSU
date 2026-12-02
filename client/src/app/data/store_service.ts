@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import { Observable, from, of } from 'rxjs';
+import { EMPTY, Observable, from, throwError } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
-import { ApiService, IPage } from './api_service';
-import { IStoreSub, StoreItem } from '../apis/store';
+import { ApiService, ApisResponse, IPage } from './api_service';
+import { IStoreSub, StoreItem, StoreItemSaveData } from '../apis/store';
 
 // 运行时解密：AES-256-GCM，密钥由 environment.storeKey 经 SHA-256 派生。
 // 密文由 tool/protect.cjs 生成，放在 src/resources/data_store/，不提交仓库。
@@ -73,6 +73,44 @@ export class StoreService {
 
     constructor(private api: ApiService) { }
 
+    // 当前是否连了后端；页面用它决定显不显示新增 / 编辑按钮。
+    // Whether a backend is configured; the page uses it to decide if the edit controls appear.
+    hasBackend(): boolean {
+        return environment.hasBackend;
+    }
+
+    // 写操作只在后端模式开放，静态密文模式不伪装保存成功。
+    // Writes require the backend; static ciphertext mode never pretends to persist changes.
+    createItem(data: StoreItemSaveData): Observable<ApisResponse<number>> {
+        let result: Observable<ApisResponse<number>>;
+        if (environment.hasBackend) {
+            result = this.api.store.postCreate(data);
+        } else {
+            result = throwError(new Error('Store writes require the backend.'));
+        }
+        return result;
+    }
+
+    updateItem(data: StoreItemSaveData): Observable<ApisResponse<number>> {
+        let result: Observable<ApisResponse<number>>;
+        if (environment.hasBackend) {
+            result = this.api.store.putUpdate(data);
+        } else {
+            result = throwError(new Error('Store writes require the backend.'));
+        }
+        return result;
+    }
+
+    deleteItem(queries: { id: number; }): Observable<ApisResponse<string>> {
+        let result: Observable<ApisResponse<string>>;
+        if (environment.hasBackend) {
+            result = this.api.store.requestDelete(queries);
+        } else {
+            result = throwError(new Error('Store writes require the backend.'));
+        }
+        return result;
+    }
+
     getSubs(queries: { tab: string; }): Observable<IStoreSub[]> {
         let result: Observable<IStoreSub[]>;
 
@@ -84,7 +122,7 @@ export class StoreService {
                 }),
                 catchError((err) => {
                     console.error('商城分类加载失败', err);
-                    return of<IStoreSub[]>([]);
+                    return EMPTY;
                 })
             );
         } else {
@@ -120,7 +158,7 @@ export class StoreService {
                 }),
                 catchError((err) => {
                     console.error('商城道具加载失败', err);
-                    return of<IPage<StoreItem>>({ items: [], total: 0 });
+                    return EMPTY;
                 })
             );
         } else {
@@ -151,26 +189,25 @@ export class StoreService {
     // 名称用码点序比较，和后端 SQLite 的 BINARY 排序一致；不用 localeCompare，
     // 那个对中文是拼音序，会让两个模式的第一页装不同的东西。
     private sortItems(items: StoreItem[], orderBy: string, lang: string): StoreItem[] {
-        const result = items.slice(); // copy data
         switch (orderBy) {
             case 'name':
-                result.sort((a, b) => {
+                items.sort((a, b) => {
                     return this.compareText(a.name[lang], b.name[lang]);
                 });
                 break;
             case 'price_asc':
-                result.sort((a, b) => {
+                items.sort((a, b) => {
                     return a.price_normal - b.price_normal;
                 });
                 break;
             case 'price_desc':
-                result.sort((a, b) => {
+                items.sort((a, b) => {
                     return b.price_normal - a.price_normal;
                 });
                 break;
         }
 
-        return result;
+        return items;
     }
 
     private compareText(left: string, right: string): number {
@@ -195,11 +232,26 @@ export class StoreService {
             this.picture_cache[rel_path] = fetch(PICTURE_PREFIX + rel_path).then((res) => {
                 return res.arrayBuffer().then((buffer) => {
                     return decryptPicture(buffer).then((bytes) => {
-                        return new Blob([bytes], { type: 'image/png' });
+                        return new Blob([bytes], { type: this.pictureType(rel_path) });
                     });
                 });
             });
         }
         return this.picture_cache[rel_path];
+    }
+
+    // Blob 类型跟随扩展名，保证新增的非 PNG 图片也能被浏览器正确解码。
+    // Match the Blob MIME type to the extension so newly uploaded non-PNG images decode correctly.
+    private pictureType(rel_path: string): string {
+        let result = 'image/png';
+        const extension = rel_path.toLowerCase().split('.').pop();
+        if (extension === 'jpg' || extension === 'jpeg') {
+            result = 'image/jpeg';
+        } else if (extension === 'webp') {
+            result = 'image/webp';
+        } else if (extension === 'gif') {
+            result = 'image/gif';
+        }
+        return result;
     }
 }
