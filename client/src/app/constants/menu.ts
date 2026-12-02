@@ -57,11 +57,12 @@ const data: IMenuItem[] = [{
     icon: 'iconsminds-video-tripod',
     label: 'menu.clip',
     to: `${adminRoot}/clip`,
-}, {
-    icon: 'iconsminds-library',
-    label: 'menu.todo',
-    to: `${adminRoot}/todo`,
-}
+},
+    // {
+    //     icon: 'iconsminds-library',
+    //     label: 'menu.todo',
+    //     to: `${adminRoot}/todo`,
+    // }
     // {
     //     icon: 'iconsminds-bucket',
     //     label: 'menu.blank-page',

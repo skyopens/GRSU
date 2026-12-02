@@ -14,6 +14,8 @@ import { ModalModule } from 'ngx-bootstrap/modal';
 
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ApiInterceptor } from './data/api_interceptor';
+import { SimpleNotificationsModule } from 'angular2-notifications';
+import { CommonLoadingComponent } from './components/common_loading/common_loading.component';
 
 @NgModule({
     imports: [
@@ -25,10 +27,12 @@ import { ApiInterceptor } from './data/api_interceptor';
         TranslateModule.forRoot(),
         ModalModule.forRoot(),
         HttpClientModule,
-        AngularFireModule.initializeApp(environment.firebase)
+        AngularFireModule.initializeApp(environment.firebase),
+        SimpleNotificationsModule.forRoot()
     ],
     declarations: [
-        AppComponent
+        AppComponent,
+        CommonLoadingComponent
     ],
     providers: [{
         provide: HTTP_INTERCEPTORS,

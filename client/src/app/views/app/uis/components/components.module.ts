@@ -31,7 +31,6 @@ import { YaCoreModule } from 'yamapng';
 import { YamapngModule } from 'yamapng';
 import { PaginationComponent } from './pagination/pagination.component';
 import { SortablejsModule } from 'ngx-sortablejs';
-import { SimpleNotificationsModule } from 'angular2-notifications';
 import { ComponentsStateButtonModule } from 'src/app/components/state-button/components.state-button.module';
 import { BootstrapModule } from 'src/app/components/bootstrap/bootstrap.module';
 import { UiCardsContainersModule } from 'src/app/containers/ui/cards/ui.cards.containers.module';
@@ -78,7 +77,6 @@ import { LayoutContainersModule } from 'src/app/containers/layout/layout.contain
         YamapngModule,
         YaCoreModule.forRoot({ apiKey: '658f67a2-fd77-42e9-b99e-2bd48c4ccad4' }),
         SortablejsModule,
-        SimpleNotificationsModule.forRoot(),
         LayoutContainersModule,
         ComponentsStateButtonModule,
         BootstrapModule
