@@ -1,10 +1,8 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { SidebarService, ISidebar } from '../sidebar/sidebar.service';
-import { Router } from '@angular/router';
 import { LangService, Language } from 'src/app/shared/lang_service';
 import { AuthService } from 'src/app/shared/auth_service';
-import { environment } from 'src/environments/environment';
 import { getThemeColor, setThemeColor } from 'src/app/utils/util';
 
 @Component({
@@ -12,10 +10,10 @@ import { getThemeColor, setThemeColor } from 'src/app/utils/util';
     templateUrl: './topnav.component.html',
 })
 export class TopnavComponent implements OnInit, OnDestroy {
-    adminRoot = environment.adminRoot;
     sidebar: ISidebar;
     subscription: Subscription;
-    displayName = 'Sarah Cortney';
+    userName = '';
+    isLoggedIn = false;
     languages: Language[];
     currentLanguage: string;
     isSingleLang;
@@ -25,7 +23,6 @@ export class TopnavComponent implements OnInit, OnDestroy {
     constructor(
         private sidebarService: SidebarService,
         private authService: AuthService,
-        private router: Router,
         private langService: LangService
     ) {
         this.languages = this.langService.supportedLanguages;
@@ -69,11 +66,13 @@ export class TopnavComponent implements OnInit, OnDestroy {
         this.currentLanguage = this.langService.languageShorthand;
     }
 
-    async ngOnInit(): Promise<void> {
-        if (await this.authService.getUser()) {
-            this.displayName = await this.authService.getUser().then((user) => {
-                return user.displayName;
-            });
+    ngOnInit(): void {
+        // 顶栏登录态：本地有会话就显示账户名，否则显示 Login 入口
+        // Topnav login state: show the account name when a local session exists, otherwise the Login link.
+        this.isLoggedIn = this.authService.isLoggedIn();
+        const info = this.authService.getInfo();
+        if (this.isLoggedIn && info) {
+            this.userName = info.displayName || 'Admin';
         }
         this.subscription = this.sidebarService.getSidebar().subscribe(
             (res) => {
@@ -89,11 +88,7 @@ export class TopnavComponent implements OnInit, OnDestroy {
         this.subscription.unsubscribe();
     }
 
-    menuButtonClick = (
-        e: { stopPropagation: () => void },
-        menuClickCount: number,
-        containerClassnames: string
-    ) => {
+    menuButtonClick = (e: { stopPropagation: () => void }, menuClickCount: number, containerClassnames: string) => {
         if (e) {
             e.stopPropagation();
         }
@@ -122,8 +117,10 @@ export class TopnavComponent implements OnInit, OnDestroy {
     }
 
     onSignOut(): void {
-        this.authService.signOut().subscribe(() => {
-            this.router.navigate([this.adminRoot]);
+        this.authService.logout().subscribe(() => {
+            // 登出后直接刷新：顶栏与各组件状态全部回到访客形态，不做路由跳转
+            // Reload after logout so every component returns to the visitor state; no navigation.
+            window.location.reload();
         });
     }
 }

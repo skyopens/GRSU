@@ -1,6 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { NotificationsService, NotificationType } from 'angular2-notifications';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/auth_service';
 import { environment } from 'src/environments/environment';
@@ -11,26 +10,25 @@ import { environment } from 'src/environments/environment';
 })
 export class LoginComponent {
     @ViewChild('loginForm') loginForm: NgForm;
-    emailModel = 'demo@vien.com';
-    passwordModel = 'demovien1122';
+    usernameModel = '';
+    passwordModel = '';
 
     buttonDisabled = false;
     buttonState = '';
 
-    constructor(private authService: AuthService, private notifications: NotificationsService, private router: Router) { }
-
+    constructor(private authService: AuthService, private router: Router) { }
 
     onSubmit(): void {
         if (this.loginForm.valid && !this.buttonDisabled) {
             this.buttonDisabled = true;
             this.buttonState = 'show-spinner';
-            this.authService.signIn(this.loginForm.value).then(user => {
+            // 后端校验用户名密码，成功存 token 并进入档案站；失败由全局拦截器统一提示
+            // The backend checks the credentials; on success the token is stored and the portal opens.
+            this.authService.login({ username: this.usernameModel, password: this.passwordModel }).subscribe(() => {
                 this.router.navigate([environment.adminRoot]);
-            }).catch((error) => {
+            }, () => {
                 this.buttonDisabled = false;
                 this.buttonState = '';
-                this.notifications.create('Error', error.message,
-                    NotificationType.Bare, { theClass: 'outline primary', timeOut: 6000, showProgressBar: false });
             });
         }
     }

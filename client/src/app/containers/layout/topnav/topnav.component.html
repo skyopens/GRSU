@@ -24,7 +24,7 @@
         </a>
     </div>
 
-    <!-- <a class="navbar-logo" [routerLink]="adminRoot">
+    <!-- <a class="navbar-logo">
         <span class="logo d-none d-xs-block"></span>
         <span class="logo-mobile d-block d-xs-none"></span>
     </a> -->
@@ -59,31 +59,28 @@
                 </div>
             </div>
 
-            <button class="header-icon btn btn-empty d-none d-sm-inline-block align-middle" type="button" id="fullScreenButton"
-                (click)="fullScreenClick()">
+            <button class="header-icon btn btn-empty d-none d-sm-inline-block align-middle" type="button" id="fullScreenButton" (click)="fullScreenClick()">
                 <i *ngIf="!isFullScreen" class="simple-icon-size-fullscreen"></i>
                 <i *ngIf="isFullScreen" class="simple-icon-size-actual"></i>
             </button>
 
         </div>
 
-        <div class="user d-inline-block" dropdown>
-            <button class="btn btn-empty p-0" type="button" dropdownToggle>
-                <span class="name">{{displayName}}</span>
+        <div class="user d-inline-block" dropdown *ngIf="isLoggedIn">
+            <button class="btn btn-empty p-0" type="button" dropdownToggle style="color:inherit;">
+                <span class="name" style="color:inherit;">{{ userName }}</span>
                 <span>
-                    <img alt="Profile Picture" src="/assets/img/profiles/l-1.jpg" />
+                    <img alt="Profile Picture" src="/assets/img/profiles/l-6.jpg" />
                 </span>
             </button>
 
             <div class="dropdown-menu dropdown-menu-right mt-3" *dropdownMenu role="menu">
-                <a class="dropdown-item c-pointer">Account</a>
-                <a class="dropdown-item c-pointer">Features</a>
-                <a class="dropdown-item c-pointer">History</a>
-                <a class="dropdown-item c-pointer">Support</a>
-                <li class="divider dropdown-divider"></li>
-                <a class="dropdown-item c-pointer" (click)="onSignOut()">Sign out</a>
+                <a class="dropdown-item c-pointer" (click)="onSignOut()">{{ 'user.sign-out' | translate }}</a>
             </div>
         </div>
-
+        <div *ngIf="!isLoggedIn" class="user post-icon d-inline-block c-pointer" style="color:inherit;" routerLink="/user/login">
+            <i class="simple-icon-login mr-1" style="font-size:.94rem;"></i>
+            <span style="padding-top:0;">{{ 'user.login' | translate }}</span>
+        </div>
     </div>
 </nav>
