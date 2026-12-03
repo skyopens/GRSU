@@ -47,6 +47,8 @@ export class ObfuscateSrcDirective implements OnChanges, OnDestroy {
                         }, { once: true });
                         img.src = url;
                     }
+                }).catch((error) => {
+                    console.error('商城图片加载失败：' + rel_path, error);
                 });
             } else {
                 this.el.nativeElement.src = picture_prefix + rel_path;

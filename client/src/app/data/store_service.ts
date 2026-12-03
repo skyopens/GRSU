@@ -73,13 +73,11 @@ export class StoreService {
 
     constructor(private api: ApiService) { }
 
-    // 当前是否连了后端；页面用它决定显不显示新增 / 编辑按钮。
     // Whether a backend is configured; the page uses it to decide if the edit controls appear.
     hasBackend(): boolean {
         return environment.hasBackend;
     }
 
-    // 写操作只在后端模式开放，静态密文模式不伪装保存成功。
     // Writes require the backend; static ciphertext mode never pretends to persist changes.
     createItem(data: StoreItemSaveData): Observable<ApisResponse<number>> {
         let result: Observable<ApisResponse<number>>;
@@ -229,18 +227,30 @@ export class StoreService {
     // dataList 被整体替换 → *ngFor 重建 <img> → 指令会重新绑定，届时需要一个新的 URL。
     loadPicture(rel_path: string): Promise<Blob> {
         if (!this.picture_cache[rel_path]) {
-            this.picture_cache[rel_path] = fetch(PICTURE_PREFIX + rel_path).then((res) => {
-                return res.arrayBuffer().then((buffer) => {
-                    return decryptPicture(buffer).then((bytes) => {
-                        return new Blob([bytes], { type: this.pictureType(rel_path) });
+            const request = fetch(PICTURE_PREFIX + rel_path).then((res) => {
+                let result: Promise<Blob>;
+                if (res.ok) {
+                    result = res.arrayBuffer().then((buffer) => {
+                        return decryptPicture(buffer).then((bytes) => {
+                            return new Blob([bytes], { type: this.pictureType(rel_path) });
+                        });
                     });
-                });
+                } else {
+                    throw new Error('商城图片请求失败：HTTP ' + res.status);
+                }
+                return result;
+            });
+            this.picture_cache[rel_path] = request;
+            // Never retain a failed request, or every later binding rejects promise until a full page reload.
+            request.catch(() => {
+                if (this.picture_cache[rel_path] === request) {
+                    delete this.picture_cache[rel_path];
+                }
             });
         }
         return this.picture_cache[rel_path];
     }
 
-    // Blob 类型跟随扩展名，保证新增的非 PNG 图片也能被浏览器正确解码。
     // Match the Blob MIME type to the extension so newly uploaded non-PNG images decode correctly.
     private pictureType(rel_path: string): string {
         let result = 'image/png';

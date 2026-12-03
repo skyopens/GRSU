@@ -31,8 +31,9 @@
                             "src/assets",
                             {
                                 "glob": "**/*",
-                                "input": "src/resources",
-                                "output": "resources"
+                                "input": "/__only_frontend__/src/resources",
+                                "output": "resources",
+                                "ignore": ["/__only_frontend__/pictures/store/uploads/**"]
                             }
                         ],
                         "extractCss": true,

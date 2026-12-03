@@ -72,8 +72,7 @@ export class StoreComponent implements OnDestroy {
     detail: StoreItem = {} as StoreItem;
     private langSub: Subscription;
 
-    // 新增和编辑共用这份数据；picture 只保存新选择的 base64，不保存接口返回的哈希路径。
-    // Create and edit share this model; picture contains only a newly selected data URL, never the returned hashed path.
+    // Create and edit share this model; picture contains only a newly selected base64 data URL.
     @ViewChild('detailTemplate', { static: false }) detailTemplate!: TemplateRef<any>;
     @ViewChild('editorTemplate', { static: false }) editorTemplate!: TemplateRef<any>;
     detailModal!: BsModalRef;
@@ -84,7 +83,6 @@ export class StoreComponent implements OnDestroy {
     pictureData = '';
     pictureError = '';
     // custom-file 的 label 不会自己显示文件名，Bootstrap 4 靠插件做这件事，这里手动存一份。
-    // Bootstrap 4 needs its custom-file plugin to show the file name; store it here instead.
     pictureName = '';
     isAdmin = false;
     readonly languages = [{
@@ -164,8 +162,6 @@ export class StoreComponent implements OnDestroy {
                 lang: this.lang
             };
             this.store.getData(queries).subscribe((res) => {
-                // 删掉最后一页的最后一条会让页码越界：先夹回合法页再重取，不渲染那一屏空列表
-                // A delete can leave the page out of range: clamp it and refetch before rendering an empty grid.
                 const maxPage = Math.max(1, Math.ceil(res.total / this.pager.size));
                 if (this.pager.page > maxPage) {
                     this.pager.page = maxPage;
@@ -214,8 +210,6 @@ export class StoreComponent implements OnDestroy {
         }];
         item.text_unit = this.translate.instant(item.unit === 'count' ? 'qt.branch.store.amount' : 'qt.branch.store.duration');
         this.detail = item;
-        // 每次打开详情都回到详情视图，避免上次没确认完的删除目标残留到下一个道具。
-        // Always start from the detail view so an abandoned confirm cannot leak into the next item.
         this.deleteTarget = null;
         this.detailModal = this.modalService.show(this.detailTemplate);
     }
@@ -225,17 +219,18 @@ export class StoreComponent implements OnDestroy {
     openEditor(item?: StoreItem): void {
         this.resetForm();
         if (item) {
-            this.dataForm.id = item.id;
-            this.dataForm.name = Object.assign({}, item.name);
-            this.dataForm.desc = Object.assign({}, item.desc);
-            this.dataForm.amount = item.amount;
-            this.dataForm.unit = item.unit;
-            this.dataForm.price_normal = item.price_normal;
-            this.dataForm.price_member = item.price_member;
+            Object.assign(this.dataForm, {
+                id: item.id,
+                name: Object.assign({}, item.name),
+                desc: Object.assign({}, item.desc),
+                amount: item.amount,
+                unit: item.unit,
+                price_normal: item.price_normal,
+                price_member: item.price_member
+            });
             this.currentPicture = item.picture;
         }
         if (item && this.detailModal) {
-            // 等详情弹框的关闭动画走完再开编辑框，否则两层遮罩会叠在一起
             // Wait for the detail modal to finish closing, otherwise the two backdrops stack up
             this.modalService.onHidden.pipe(take(1)).subscribe(() => {
                 this.editorModal = this.modalService.show(this.editorTemplate, this.editorConfig);
@@ -264,7 +259,6 @@ export class StoreComponent implements OnDestroy {
         this.pictureName = '';
     }
 
-    // 前端先检查 MIME 和 100KB 上限，后端还会检查文件头，不能只信任浏览器声明。
     // Check MIME and the 100KB limit here; the backend independently verifies the file signature.
     onPictureChange(event: Event): void {
         const input = event.target as HTMLInputElement;
@@ -311,13 +305,10 @@ export class StoreComponent implements OnDestroy {
         }
     }
 
-    // 确认框和详情共用一个弹框，只切换内容；这样始终只有一层 modal，遮罩由 ngx-bootstrap 正常创建。
-    // The confirm shares the detail modal and only swaps the body, so there is always one layer and the backdrop is created normally.
     openDelete(item: StoreItem): void {
         this.deleteTarget = item;
     }
 
-    // 点「否」只是切回详情，弹框不关。
     // Choosing "No" only switches back to the detail view; the dialog stays open.
     cancelDelete(): void {
         this.deleteTarget = null;

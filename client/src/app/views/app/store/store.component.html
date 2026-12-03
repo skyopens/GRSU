@@ -161,7 +161,7 @@
         <h4 class="modal-title pull-left">{{ (dataForm.id ? 'qt.branch.store.edit_title' : 'qt.branch.store.add_title') | translate }}</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="editorModal.hide()"><span aria-hidden="true">&times;</span></button>
     </div>
-    <form #storeForm="ngForm" novalidate (ngSubmit)="saveData(storeForm)">
+    <form #storeForm="ngForm" novalidate (ngSubmit)="saveData(storeForm)" (submit)="$event.preventDefault()">
         <div class="modal-body">
             <div class="language_group" *ngFor="let language of languages">
                 <h6 class="mb-3">{{ language.label }}</h6>

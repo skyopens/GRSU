@@ -3,6 +3,7 @@ package com.grsu.grsu_graduation.config;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
@@ -25,6 +26,15 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/apis/roles").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/todos/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/auth/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
+    }
+
+    /** Serve runtime uploads directly from their existing source directory. */
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // registry.addResourceHandler("/resources/pictures/store/uploads/**")
+        //     .addResourceLocations("file:../client/src/resources/pictures/store/uploads/");
+        registry.addResourceHandler("/resources/**")
+            .addResourceLocations("file:../client/src/resources/");
     }
 
     /** Requires authentication for writes; reads, login, logout and the todo demo stay public. */
