@@ -10,6 +10,7 @@
         "login-title": "登录",
         "login": "登录",
         "sign-out": "退出登录",
+        "guest": "访客登录",
         "register": "注册",
         "forgot-password": "忘记密码",
         "email": "电子邮件",

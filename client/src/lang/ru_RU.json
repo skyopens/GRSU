@@ -10,6 +10,7 @@
         "login-title": "Вход",
         "login": "Вход",
         "sign-out": "Выход",
+        "guest": "Вход гостем",
         "register": "Регистрация",
         "forgot-password": "Забыли пароль",
         "email": "Эл. почта",

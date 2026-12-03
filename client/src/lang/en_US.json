@@ -10,6 +10,7 @@
         "login-title": "Login",
         "login": "Login",
         "sign-out": "Sign out",
+        "guest": "Guest login",
         "register": "Register",
         "forgot-password": "Forgot Password",
         "email": "Email",

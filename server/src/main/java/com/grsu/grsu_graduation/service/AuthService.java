@@ -25,18 +25,18 @@ public class AuthService {
     private final SessionRepository sessions;
     private final PasswordHasher hasher;
     private final SecureRandom random = new SecureRandom();
-    private final long ttlHours;
+    private final long sessionKeepHours;
 
     public AuthService(
         UserRepository users,
         SessionRepository sessions,
         PasswordHasher hasher,
-        @Value("${auth.session-ttl-hours}") long ttlHours
+        @Value("${auth.session_users_keep_hours}") long sessionKeepHours
     ) {
         this.users = users;
         this.sessions = sessions;
         this.hasher = hasher;
-        this.ttlHours = ttlHours;
+        this.sessionKeepHours = sessionKeepHours;
     }
 
     /** Returns a login response for valid admin credentials, or null. */
@@ -49,7 +49,7 @@ public class AuthService {
             byte[] bytes = new byte[32];
             random.nextBytes(bytes);
             String token = HexFormat.of().formatHex(bytes);
-            LocalDateTime expiresAt = LocalDateTime.now().plusHours(ttlHours);
+            LocalDateTime expiresAt = LocalDateTime.now().plusHours(sessionKeepHours);
             sessions.save(new Session(sha256Hex(token), user.getId(), expiresAt));
             result = new LoginResponse(token, user.getDisplayName(), user.getType(), expiresAt);
         } else {

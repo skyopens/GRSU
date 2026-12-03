@@ -22,7 +22,6 @@ export class LoginComponent {
         if (this.loginForm.valid && !this.buttonDisabled) {
             this.buttonDisabled = true;
             this.buttonState = 'show-spinner';
-            // 后端校验用户名密码，成功存 token 并进入档案站；失败由全局拦截器统一提示
             // The backend checks the credentials; on success the token is stored and the portal opens.
             this.authService.login({ username: this.usernameModel, password: this.passwordModel }).subscribe(() => {
                 this.router.navigate([environment.adminRoot]);
@@ -31,5 +30,10 @@ export class LoginComponent {
                 this.buttonState = '';
             });
         }
+    }
+
+    // Guest entry: opens the portal home without a session.
+    guest(): void {
+        this.router.navigate([environment.adminRoot + '/vien']);
     }
 }

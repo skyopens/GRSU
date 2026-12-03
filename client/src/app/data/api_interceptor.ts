@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { NotificationsService, NotificationType } from 'angular2-notifications';
 import { Observable, throwError } from 'rxjs';
@@ -13,7 +14,8 @@ export class ApiInterceptor implements HttpInterceptor {
     constructor(
         private loading: LoadingService,
         private translate: TranslateService,
-        private notifications: NotificationsService
+        private notifications: NotificationsService,
+        private router: Router
     ) { }
 
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -80,8 +82,7 @@ export class ApiInterceptor implements HttpInterceptor {
             });
         }
 
-        // 已登录就带上会话 token；未登录的公开请求不受影响
-        // Attach the session token when one is stored; public requests stay untouched.
+        // Attach the session token when it is logined; public requests stay untouched.
         const token = localStorage.getItem(TOKEN_KEY);
         const headers: { [name: string]: string } = { Accept: 'application/json' };
         if (token) {
@@ -120,9 +121,7 @@ export class ApiInterceptor implements HttpInterceptor {
         );
     }
 
-    // 后端信封的 data 可能是字符串，也可能是字段校验的 map（{ 字段: 原因 }），两种都摊平成一行。
-    // 只有真正的 4xx/5xx 才取 data：HTTP 200 的 PAGE_OUT_OF_RANGE 里 data 是密文页对象，不是报错文案。
-    // The envelope data is either a string or a { field: reason } map from validation; flatten both to one line.
+    // The envelope data from backend is either a string or a { field: reason } map from validation; flatten both to one line.
     // Only 4xx/5xx carry a message: PAGE_OUT_OF_RANGE comes back as HTTP 200 with an encrypted page in data.
     private backendMessage(error: any): string {
         let result = '';
@@ -142,14 +141,14 @@ export class ApiInterceptor implements HttpInterceptor {
         return result;
     }
 
-    // 401：会话失效（过期 / 用户被删），只清掉本地会话，不自动跳转——
-    // 访客可以继续浏览，登录页只能通过顶栏的 Login 主动进入
-    // 401: the session is gone; clear it but never redirect — visitors keep browsing,
-    // and the login page is only reached through the topnav Login link.
+    // 401: the session is gone; clear it and go back to the login page so the topnav, the sidebar and the page never keep a stale login state.
     private handleSessionExpired(req: HttpRequest<any>): void {
         if (req.url.indexOf('/apis/auth/login') < 0) {
             localStorage.removeItem(TOKEN_KEY);
             localStorage.removeItem(INFO_KEY);
+            if (this.router.url.indexOf('/user/login') < 0) {
+                this.router.navigate(['/user/login']);
+            }
         }
     }
 }
