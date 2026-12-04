@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Admin login and logout endpoints. */
+/** 提供管理员登录和登出接口；登录成功后由 AuthService 创建会话。 */
 @RestController
 @RequestMapping("/apis/auth")
 public class AuthController {
@@ -32,7 +32,7 @@ public class AuthController {
             response = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, login));
         } else {
             response = ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-                new ApisResponse<>(StatusCode.UNAUTHORIZED, "用户名或密码错误")
+                new ApisResponse<>(StatusCode.UNAUTHORIZED, "qt.failures.login_failed")
             );
         }
         return response;

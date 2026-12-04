@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Collections;
 import java.util.List;
 
-// On success data is a ciphertext message; on failure data is a plaintext error message, and the frontend decides by status.
+// 查询成功时 data 是密文；删除结果和错误响应可使用 qt.failures 中的键，由前端按当前语言处理。
 @RestController
 @RequestMapping("/apis/store")
 public class StoreController {
@@ -45,7 +45,7 @@ public class StoreController {
         this.queryService = queryService;
     }
 
-    // List of second-level categories. After decryption data is IStoreSub[], with an empty data array on each entry.
+    // 返回指定一级分类下的二级分类；每项保留空 data 数组，前端解密后与本地模式共用 IStoreSub[] 结构。
     @GetMapping("/subs")
     public ResponseEntity<ApisResponse<Object>> getSubs(@RequestParam("tab") String tab) {
         List<StoreSub> subs = subRepository.findByTabKeyOrderBySortOrderAsc(tab);
@@ -53,7 +53,7 @@ public class StoreController {
 
         if (subs.isEmpty()) {
             result = ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                new ApisResponse<>(StatusCode.DATA_NOT_FOUND, "一级分类不存在：" + tab)
+                new ApisResponse<>(StatusCode.DATA_NOT_FOUND, "qt.failures.store_tab_not_found")
             );
         } else {
             result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, queryService.encryptSubs(subs)));
@@ -62,20 +62,20 @@ public class StoreController {
         return result;
     }
 
-    // One page of active items in a category, filtered by name and ordered by the requested key.
+    // 在指定二级分类中查询未删除道具，支持名称搜索和排序，并且只返回当前页。
     @GetMapping("/items")
     public ResponseEntity<ApisResponse<Object>> getItems(StoreItemsQuery queries) {
         ResponseEntity<ApisResponse<Object>> result;
 
         if (queries.getPageSize() < 1 || queries.getPageSize() > MAX_PAGE_SIZE) {
-            result = badRequest("pageSize 必须在 1.." + MAX_PAGE_SIZE);
+            result = badRequest("qt.failures.store_page_size_invalid");
         } else if (queries.getCurrentPage() < 1) {
-            result = badRequest("currentPage 必须大于等于 1");
+            result = badRequest("qt.failures.store_current_page_invalid");
         } else {
             StoreSub subRow = subRepository.findByTabKeyAndSubKey(queries.getTab(), queries.getSub()).orElse(null);
 
             if (subRow == null) {
-                result = notFound("二级分类不存在：" + queries.getTab() + "/" + queries.getSub());
+                result = notFound("qt.failures.store_sub_not_found");
             } else {
                 String namePath = "$.name." + QuerySupport.resolveLang(queries.getLang());
                 String kw = QuerySupport.likeKeyword(queries.getSearch());
@@ -83,8 +83,8 @@ public class StoreController {
                 long maxPage = total == 0 ? 1 : Math.ceilDiv(total, queries.getPageSize());
 
                 /*
-                    The category exists but the page is out of range: the request itself is fine, so HTTP 200,
-                    and status tells the frontend "the page is too high, data is not missing"
+                    分类存在但页码超出范围时仍返回 HTTP 200，并在密文中保留真实 total；
+                    这不属于数据不存在，因此不使用 404。
                 */
                 if (queries.getCurrentPage() > maxPage) {
                     result = ResponseEntity.ok(new ApisResponse<>(
@@ -107,11 +107,11 @@ public class StoreController {
         ResponseEntity<ApisResponse<Object>> result;
         StoreSub sub = subRepository.findByTabKeyAndSubKey(request.getTab(), request.getSub()).orElse(null);
         if (sub == null) {
-            result = notFound("二级分类不存在：" + request.getTab() + "/" + request.getSub());
+            result = notFound("qt.failures.store_sub_not_found");
         } else {
             StoreItem saved = queryService.create(sub, request);
             if (saved == null) {
-                result = badRequest("图片必须是有效的 jpg/png/webp/gif，且不超过 100KB");
+                result = badRequest("qt.failures.store_picture_invalid");
             } else {
                 result = ResponseEntity.status(HttpStatus.CREATED).body(new ApisResponse<>(StatusCode.OKAY, saved.getId()));
             }
@@ -124,13 +124,13 @@ public class StoreController {
         ResponseEntity<ApisResponse<Object>> result;
         StoreItem row = request.getId() == null ? null : queryService.findActive(request.getId());
         if (row == null) {
-            result = notFound("道具不存在或已删除：" + request.getId());
+            result = notFound("qt.failures.store_item_not_found");
         } else if (!sameCategory(row, request)) {
-            result = badRequest("tab/sub 与道具当前分类不一致");
+            result = badRequest("qt.failures.store_category_mismatch");
         } else {
             StoreItem saved = queryService.update(row, request);
             if (saved == null) {
-                result = badRequest("图片必须是有效的 jpg/png/webp/gif，且不超过 100KB");
+                result = badRequest("qt.failures.store_picture_invalid");
             } else {
                 result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, saved.getId()));
             }
@@ -148,15 +148,15 @@ public class StoreController {
         ResponseEntity<ApisResponse<Object>> result;
         StoreItem row = queryService.findActive(id);
         if (row == null) {
-            result = notFound("道具不存在或已删除：" + id);
+            result = notFound("qt.failures.store_item_not_found");
         } else {
             queryService.softDelete(row);
-            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, "deleted successfully"));
+            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, "qt.failures.delete_success"));
         }
         return result;
     }
 
-    // Only the four known keys pick a statement; anything else keeps the default order.
+    // 四种排序参数分别对应固定的预写查询；未知值使用默认顺序，不把外部输入拼进排序 SQL。
     private List<StoreItem> findPage(Long subId, String namePath, String kw, int size, int offset, String orderBy) {
         List<StoreItem> result;
         String sort = orderBy == null ? "" : orderBy;

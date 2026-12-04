@@ -56,7 +56,7 @@ export class ApiInterceptor implements HttpInterceptor {
                     this.handleSessionExpired(req);
                 }
                 this.notifyError(handledError);
-                return throwError(() => handledError);
+                return throwError(handledError); // 统一提示归拦截器管，但错误要继续往下传，页面想处理仍然能拿到
             }),
             finalize(() => {
                 this.loading.stop();
@@ -108,35 +108,34 @@ export class ApiInterceptor implements HttpInterceptor {
     }
 
     private notifyError(error: any): void {
-        const detail = this.backendMessage(error);
-        let message = this.translate.instant('alert.error_request');
-        if (detail !== '') {
-            message = this.translate.instant('alert.error_detail', { message: detail });
-        }
         this.notifications.create(
             this.translate.instant('alert.error_title'),
-            message,
+            this.errorMessage(error),
             NotificationType.Error,
             { theClass: 'outline', timeOut: 4000, showProgressBar: false }
         );
     }
 
-    // The envelope data from backend is either a string or a { field: reason } map from validation; flatten both to one line.
-    // Only 4xx/5xx carry a message: PAGE_OUT_OF_RANGE comes back as HTTP 200 with an encrypted page in data.
-    private backendMessage(error: any): string {
-        let result = '';
+    // 后端 data 是字符串，取出后翻成当前语言
+    private errorMessage(error: any): string {
         const data = error && error.error ? error.error.data : null;
-        const isHttpError = error && typeof error.status === 'number' && error.status >= 400;
-        if (isHttpError) {
-            if (typeof data === 'string') {
-                result = data;
-            } else if (data && typeof data === 'object') {
-                const messages: string[] = [];
-                for (const key of Object.keys(data)) {
-                    messages.push(data[key]);
-                }
-                result = messages.join('; ');
-            }
+        let result = '';
+
+        if (typeof data === 'string') {
+            result = this.failureText(data);
+        }
+
+        if (result === '') {
+            result = this.translate.instant('alert.error_request');
+        }
+        return result;
+    }
+
+    // 普通文字原样返回，qt.failures 的键才翻译
+    private failureText(text: string): string {
+        let result = text;
+        if (text.indexOf('qt.failures.') > -1) {
+            result = this.translate.instant(text);
         }
         return result;
     }

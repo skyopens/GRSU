@@ -11,7 +11,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-/** Requires a valid admin Bearer token for writes; read requests stay public. */
+/** 只拦截需要写权限的请求；读请求和预检请求直接放行。 */
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
     private final AuthService authService;
@@ -40,7 +40,7 @@ public class AuthInterceptor implements HandlerInterceptor {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-            response.getWriter().write("{\"status\":\"UNAUTHORIZED\",\"data\":\"会话已失效，请重新登录\"}");
+            response.getWriter().write("{\"status\":\"UNAUTHORIZED\",\"data\":\"qt.failures.session_expired\"}");
         }
         return allowed;
     }

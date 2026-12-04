@@ -27,8 +27,8 @@ import tools.jackson.databind.node.ObjectNode;
 import java.util.List;
 
 /*
-    The clip list is returned as plain JSON, not as a ciphertext envelope: the payload is parsed and flattened
-    so the frontend receives one object per clip instead of the raw payload string.
+    视频列表直接返回明文 JSON：从 payload 提取页面所需字段并展开为对象数组，
+    不沿用商城接口的密文信封，也不把数据库中的 payload 字符串原样交给前端。
 */
 @RestController
 @RequestMapping("/apis/clips")
@@ -97,7 +97,7 @@ public class ClipController {
         return result;
     }
 
-    // Only return the fields used by the page, without passing through old payload keys.
+    // 只保留视频页面使用的字段，避免把 payload 中已废弃的键继续暴露给前端。
     private ArrayNode flatten(List<Clip> rows) {
         ArrayNode array = JsonNodeFactory.instance.arrayNode();
 

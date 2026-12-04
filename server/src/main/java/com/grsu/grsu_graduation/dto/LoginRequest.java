@@ -3,13 +3,13 @@ package com.grsu.grsu_graduation.dto;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Body of POST /apis/auth/login.
+ * POST /apis/auth/login 的请求体，只承载登录所需的用户名和密码。
  */
 public class LoginRequest {
-    @NotBlank(message = "username is required")
+    @NotBlank
     private String username;
 
-    @NotBlank(message = "password is required")
+    @NotBlank
     private String password;
 
     public String getUsername() {

@@ -192,6 +192,7 @@
         "top-rated-items": "Top Rated Items"
     },
     "pages": {
+        "no_data": "No data",
         "add-new": "ADD NEW",
         "add-new-modal-title": "Add New Item",
         "display-options": "Display Options",
@@ -341,7 +342,6 @@
         "warning": "Warning",
         "error": "Error",
         "error_title": "Error!",
-        "error_detail": "Error message: {{message}}",
         "error_request": "Request failed. Please try again later.",
         "filled": "Filled",
         "primary-text": "This is a primary alert—check it out!",
@@ -1035,7 +1035,18 @@
                 "advanced": "Advanced",
                 "other": "Other",
                 "search_placeholder": "Search video titles",
-                "empty": "No matching videos"
+                "add_title": "Add Video",
+                "edit_title": "Edit Video",
+                "title": "Video title",
+                "desc": "Video source",
+                "required": "This field is required",
+                "category": "Video category",
+                "platform": "Video platform",
+                "src": "Video URL",
+                "poster": "Poster URL",
+                "save_success": "Video saved successfully",
+                "delete_confirm": "Delete \"{{name}}\"?",
+                "delete_success": "Video deleted successfully"
             },
             "unit": {
                 "count": "pc(s)",
@@ -1043,6 +1054,24 @@
                 "month": "month(s)",
                 "day": "day(s)"
             }
+        },
+        "failures": {
+            "request_invalid": "The request cannot be processed. Check the submitted data.",
+            "internal_error": "Internal server error. Please try again later.",
+            "session_expired": "Your session has expired. Please log in again.",
+            "login_failed": "Incorrect username or password",
+            "validation_required": "Required fields are missing",
+            "validation_invalid": "Some submitted values have an invalid format",
+            "clip_platform_mismatch": "The video URL does not match the selected platform",
+            "clip_not_found": "The video does not exist or has been deleted",
+            "store_tab_not_found": "Top-level category not found",
+            "store_page_size_invalid": "The page size must be between 1 and 200",
+            "store_current_page_invalid": "The current page number must be greater than or equal to 1",
+            "store_sub_not_found": "Subcategory not found",
+            "store_picture_invalid": "The image must be a valid jpg, png, webp, or gif file no larger than 100KB",
+            "store_item_not_found": "The item does not exist or has been deleted",
+            "store_category_mismatch": "The selected category does not match the item's current category",
+            "delete_success": "Deleted"
         }
     }
 }

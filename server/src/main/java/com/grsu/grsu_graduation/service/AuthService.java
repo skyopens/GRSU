@@ -16,7 +16,7 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.HexFormat;
 
-/** Creates and validates admin sessions; only SHA-256 hashes of tokens are stored. */
+/** 创建和校验管理员会话；数据库只保存令牌的 SHA-256 摘要，不保存原始令牌。 */
 @Service
 public class AuthService {
     public static final int TYPE_ADMIN = 0;
@@ -39,7 +39,7 @@ public class AuthService {
         this.sessionKeepHours = sessionKeepHours;
     }
 
-    /** Returns a login response for valid admin credentials, or null. */
+    /** 校验管理员账号和密码；成功时创建会话并返回原始令牌，失败时返回 null。 */
     @Transactional
     public LoginResponse login(String username, String password) {
         sessions.deleteByExpiresAtBefore(LocalDateTime.now());
@@ -58,7 +58,7 @@ public class AuthService {
         return result;
     }
 
-    /** Deletes the session matching the raw token, if it exists. */
+    /** 按原始令牌的摘要删除对应会话；会话不存在时不做处理。 */
     @Transactional
     public void logout(String token) {
         Session session = sessions.findByTokenHash(sha256Hex(token)).orElse(null);
@@ -67,7 +67,7 @@ public class AuthService {
         }
     }
 
-    /** Returns the admin user for a valid, unexpired token, or null. */
+    /** 校验会话是否未过期，且关联用户仍是管理员；校验失败时返回 null。 */
     @Transactional(readOnly = true)
     public User validate(String token) {
         Session session = sessions.findByTokenHash(sha256Hex(token)).orElse(null);
@@ -85,7 +85,7 @@ public class AuthService {
         return result;
     }
 
-    /** Extracts the token from a Bearer Authorization header. */
+    /** 从 Authorization 头提取 Bearer 后的令牌；格式不符时返回 null。 */
     public static String bearerToken(String authorization) {
         String result = null;
         if (authorization != null && authorization.startsWith("Bearer ")) {
@@ -94,7 +94,7 @@ public class AuthService {
         return result;
     }
 
-    /** Returns SHA-256(text) as lowercase hex. */
+    /** 计算 UTF-8 文本的 SHA-256 摘要，并返回小写十六进制字符串。 */
     public static String sha256Hex(String text) {
         String result;
         try {

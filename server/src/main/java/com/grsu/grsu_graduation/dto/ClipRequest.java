@@ -6,34 +6,34 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-// Create and update use the same body. Only external YouTube and bilibili videos are accepted here.
+// 新增和编辑共用同一个请求体；本期只接受 YouTube 和 B 站外链。
 public class ClipRequest {
     private Long id;
 
-    @NotBlank(message = "qt.failures.clip_category_required")
-    @Pattern(regexp = "beginner|intermediate|advanced|other", message = "qt.failures.clip_category_invalid")
+    @NotBlank
+    @Pattern(regexp = "beginner|intermediate|advanced|other")
     private String category;
 
     @Valid
-    @NotNull(message = "qt.failures.clip_title_required")
+    @NotNull
     private LocalizedText title;
 
     @Valid
-    @NotNull(message = "qt.failures.clip_desc_required")
+    @NotNull
     private LocalizedText desc;
 
-    @NotBlank(message = "qt.failures.clip_platform_required")
-    @Pattern(regexp = "youtube|bilibili", message = "qt.failures.clip_platform_invalid")
+    @NotBlank
+    @Pattern(regexp = "youtube|bilibili")
     private String platform;
 
-    @NotBlank(message = "qt.failures.clip_src_required")
-    @Pattern(regexp = "^https?://.+", message = "qt.failures.clip_src_invalid")
-    @Size(max = 500, message = "qt.failures.clip_src_too_long")
+    @NotBlank
+    @Pattern(regexp = "^https?://.+")
+    @Size(max = 500)
     private String src;
 
-    @NotBlank(message = "qt.failures.clip_poster_required")
-    @Pattern(regexp = "^https?://.+", message = "qt.failures.clip_poster_invalid")
-    @Size(max = 1000, message = "qt.failures.clip_poster_too_long")
+    @NotBlank
+    @Pattern(regexp = "^https?://.+")
+    @Size(max = 1000)
     private String poster;
 
     public Long getId() {
@@ -93,16 +93,16 @@ public class ClipRequest {
     }
 
     public static class LocalizedText {
-        @NotBlank(message = "qt.failures.zh_cn_required")
+        @NotBlank
         private String zh_CN;
 
-        @NotBlank(message = "qt.failures.en_us_required")
+        @NotBlank
         private String en_US;
 
-        @NotBlank(message = "qt.failures.ru_ru_required")
+        @NotBlank
         private String ru_RU;
 
-        @NotBlank(message = "qt.failures.be_by_required")
+        @NotBlank
         private String be_BY;
 
         public String getZh_CN() {

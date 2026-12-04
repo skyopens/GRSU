@@ -16,14 +16,14 @@ public class Todo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "title is required")
+    @NotBlank
     private String title;
     private String detail;
-    @NotNull(message = "category is required")
+    @NotNull
     private Integer category;
-    @NotNull(message = "status is required")
+    @NotNull
     private Integer status;
-    // @NotBlank(message = "label is required")
+    // label 当前允许为空，因此不添加 @NotBlank 校验。
     private String label;
     private LocalDate date;
 

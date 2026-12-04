@@ -14,9 +14,8 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.File;
 
 /**
- * Seeds the plaintext clip list under client/data_raw/data_clip/clip.json into SQLite on startup.
- * Runs only when clip_video is empty, so restarting never inserts duplicates.
- * The array order of the source file becomes sort_order.
+ * 启动时将 client/data_raw/data_clip/clip.json 的明文视频列表写入 SQLite。
+ * 仅在 clip_video 为空时执行，数组顺序写入 sort_order，重启不会重复导入。
  */
 @Component
 public class ClipSeedRunner implements CommandLineRunner {

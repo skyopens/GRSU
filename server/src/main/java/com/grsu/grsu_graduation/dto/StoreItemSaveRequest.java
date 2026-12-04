@@ -9,43 +9,43 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-// Shared create/update body. picture is a data URL only when the administrator selects a new image.
+// 新增和编辑共用同一个请求体；只有管理员重新选择图片时，picture 才携带 data URL。
 public class StoreItemSaveRequest {
     private Long id;
 
-    @NotBlank(message = "tab is required")
+    @NotBlank
     private String tab;
 
-    @NotBlank(message = "sub is required")
+    @NotBlank
     private String sub;
 
     @Valid
-    @NotNull(message = "name is required")
+    @NotNull
     private LocalizedText name;
 
     @Valid
-    @NotNull(message = "desc is required")
+    @NotNull
     private LocalizedText desc;
 
-    @Size(max = 140000, message = "picture is too large")
+    @Size(max = 140000)
     private String picture;
 
-    @NotNull(message = "amount is required")
-    @Min(value = 0, message = "amount must be greater than or equal to 0")
+    @NotNull
+    @Min(value = 0)
     private Integer amount;
 
-    @NotBlank(message = "unit is required")
-    @Pattern(regexp = "count|year|month|day", message = "unit 必须是 count/year/month/day")
+    @NotBlank
+    @Pattern(regexp = "count|year|month|day")
     private String unit;
 
-    @NotNull(message = "price_normal is required")
-    @DecimalMin(value = "0.0", message = "price_normal must be greater than or equal to 0")
-    @Digits(integer = 10, fraction = 1, message = "price_normal allows at most one decimal place")
+    @NotNull
+    @DecimalMin(value = "0.0")
+    @Digits(integer = 10, fraction = 1)
     private Double price_normal;
 
-    @NotNull(message = "price_member is required")
-    @DecimalMin(value = "0.0", message = "price_member must be greater than or equal to 0")
-    @Digits(integer = 10, fraction = 1, message = "price_member allows at most one decimal place")
+    @NotNull
+    @DecimalMin(value = "0.0")
+    @Digits(integer = 10, fraction = 1)
     private Double price_member;
 
     public Long getId() {
@@ -128,18 +128,18 @@ public class StoreItemSaveRequest {
         this.price_member = price_member;
     }
 
-    // Property names intentionally match the existing four-language JSON objects.
+    // 属性名直接对应四语 JSON 的键，序列化时不需要再做字段映射。
     public static class LocalizedText {
-        @NotBlank(message = "zh_CN is required")
+        @NotBlank
         private String zh_CN;
 
-        @NotBlank(message = "en_US is required")
+        @NotBlank
         private String en_US;
 
-        @NotBlank(message = "ru_RU is required")
+        @NotBlank
         private String ru_RU;
 
-        @NotBlank(message = "be_BY is required")
+        @NotBlank
         private String be_BY;
 
         public String getZh_CN() {

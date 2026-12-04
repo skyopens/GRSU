@@ -6,9 +6,7 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/**
- * CORS for the demo backend, configured in one place instead of annotating every controller.
- */
+/** 集中配置跨域、静态资源和会话拦截规则，避免把这些配置分散到各控制器。 */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
     private static final String[] ALLOWED_METHODS = {"GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS"};
@@ -28,7 +26,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/apis/auth/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
     }
 
-    /** Serve runtime uploads directly from their existing source directory. */
+    /** 将 /resources 映射到前端资源目录，使运行时上传的图片无需重新打包即可访问。 */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // registry.addResourceHandler("/resources/pictures/store/uploads/**")
@@ -37,7 +35,7 @@ public class WebConfig implements WebMvcConfigurer {
             .addResourceLocations("file:../client/src/resources/");
     }
 
-    /** Requires authentication for writes; reads, login, logout and the todo demo stay public. */
+    /** 写请求要求有效会话；读请求、登录、登出和待办演示接口保持公开。 */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)

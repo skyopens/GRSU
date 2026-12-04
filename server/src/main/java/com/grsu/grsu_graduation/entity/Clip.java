@@ -11,10 +11,8 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 /**
- * A clip shown in the video library. payload holds the raw JSON of that clip
- * ({"title":{four languages}, "desc":{four languages}, "platform":..., "src":..., "poster":...}),
- * stored as plaintext. category is a column because the list is filtered on it; the two timestamps belong to
- * the write path of the administration channel and are only filled here so the row is never half-built.
+ * 视频专区的一条记录。payload 以明文 JSON 保存四语标题、描述、平台、链接和封面；
+ * category 单独成列用于列表筛选。createdAt 和 updatedAt 在新增时同时初始化，updatedAt 在编辑时刷新。
  */
 @Entity
 @Table(name = "clip_video")
