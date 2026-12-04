@@ -18,7 +18,16 @@ export interface IClip {
     platform: 'youtube' | 'bilibili' | 'mp4';
     src: string;
     poster: string;
-    duration: string;
+}
+
+export interface IClipSaveData {
+    id?: number;
+    category: string;
+    title: ClipI18nText;
+    desc: ClipI18nText;
+    platform: 'youtube' | 'bilibili';
+    src: string;
+    poster: string;
 }
 
 // The clip list uses a plain envelope
@@ -26,12 +35,27 @@ export type ClipListResponse = ApisResponse<IClip[]>;
 
 export interface ClipApi {
     getClips(queries: { category: string; search: string; lang: string; }): Observable<ClipListResponse>;
+    postCreate(data: IClipSaveData): Observable<ApisResponse<number>>;
+    putUpdate(data: IClipSaveData): Observable<ApisResponse<number>>;
+    requestDelete(queries: { id: number; }): Observable<ApisResponse<string>>;
 }
 
 export function loadClipApi(http: HttpClient, baseURL: string): ClipApi {
     return {
         getClips(queries: { category: string; search: string; lang: string; }): Observable<ClipListResponse> {
             return http.get<ClipListResponse>(`${baseURL}/apis/clips`, { params: queries });
+        },
+
+        postCreate(data: IClipSaveData): Observable<ApisResponse<number>> {
+            return http.post<ApisResponse<number>>(`${baseURL}/apis/clips`, data);
+        },
+
+        putUpdate(data: IClipSaveData): Observable<ApisResponse<number>> {
+            return http.put<ApisResponse<number>>(`${baseURL}/apis/clips`, data);
+        },
+
+        requestDelete(queries: { id: number; }): Observable<ApisResponse<string>> {
+            return http.delete<ApisResponse<string>>(`${baseURL}/apis/clips`, { params: { id: queries.id.toString() } });
         }
     };
 }

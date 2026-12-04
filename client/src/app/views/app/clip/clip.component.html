@@ -5,19 +5,26 @@
         <div class="separator mb-3"></div>
     </div>
 </div>
-<div class="mb-4">
-    <div class="search-sm no-icon d-inline-block mr-2 mb-1 align-top">
-        <input class="form-control" [placeholder]="'qt.branch.clip.search_placeholder' | translate" [(ngModel)]="searchKey" (keyup.enter)="handleSearch()">
+<div class="d-flex justify-content-between mb-4">
+    <div class="d-inline-block">
+        <div class="search-sm no-icon d-inline-block mr-2 mb-1 align-top">
+            <input class="form-control" [placeholder]="'qt.branch.clip.search_placeholder' | translate" [(ngModel)]="searchKey" (keyup.enter)="handleSearch()">
+        </div>
+        <button type="button" class="btn btn-xs btn-outline-primary btn_search mb-1 mr-4" (click)="handleSearch()">
+            <i class="iconsminds-magnifi-glass"></i>
+        </button>
+        <button type="button" class="btn btn-xs mr-2 mb-1" [ngClass]="activeClass('')" (click)="handleChangeCategory('')">
+            {{ 'qt.branch.clip.all' | translate }}
+        </button>
+        <button type="button" class="btn btn-xs mr-2 mb-1" [ngClass]="activeClass(item)" *ngFor="let item of categories" (click)="handleChangeCategory(item)">
+            {{ 'qt.branch.clip.' + item | translate }}
+        </button>
     </div>
-    <button type="button" class="btn btn-xs btn-outline-primary btn_search mb-1 mr-4" (click)="handleSearch()">
-        <i class="iconsminds-magnifi-glass"></i>
-    </button>
-    <button type="button" class="btn btn-xs mr-2 mb-1" [ngClass]="activeClass('')" (click)="handleChangeCategory('')">
-        {{ 'qt.branch.clip.all' | translate }}
-    </button>
-    <button type="button" class="btn btn-xs mr-2 mb-1" [ngClass]="activeClass(item)" *ngFor="let item of categories" (click)="handleChangeCategory(item)">
-        {{ 'qt.branch.clip.' + item | translate }}
-    </button>
+    <div *ngIf="isAdmin">
+        <button type="button" class="btn btn-primary mr-2 mb-1" (click)="openEditor()">
+            {{ 'pages.add-new' | translate }}
+        </button>
+    </div>
 </div>
 <div class="row">
     <div class="col-md-6 col-lg-4" *ngFor="let item of clips; trackBy: trackById">
@@ -40,29 +47,89 @@
         </div>
     </div>
 </div>
-<p class="text-muted text-center my-5" *ngIf="clips.length === 0">{{ 'qt.branch.clip.empty' | translate }}</p>
+<p class="text-muted text-center my-5" *ngIf="clips.length === 0">{{ 'pages.no_data' | translate }}</p>
 <ng-template #videoTpl>
     <div class="modal-header">
         <h4 class="modal-title">
             {{ current.title[lang] || current.title['en_US'] }}
-            <small class="text-muted ml-2">{{ current.duration }}</small>
         </h4>
         <button type="button" class="close" (click)="closeModal()">
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
-    <div class="modal-body p-0 video_box" *ngIf="current.platform === 'mp4'">
-        <app-player class="video-js" [options]="playerOptions"></app-player>
-    </div>
-    <div class="modal-body p-0" *ngIf="current.platform !== 'mp4'">
-        <div class="clip_embed">
-            <iframe
-                frameborder="0"
-                scrolling="no"
-                allow="autoplay;encrypted-media;fullscreen"
-                allowfullscreen
-                [src]="embedSrc"
-            ></iframe>
+    <ng-container *ngIf="!deleteTarget">
+        <div class="modal-body p-0 video_box" *ngIf="current.platform === 'mp4'">
+            <app-player class="video-js" [options]="playerOptions"></app-player>
         </div>
+        <div class="modal-body p-0" *ngIf="current.platform !== 'mp4'">
+            <div class="clip_embed">
+                <iframe
+                    frameborder="0"
+                    scrolling="no"
+                    allow="autoplay;encrypted-media;fullscreen"
+                    allowfullscreen
+                    [src]="embedSrc"
+                ></iframe>
+            </div>
+        </div>
+        <div class="modal-footer" *ngIf="isAdmin">
+            <button type="button" class="btn btn-outline-primary" (click)="openEditor(current)">{{ 'pages.edit' | translate }}</button>
+            <button type="button" class="btn btn-outline-danger ml-2" (click)="openDelete(current)">{{ 'pages.delete' | translate }}</button>
+        </div>
+    </ng-container>
+    <div class="modal-body text-center" *ngIf="deleteTarget">
+        <h6 class="modal-title mb-4">{{ 'qt.branch.clip.delete_confirm' | translate:{ name: deleteTarget.title[lang] } }}</h6>
+        <button type="button" class="btn btn-outline-danger" (click)="confirmDelete()">{{ 'modal.yes' | translate }}</button>
+        <button type="button" class="btn btn-primary ml-2" (click)="cancelDelete()">{{ 'modal.no' | translate }}</button>
     </div>
+</ng-template>
+
+<ng-template #editorTemplate>
+    <div class="modal-header">
+        <h4 class="modal-title pull-left">{{ (dataForm.id ? 'qt.branch.clip.edit_title' : 'qt.branch.clip.add_title') | translate }}</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="editorModal.hide()"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <form #clipForm="ngForm" novalidate (ngSubmit)="saveData(clipForm)" (submit)="$event.preventDefault()">
+        <div class="modal-body">
+            <div class="language_group" *ngFor="let language of languages">
+                <h6 class="mb-3">{{ language.label }}</h6>
+                <label class="form-group has-top-label">
+                    <input class="form-control" required [(ngModel)]="dataForm.title[language.key]" [name]="'title_' + language.key" #titleInput="ngModel">
+                    <span>{{ 'qt.branch.clip.title' | translate }}:</span>
+                    <div *ngIf="!titleInput.valid && clipForm.submitted" class="invalid-tooltip">{{ 'qt.branch.clip.required' | translate }}</div>
+                </label>
+                <label class="form-group has-top-label">
+                    <textarea class="form-control" rows="3" required [(ngModel)]="dataForm.desc[language.key]" [name]="'desc_' + language.key" #descInput="ngModel"></textarea>
+                    <span>{{ 'qt.branch.clip.desc' | translate }}:</span>
+                    <div *ngIf="!descInput.valid && clipForm.submitted" class="invalid-tooltip">{{ 'qt.branch.clip.required' | translate }}</div>
+                </label>
+            </div>
+            <div class="form-group mt-4">
+                <label for="clip_category">{{ 'qt.branch.clip.category' | translate }}:</label>
+                <select id="clip_category" class="form-control" required name="category" [(ngModel)]="dataForm.category">
+                    <option *ngFor="let item of categories" [value]="item">{{ 'qt.branch.clip.' + item | translate }}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="clip_platform">{{ 'qt.branch.clip.platform' | translate }}:</label>
+                <select id="clip_platform" class="form-control" required name="platform" [(ngModel)]="dataForm.platform">
+                    <option *ngFor="let item of platforms" [value]="item">{{ item === 'youtube' ? 'YouTube' : 'bilibili' }}</option>
+                </select>
+            </div>
+            <label class="form-group has-top-label">
+                <input class="form-control" type="url" required [(ngModel)]="dataForm.src" name="src" #srcInput="ngModel">
+                <span>{{ 'qt.branch.clip.src' | translate }}:</span>
+                <div *ngIf="!srcInput.valid && clipForm.submitted" class="invalid-tooltip">{{ 'qt.branch.clip.required' | translate }}</div>
+            </label>
+            <label class="form-group has-top-label">
+                <input class="form-control" type="url" required [(ngModel)]="dataForm.poster" name="poster" #posterInput="ngModel">
+                <span>{{ 'qt.branch.clip.poster' | translate }}:</span>
+                <div *ngIf="!posterInput.valid && clipForm.submitted" class="invalid-tooltip">{{ 'qt.branch.clip.required' | translate }}</div>
+            </label>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline-primary" (click)="editorModal.hide()">{{ 'pages.cancel' | translate }}</button>
+            <button type="submit" class="btn btn-primary float-right">{{ 'pages.submit' | translate }}</button>
+        </div>
+    </form>
 </ng-template>

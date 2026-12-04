@@ -12,13 +12,13 @@ import java.time.LocalDateTime;
 
 /**
  * A clip shown in the video library. payload holds the raw JSON of that clip
- * ({"title":{four languages}, "desc":{four languages}, "platform":..., "src":..., "poster":..., "duration":...}),
+ * ({"title":{four languages}, "desc":{four languages}, "platform":..., "src":..., "poster":...}),
  * stored as plaintext. category is a column because the list is filtered on it; the two timestamps belong to
  * the write path of the administration channel and are only filled here so the row is never half-built.
  */
 @Entity
 @Table(name = "clip_video")
-public class ClipVideo {
+public class Clip {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,16 +32,19 @@ public class ClipVideo {
     @Column(name = "payload", nullable = false, columnDefinition = "TEXT")
     private String payload;
 
+    @Column(name = "is_deleted", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean isDeleted = false;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public ClipVideo() {
+    public Clip() {
     }
 
-    public ClipVideo(String category, Integer sortOrder, String payload) {
+    public Clip(String category, Integer sortOrder, String payload) {
         this.category = category;
         this.sortOrder = sortOrder;
         this.payload = payload;
@@ -87,6 +90,14 @@ public class ClipVideo {
 
     public void setPayload(String payload) {
         this.payload = payload;
+    }
+
+    public Boolean getIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(Boolean isDeleted) {
+        this.isDeleted = isDeleted;
     }
 
     public LocalDateTime getCreatedAt() {

@@ -14,8 +14,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=nNUgtF-_sz8",
-    "poster": "https://i.ytimg.com/vi/nNUgtF-_sz8/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/nNUgtF-_sz8/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -32,8 +31,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=qqYaJmdt1RE",
-    "poster": "https://i.ytimg.com/vi/qqYaJmdt1RE/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/qqYaJmdt1RE/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -50,8 +48,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=B_zDUEZwkGk",
-    "poster": "https://i.ytimg.com/vi/B_zDUEZwkGk/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/B_zDUEZwkGk/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -68,8 +65,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=mTyf06BWi2w",
-    "poster": "https://i.ytimg.com/vi/mTyf06BWi2w/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/mTyf06BWi2w/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -86,8 +82,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=sicg1spFPOs",
-    "poster": "https://i.ytimg.com/vi/sicg1spFPOs/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/sicg1spFPOs/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -104,8 +99,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=uMLPuRfvmlo",
-    "poster": "https://i.ytimg.com/vi/uMLPuRfvmlo/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/uMLPuRfvmlo/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -122,8 +116,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=LsGo4OjrlLE",
-    "poster": "https://i.ytimg.com/vi/LsGo4OjrlLE/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/LsGo4OjrlLE/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -140,8 +133,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=6NRVtL-hzLs",
-    "poster": "https://i.ytimg.com/vi/6NRVtL-hzLs/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/6NRVtL-hzLs/hqdefault.jpg"
 }, {
     "category": "beginner",
     "title": {
@@ -158,8 +150,7 @@
     },
     "platform": "youtube",
     "src": "https://www.youtube.com/watch?v=u1WdhQSzGFE",
-    "poster": "https://i.ytimg.com/vi/u1WdhQSzGFE/hqdefault.jpg",
-    "duration": ""
+    "poster": "https://i.ytimg.com/vi/u1WdhQSzGFE/hqdefault.jpg"
 }, {
     "category": "intermediate",
     "title": {
@@ -176,8 +167,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV1cKRvBBEL7/",
-    "poster": "https://i2.hdslb.com/bfs/archive/b5891854eec3a0bc14b1ce6268cb9ea5f6e52f1d.jpg",
-    "duration": "02:15"
+    "poster": "https://i2.hdslb.com/bfs/archive/b5891854eec3a0bc14b1ce6268cb9ea5f6e52f1d.jpg"
 }, {
     "category": "intermediate",
     "title": {
@@ -194,8 +184,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV15LHX6bEjx/",
-    "poster": "https://i0.hdslb.com/bfs/archive/37990855f21738271c238e39f6ab260522110a62.jpg",
-    "duration": "07:44"
+    "poster": "https://i0.hdslb.com/bfs/archive/37990855f21738271c238e39f6ab260522110a62.jpg"
 }, {
     "category": "intermediate",
     "title": {
@@ -212,8 +201,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV1oXjH6PEgG/",
-    "poster": "https://i1.hdslb.com/bfs/archive/039b3d57094aa031ac89a95f3dff1240a9d77dbb.jpg",
-    "duration": "05:29"
+    "poster": "https://i1.hdslb.com/bfs/archive/039b3d57094aa031ac89a95f3dff1240a9d77dbb.jpg"
 }, {
     "category": "advanced",
     "title": {
@@ -230,8 +218,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV1UkLc64Epm/",
-    "poster": "https://i2.hdslb.com/bfs/archive/78a55fe452c1bc16a7f484a9fb484f5943bbcc3c.jpg",
-    "duration": "02:33"
+    "poster": "https://i2.hdslb.com/bfs/archive/78a55fe452c1bc16a7f484a9fb484f5943bbcc3c.jpg"
 }, {
     "category": "advanced",
     "title": {
@@ -248,8 +235,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV1mc8y6LEjz/",
-    "poster": "https://i0.hdslb.com/bfs/archive/1d8a2b103004c2bd8bb2521711b78ebe34a62d23.jpg",
-    "duration": "11:34"
+    "poster": "https://i0.hdslb.com/bfs/archive/1d8a2b103004c2bd8bb2521711b78ebe34a62d23.jpg"
 }, {
     "category": "advanced",
     "title": {
@@ -266,8 +252,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV1EKnv6UEfz/",
-    "poster": "https://i0.hdslb.com/bfs/archive/a7654a3672d729deb4e6d111236e57ca12ba94f8.jpg",
-    "duration": "17:09"
+    "poster": "https://i0.hdslb.com/bfs/archive/a7654a3672d729deb4e6d111236e57ca12ba94f8.jpg"
 }, {
     "category": "advanced",
     "title": {
@@ -284,8 +269,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV1QLp363EGK/",
-    "poster": "https://i0.hdslb.com/bfs/archive/134142ee6ce9d57e0542ee0bbec7fb47b6bd1970.jpg",
-    "duration": "1:58:33"
+    "poster": "https://i0.hdslb.com/bfs/archive/134142ee6ce9d57e0542ee0bbec7fb47b6bd1970.jpg"
 }, {
     "category": "advanced",
     "title": {
@@ -302,8 +286,7 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV1Eo4y167jf/",
-    "poster": "https://i1.hdslb.com/bfs/archive/ca9660ff001122f9fb1eddfc1a85c7eff474d014.jpg",
-    "duration": "29:16"
+    "poster": "https://i1.hdslb.com/bfs/archive/ca9660ff001122f9fb1eddfc1a85c7eff474d014.jpg"
 }, {
     "category": "advanced",
     "title": {
@@ -320,6 +303,5 @@
     },
     "platform": "bilibili",
     "src": "https://www.bilibili.com/zh-Hans/video/BV14tpL6UESx/",
-    "poster": "https://i1.hdslb.com/bfs/archive/11a71f390b48af82f938c1172582a092f5947e72.jpg",
-    "duration": "08:35"
+    "poster": "https://i1.hdslb.com/bfs/archive/11a71f390b48af82f938c1172582a092f5947e72.jpg"
 }]

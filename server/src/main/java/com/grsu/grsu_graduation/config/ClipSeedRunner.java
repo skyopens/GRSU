@@ -1,7 +1,7 @@
 package com.grsu.grsu_graduation.config;
 
-import com.grsu.grsu_graduation.entity.ClipVideo;
-import com.grsu.grsu_graduation.repository.ClipVideoRepository;
+import com.grsu.grsu_graduation.entity.Clip;
+import com.grsu.grsu_graduation.repository.ClipRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -22,12 +22,12 @@ import java.io.File;
 public class ClipSeedRunner implements CommandLineRunner {
     private static final Logger LOG = LoggerFactory.getLogger(ClipSeedRunner.class);
 
-    private final ClipVideoRepository repository;
+    private final ClipRepository repository;
     private final ObjectMapper mapper;
     private final String seedFile;
 
     public ClipSeedRunner(
-        ClipVideoRepository repository,
+        ClipRepository repository,
         ObjectMapper mapper,
         @Value("${clip.seed-file}") String seedFile
     ) {
@@ -51,7 +51,7 @@ public class ClipSeedRunner implements CommandLineRunner {
             int count = 0;
 
             for (JsonNode clip : clips) {
-                repository.save(new ClipVideo(clip.get("category").asString(), order++, mapper.writeValueAsString(clip)));
+                repository.save(new Clip(clip.get("category").asString(), order++, mapper.writeValueAsString(clip)));
                 count++;
             }
 
