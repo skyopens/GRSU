@@ -36,3 +36,7 @@
         @include line-clamp($i);
     }
 }
+
+body .simple-notification-wrapper {
+    z-index: 1100;
+}

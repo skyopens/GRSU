@@ -2,8 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ApisResponse } from '../data/api_service';
 
-// 登录成功后后端返回的账户信息，token 需原样放进 Authorization: Bearer 头
-// Account fields returned after a successful login; the token goes into the Authorization header.
 export interface IAuthInfo {
     token: string;
     displayName: string;

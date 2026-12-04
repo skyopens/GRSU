@@ -214,8 +214,6 @@ export class StoreComponent implements OnDestroy {
         this.detailModal = this.modalService.show(this.detailTemplate);
     }
 
-    // 深拷贝四语字段，避免编辑尚未保存时直接改动详情和列表对象。
-    // Clone multilingual fields so cancelling an edit cannot mutate the visible item.
     openEditor(item?: StoreItem): void {
         this.resetForm();
         if (item) {

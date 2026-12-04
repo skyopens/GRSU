@@ -67,7 +67,6 @@ export class TopnavComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
-        // 顶栏登录态：本地有会话就显示账户名，否则显示 Login 入口
         // Topnav login state: show the account name when a local session exists, otherwise the Login link.
         this.isLoggedIn = this.authService.isLoggedIn();
         const info = this.authService.getInfo();
@@ -118,8 +117,6 @@ export class TopnavComponent implements OnInit, OnDestroy {
 
     onSignOut(): void {
         this.authService.logout().subscribe(() => {
-            // 登出后直接刷新：顶栏与各组件状态全部回到访客形态，不做路由跳转
-            // Reload after logout so every component returns to the visitor state; no navigation.
             window.location.reload();
         });
     }
