@@ -10,4 +10,6 @@ public interface SessionRepository extends JpaRepository<Session, Long> {
     Optional<Session> findByTokenHash(String tokenHash);
 
     long deleteByExpiresAtBefore(LocalDateTime now);
+
+    long deleteByUserId(Long userId);
 }

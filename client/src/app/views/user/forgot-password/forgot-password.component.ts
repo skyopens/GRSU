@@ -1,7 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NotificationsService, NotificationType } from 'angular2-notifications';
-import { Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/auth_service';
 
 @Component({
@@ -13,7 +12,7 @@ export class ForgotPasswordComponent {
     buttonDisabled = false;
     buttonState = '';
 
-    constructor(private authService: AuthService, private notifications: NotificationsService, private router: Router) { }
+    constructor(private authService: AuthService, private notifications: NotificationsService) { }
 
 
 
@@ -23,17 +22,12 @@ export class ForgotPasswordComponent {
             this.buttonState = 'show-spinner';
 
             this.authService.sendPasswordEmail(this.passwordForm.value.email).then(() => {
-                this.notifications.create('Done', 'Password reset email is sent, you will be redirected to Reset Password page!',
-                    NotificationType.Bare, { theClass: 'outline primary', timeOut: 6000, showProgressBar: true });
+                this.notifications.create('Done', 'Password reset email is sent.', NotificationType.Bare);
                 this.buttonDisabled = false;
                 this.buttonState = '';
-                setTimeout(() => {
-                    this.router.navigate(['user/reset-password']);
-                }, 6000);
 
             }).catch((error) => {
-                this.notifications.create('Error', error.message,
-                    NotificationType.Bare, { theClass: 'outline primary', timeOut: 6000, showProgressBar: false });
+                this.notifications.create('Error', error.message, NotificationType.Bare);
                 this.buttonDisabled = false;
                 this.buttonState = '';
             });

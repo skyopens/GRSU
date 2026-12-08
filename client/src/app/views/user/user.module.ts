@@ -7,11 +7,10 @@ import { UserComponent } from './user.component';
 import { UserRoutingModule } from './user.routing';
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/shared/shared_module';
-import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ComponentsStateButtonModule } from 'src/app/components/state-button/components.state-button.module';
 
 @NgModule({
-    declarations: [LoginComponent, RegisterComponent, ForgotPasswordComponent, UserComponent, ResetPasswordComponent],
+    declarations: [LoginComponent, RegisterComponent, ForgotPasswordComponent, UserComponent],
     imports: [
         CommonModule,
         UserRoutingModule,

@@ -191,7 +191,7 @@ export class ClipComponent implements OnDestroy {
             const request = payload.id ? this.clip.updateClip(payload) : this.clip.createClip(payload);
             request.subscribe(() => {
                 this.editorModal.hide();
-                this.notify('qt.branch.clip.save_success');
+                this.notify();
                 this.loadClips();
             });
         }
@@ -210,18 +210,17 @@ export class ClipComponent implements OnDestroy {
             this.clip.deleteClip({ id: this.deleteTarget.id }).subscribe(() => {
                 this.deleteTarget = null;
                 this.modalRef.hide();
-                this.notify('qt.branch.clip.delete_success');
+                this.notify();
                 this.loadClips();
             });
         }
     }
 
-    private notify(message: string): void {
+    private notify(): void {
         this.notifications.create(
-            this.translate.instant('alert.success'),
-            this.translate.instant(message),
-            NotificationType.Success,
-            { theClass: 'outline', timeOut: 3000, showProgressBar: false }
+            this.translate.instant('alert.notification-success'),
+            this.translate.instant('qt.okays.common_desc'),
+            NotificationType.Success
         );
     }
 

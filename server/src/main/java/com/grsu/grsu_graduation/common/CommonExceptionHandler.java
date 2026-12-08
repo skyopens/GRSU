@@ -12,13 +12,18 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 // 将控制器未单独处理的异常统一转换成前端约定的响应信封。
 @RestControllerAdvice
 public class CommonExceptionHandler {
-    // 表单校验只区分必填项缺失和格式错误，避免向前端暴露字段级英文提示。
+    // 约束自己带了 qt.failures 文案时优先用它，个别字段可以给出更具体的说明。
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApisResponse<String>> handleValidationException(MethodArgumentNotValidException ex) {
         String failure = "qt.failures.validation_invalid";
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
+            String message = error.getDefaultMessage();
             if ("NotBlank".equals(error.getCode()) || "NotNull".equals(error.getCode())) {
                 failure = "qt.failures.validation_required";
+                break;
+            }
+            if (message != null && message.startsWith("qt.failures.")) {
+                failure = message;
                 break;
             }
         }

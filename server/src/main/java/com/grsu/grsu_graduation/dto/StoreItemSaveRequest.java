@@ -40,12 +40,12 @@ public class StoreItemSaveRequest {
 
     @NotNull
     @DecimalMin(value = "0.0")
-    @Digits(integer = 10, fraction = 1)
+    @Digits(integer = 4, fraction = 1, message = "qt.failures.store_price_digits_invalid")
     private Double price_normal;
 
     @NotNull
     @DecimalMin(value = "0.0")
-    @Digits(integer = 10, fraction = 1)
+    @Digits(integer = 4, fraction = 1, message = "qt.failures.store_price_digits_invalid")
     private Double price_member;
 
     public Long getId() {

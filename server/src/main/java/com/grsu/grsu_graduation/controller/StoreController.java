@@ -29,7 +29,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/apis/store")
 public class StoreController {
-    private static final int MAX_PAGE_SIZE = 200;
+    private static final int MAX_PAGE_SIZE = 50;
 
     private final StoreSubRepository subRepository;
     private final StoreItemRepository itemRepository;
@@ -69,8 +69,6 @@ public class StoreController {
 
         if (queries.getPageSize() < 1 || queries.getPageSize() > MAX_PAGE_SIZE) {
             result = badRequest("qt.failures.store_page_size_invalid");
-        } else if (queries.getCurrentPage() < 1) {
-            result = badRequest("qt.failures.store_current_page_invalid");
         } else {
             StoreSub subRow = subRepository.findByTabKeyAndSubKey(queries.getTab(), queries.getSub()).orElse(null);
 
@@ -125,8 +123,6 @@ public class StoreController {
         StoreItem row = request.getId() == null ? null : queryService.findActive(request.getId());
         if (row == null) {
             result = notFound("qt.failures.store_item_not_found");
-        } else if (!sameCategory(row, request)) {
-            result = badRequest("qt.failures.store_category_mismatch");
         } else {
             StoreItem saved = queryService.update(row, request);
             if (saved == null) {
@@ -138,11 +134,6 @@ public class StoreController {
         return result;
     }
 
-    private boolean sameCategory(StoreItem row, StoreItemSaveRequest request) {
-        StoreSub sub = subRepository.findById(row.getSubId()).orElse(null);
-        return sub != null && sub.getTabKey().equals(request.getTab()) && sub.getSubKey().equals(request.getSub());
-    }
-
     @DeleteMapping("/items")
     public ResponseEntity<ApisResponse<Object>> deleteItem(@RequestParam("id") Long id) {
         ResponseEntity<ApisResponse<Object>> result;
@@ -151,7 +142,7 @@ public class StoreController {
             result = notFound("qt.failures.store_item_not_found");
         } else {
             queryService.softDelete(row);
-            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, "qt.failures.delete_success"));
+            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, null));
         }
         return result;
     }

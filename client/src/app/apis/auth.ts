@@ -9,9 +9,23 @@ export interface IAuthInfo {
     expiresAt: string;
 }
 
+export interface IAccountInfo {
+    username: string;
+    displayName: string;
+}
+
+export interface IAccountUpdate {
+    displayName: string;
+    currentPassword: string;
+    password: string;
+    passwordAgain: string;
+}
+
 export interface AuthApi {
     login(data: { username: string; password: string; }): Observable<ApisResponse<IAuthInfo>>;
     logout(): Observable<ApisResponse<string>>;
+    getAccount(): Observable<ApisResponse<IAccountInfo>>;
+    updateAccount(data: IAccountUpdate): Observable<ApisResponse<IAccountInfo>>;
 }
 
 export function loadAuthApi(http: HttpClient, baseURL: string): AuthApi {
@@ -21,6 +35,12 @@ export function loadAuthApi(http: HttpClient, baseURL: string): AuthApi {
         },
         logout(): Observable<ApisResponse<string>> {
             return http.post<ApisResponse<string>>(`${baseURL}/apis/auth/logout`, {});
+        },
+        getAccount(): Observable<ApisResponse<IAccountInfo>> {
+            return http.get<ApisResponse<IAccountInfo>>(`${baseURL}/apis/auth/account`);
+        },
+        updateAccount(data: IAccountUpdate): Observable<ApisResponse<IAccountInfo>> {
+            return http.put<ApisResponse<IAccountInfo>>(`${baseURL}/apis/auth/account`, data);
         }
     };
 }

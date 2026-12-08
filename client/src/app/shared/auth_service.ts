@@ -6,7 +6,8 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { getUserRole } from 'src/app/utils/util';
 import { UserRole } from './auth_roles';
-import { loadAuthApi, IAuthInfo } from '../apis/auth';
+import { loadAuthApi, IAuthInfo, IAccountInfo, IAccountUpdate } from '../apis/auth';
+import { ApisResponse } from '../data/api_service';
 
 export interface ISignInCredentials {
     username: string;
@@ -34,6 +35,26 @@ export class AuthService {
 
     constructor(private fireAuth: AngularFireAuth, private http: HttpClient) {
         this.auth = loadAuthApi(this.http, environment.baseURL);
+    }
+
+    // Account page data for the logged-in administrator.
+    getAccount(): Observable<ApisResponse<IAccountInfo>> {
+        const result = this.auth.getAccount();
+        return result;
+    }
+
+    updateAccount(data: IAccountUpdate): Observable<ApisResponse<IAccountInfo>> {
+        const result = this.auth.updateAccount(data).pipe(
+            map((res) => {
+                const info = this.getInfo();
+                if (info) {
+                    info.displayName = res.data.displayName;
+                    localStorage.setItem(INFO_KEY, JSON.stringify(info));
+                }
+                return res;
+            })
+        );
+        return result;
     }
 
     // Backend token login

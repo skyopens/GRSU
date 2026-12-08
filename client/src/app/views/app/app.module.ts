@@ -10,11 +10,14 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app.routing';
 import { SharedModule } from 'src/app/shared/shared_module';
 import { LayoutContainersModule } from 'src/app/containers/layout/layout.containers.module';
+import { FormsModule } from '@angular/forms';
+import { ResetPasswordComponent } from '../user/reset-password/reset-password.component';
 
 @NgModule({
-    declarations: [BlankPageComponent, VienComponent, TodoComponent, AppComponent],
+    declarations: [BlankPageComponent, VienComponent, TodoComponent, ResetPasswordComponent, AppComponent],
     imports: [
         CommonModule,
+        FormsModule,
         AppRoutingModule,
         SharedModule,
         LayoutContainersModule,

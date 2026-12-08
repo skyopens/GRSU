@@ -1,7 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { NotificationsService, NotificationType } from 'angular2-notifications';
 import { Router } from '@angular/router';
+import { NotificationsService, NotificationType } from 'angular2-notifications';
+import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from 'src/app/shared/auth_service';
 
 @Component({
@@ -9,50 +10,69 @@ import { AuthService } from 'src/app/shared/auth_service';
     templateUrl: './reset-password.component.html',
 })
 export class ResetPasswordComponent {
-    @ViewChild('resetForm') resetForm: NgForm;
-    emailModel = 'demo@vien.com';
-    passwordModel = 'demovien1122';
+    @ViewChild('passwordForm') passwordForm: NgForm;
+    account = '';
+    nickname = '';
+    currentPassword = '';
+    password = '';
+    passwordAgain = '';
+    saving = false;
 
-    buttonDisabled = false;
-    buttonState = '';
-
+    // Local data fills the form first; the account query replaces it with the real username and latest nickname.
     constructor(
         private authService: AuthService,
-        private notifications: NotificationsService,
-        private router: Router
-    ) { }
-
+        private router: Router,
+        private translate: TranslateService,
+        private notifications: NotificationsService
+    ) {
+        const info = this.authService.getInfo();
+        if (info) {
+            this.nickname = info.displayName;
+        }
+        this.authService.getAccount().subscribe((res) => {
+            this.account = res.data.username;
+            this.nickname = res.data.displayName;
+        });
+    }
 
     onSubmit(): void {
-        if (this.resetForm.valid && !this.buttonDisabled) {
-            this.buttonDisabled = true;
-            this.buttonState = 'show-spinner';
-
-            this.authService
-                .resetPassword(this.resetForm.value)
-                .then((data) => {
-                    this.notifications.create(
-                        'Done',
-                        'Password reset completed, you will be redirected to Login page!',
-                        NotificationType.Bare,
-                        { theClass: 'outline primary', timeOut: 6000, showProgressBar: true }
-                    );
-                    this.buttonDisabled = false;
-                    this.buttonState = '';
-                    setTimeout(() => {
-                        this.router.navigate(['user/login']);
-                    }, 6000);
-                })
-                .catch((error) => {
-                    this.buttonDisabled = false;
-                    this.buttonState = '';
-                    this.notifications.create(
-                        'Error',
-                        error.message,
-                        NotificationType.Bare,
-                        { theClass: 'outline primary', timeOut: 6000, showProgressBar: false }
-                    );
+        if (!this.saving) {
+            if (this.password !== '' && this.password.length < 5) {
+                this.showValidationError('qt.failures.password_too_short');
+            } else if (!this.passwordForm.valid) {
+                this.showValidationError('qt.failures.validation_required');
+            } else if (this.password !== this.passwordAgain) {
+                this.showValidationError('qt.failures.password_mismatch');
+            } else if (this.password !== '' && this.currentPassword === '') {
+                this.showValidationError('qt.failures.validation_required');
+            } else {
+                this.saving = true;
+                this.authService.updateAccount({
+                    displayName: this.nickname,
+                    currentPassword: this.currentPassword,
+                    password: this.password,
+                    passwordAgain: this.passwordAgain
+                }).subscribe(() => {
+                    this.saving = false;
+                    const key = this.password !== '' ? 'qt.okays.account_updated' : 'qt.okays.nickname_updated';
+                    this.notifications.create(this.translate.instant('alert.notification-success'), this.translate.instant(key),
+                        NotificationType.Success);
+                    if (this.password !== '') {
+                        this.authService.clearLocal();
+                        this.router.navigate(['/user/login']);
+                    } else {
+                        // 昵称变了，顶栏在页面加载时才读，所以重载一次让它跟上
+                        setTimeout(() => { window.location.reload(); }, 1000);
+                    }
+                }, () => {
+                    this.saving = false;
                 });
+            }
         }
+    }
+
+    private showValidationError(key: string): void {
+        this.notifications.create(this.translate.instant('alert.notification-error'), this.translate.instant(key),
+            NotificationType.Error);
     }
 }

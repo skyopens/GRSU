@@ -24,8 +24,7 @@ export class RegisterComponent {
             this.authService.register(this.registerForm.value).then((user) => {
                 this.router.navigate([environment.adminRoot]);
             }).catch((error) => {
-                this.notifications.create('Error', error.message,
-                    NotificationType.Bare, { theClass: 'outline primary', timeOut: 6000, showProgressBar: false });
+                this.notifications.create('Error', error.message, NotificationType.Bare);
                 this.buttonDisabled = false;
                 this.buttonState = '';
             });

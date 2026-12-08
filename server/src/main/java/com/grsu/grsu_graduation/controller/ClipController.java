@@ -92,7 +92,7 @@ public class ClipController {
             result = notFound("qt.failures.clip_not_found");
         } else {
             clipService.softDelete(row);
-            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, "qt.failures.delete_success"));
+            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, null));
         }
         return result;
     }

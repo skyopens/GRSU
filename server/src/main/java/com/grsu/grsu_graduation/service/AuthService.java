@@ -1,5 +1,6 @@
 package com.grsu.grsu_graduation.service;
 
+import com.grsu.grsu_graduation.dto.AccountUpdateRequest;
 import com.grsu.grsu_graduation.dto.LoginResponse;
 import com.grsu.grsu_graduation.entity.Session;
 import com.grsu.grsu_graduation.entity.User;
@@ -54,6 +55,34 @@ public class AuthService {
             result = new LoginResponse(token, user.getDisplayName(), user.getType(), expiresAt);
         } else {
             result = null;
+        }
+        return result;
+    }
+
+    // 昵称和密码在同一个事务里更新；密码为空时只改昵称，改密码后清掉该用户的全部会话。
+    @Transactional
+    public String updateAccount(User user, AccountUpdateRequest request) {
+        String result = "";
+        boolean changePassword = request.getPassword() != null && request.getPassword().length() > 0;
+        if (changePassword) {
+            if (request.getCurrentPassword() == null || !hasher.verify(request.getCurrentPassword(), user.getPasswordHash())) {
+                result = "qt.failures.current_password_invalid";
+            } else if (request.getPassword().length() < 5) {
+                result = "qt.failures.password_too_short";
+            } else if (request.getPassword().length() > 16) {
+                result = "qt.failures.password_too_long";
+            } else if (!request.getPassword().equals(request.getPasswordAgain())) {
+                result = "qt.failures.password_mismatch";
+            }
+        }
+
+        if (result.isEmpty()) {
+            user.setDisplayName(request.getDisplayName().trim());
+            if (changePassword) {
+                user.setPasswordHash(hasher.hash(request.getPassword()));
+                sessions.deleteByUserId(user.getId());
+            }
+            users.save(user);
         }
         return result;
     }

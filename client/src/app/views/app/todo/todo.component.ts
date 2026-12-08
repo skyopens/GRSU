@@ -125,9 +125,9 @@ export class TodoComponent implements AfterViewInit, OnDestroy {
         saveAPI.subscribe(() => {
             this.addNewModalRef.hide();
             this.notifications.create(
-                this.translate.instant('alert.success'),
                 this.translate.instant('alert.notification-success'),
-                NotificationType.Success, { theClass: 'outline', timeOut: 2200, showProgressBar: false }
+                this.translate.instant('qt.okays.common_desc'),
+                NotificationType.Success
             );
             this.getData();
         });
@@ -139,9 +139,9 @@ export class TodoComponent implements AfterViewInit, OnDestroy {
         });
         this.apiService.todo.requestDelete({ ids: data }).subscribe(() => {
             this.notifications.create(
-                this.translate.instant('alert.success'),
                 this.translate.instant('alert.notification-success'),
-                NotificationType.Success, { theClass: 'outline', timeOut: 2200, showProgressBar: false }
+                this.translate.instant('qt.okays.common_desc'),
+                NotificationType.Success
             );
             this.getData();
         });

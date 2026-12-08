@@ -2,13 +2,18 @@ package com.grsu.grsu_graduation.controller;
 
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.StatusCode;
+import com.grsu.grsu_graduation.dto.AccountResponse;
+import com.grsu.grsu_graduation.dto.AccountUpdateRequest;
 import com.grsu.grsu_graduation.dto.LoginRequest;
 import com.grsu.grsu_graduation.dto.LoginResponse;
+import com.grsu.grsu_graduation.entity.User;
 import com.grsu.grsu_graduation.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -49,5 +54,59 @@ public class AuthController {
             result = "logged out";
         }
         return ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, result));
+    }
+
+    // Returns the current administrator; the interceptor allows GET requests, so the session is checked here.
+    @GetMapping("/account")
+    public ResponseEntity<ApisResponse<Object>> getAccount(
+        @RequestHeader(value = "Authorization", required = false) String authorization
+    ) {
+        ResponseEntity<ApisResponse<Object>> result;
+        User user = currentUser(authorization);
+        if (user == null) {
+            result = unauthorized();
+        } else {
+            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY,
+                new AccountResponse(user.getUsername(), user.getDisplayName())));
+        }
+        return result;
+    }
+
+    @PutMapping("/account")
+    public ResponseEntity<ApisResponse<Object>> updateAccount(
+        @Valid @RequestBody AccountUpdateRequest request,
+        @RequestHeader(value = "Authorization", required = false) String authorization
+    ) {
+        ResponseEntity<ApisResponse<Object>> result;
+        User user = currentUser(authorization);
+        if (user == null) {
+            result = unauthorized();
+        } else {
+            String failure = authService.updateAccount(user, request);
+            if (!failure.isEmpty()) {
+                result = ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ApisResponse<>(StatusCode.BAD_REQUEST, failure));
+            } else {
+                result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY,
+                    new AccountResponse(user.getUsername(), user.getDisplayName())));
+            }
+        }
+        return result;
+    }
+
+    private User currentUser(String authorization) {
+        User result = null;
+        String token = AuthService.bearerToken(authorization);
+        if (token != null) {
+            result = authService.validate(token);
+        } else {
+            result = null;
+        }
+        return result;
+    }
+
+    private ResponseEntity<ApisResponse<Object>> unauthorized() {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
+            new ApisResponse<>(StatusCode.UNAUTHORIZED, "qt.failures.session_expired")
+        );
     }
 }

@@ -4,6 +4,7 @@ import { SidebarService, ISidebar } from '../sidebar/sidebar.service';
 import { LangService, Language } from 'src/app/shared/lang_service';
 import { AuthService } from 'src/app/shared/auth_service';
 import { getThemeColor, setThemeColor } from 'src/app/utils/util';
+import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-topnav',
@@ -14,6 +15,7 @@ export class TopnavComponent implements OnInit, OnDestroy {
     subscription: Subscription;
     userName = '';
     isLoggedIn = false;
+    accountUrl = `${environment.adminRoot}/reset-password`;
     languages: Language[];
     currentLanguage: string;
     isSingleLang;

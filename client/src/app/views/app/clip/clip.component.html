@@ -117,12 +117,12 @@
                 </select>
             </div>
             <label class="form-group has-top-label">
-                <input class="form-control" type="url" required [(ngModel)]="dataForm.src" name="src" #srcInput="ngModel">
+                <input class="form-control" required [(ngModel)]="dataForm.src" name="src" #srcInput="ngModel">
                 <span>{{ 'qt.branch.clip.src' | translate }}:</span>
                 <div *ngIf="!srcInput.valid && clipForm.submitted" class="invalid-tooltip">{{ 'qt.branch.clip.required' | translate }}</div>
             </label>
             <label class="form-group has-top-label">
-                <input class="form-control" type="url" required [(ngModel)]="dataForm.poster" name="poster" #posterInput="ngModel">
+                <input class="form-control" required [(ngModel)]="dataForm.poster" name="poster" #posterInput="ngModel">
                 <span>{{ 'qt.branch.clip.poster' | translate }}:</span>
                 <div *ngIf="!posterInput.valid && clipForm.submitted" class="invalid-tooltip">{{ 'qt.branch.clip.required' | translate }}</div>
             </label>

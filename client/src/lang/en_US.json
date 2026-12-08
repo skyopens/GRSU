@@ -23,6 +23,7 @@
         "reset-password-button": "Reset",
         "buy": "BUY",
         "username": "Username",
+        "account": "Account settings",
         "code": "Reset Code"
     },
     "menu": {
@@ -341,7 +342,6 @@
         "success": "Success",
         "warning": "Warning",
         "error": "Error",
-        "error_title": "Error!",
         "error_request": "Request failed. Please try again later.",
         "filled": "Filled",
         "primary-text": "This is a primary alert—check it out!",
@@ -778,6 +778,13 @@
         "vertical": "Vertical"
     },
     "qt": {
+        "user": {
+            "account": "Account",
+            "nickname": "Nickname",
+            "current_password": "Current password",
+            "password": "New password",
+            "password_again": "Confirm new password"
+        },
         "header": "Preface",
         "title": "Some Words to Say",
         "perface": "QQ Tang and Bubble Tang took up a big part of our childhood. There, we gained a great deal of joy and laughter, and of course anger and helplessness as well. We watched them grow step by step, mature, and reach their peak, and then watched them become overrun by cheats and slowly decline. Even now, most people who still play these two games are no longer simply playing the games themselves, but the nostalgia behind them. Bubble Tang is still manageable, but QQ Tang has now even reached the point where you may need to install a virtual machine just to play it. While playing, besides reliving the fun of those years, we can also faintly feel the possibility that the servers may shut down at any time. Therefore, I am collecting some QT materials here, so that if the game ever closes, you can still come here and remember that there was once such a beautiful part of our past........",
@@ -1024,9 +1031,7 @@
                 "amount_invalid": "Enter an integer greater than or equal to 0",
                 "unit": "Item unit",
                 "price_invalid": "Enter a price of at least 0 with no more than one decimal place",
-                "save_success": "Item saved successfully",
-                "delete_confirm": "Delete \"{{name}}\"?",
-                "delete_success": "Item deleted successfully"
+                "delete_confirm": "Delete \"{{name}}\"?"
             },
             "clip": {
                 "all": "All",
@@ -1044,9 +1049,7 @@
                 "platform": "Video platform",
                 "src": "Video URL",
                 "poster": "Poster URL",
-                "save_success": "Video saved successfully",
-                "delete_confirm": "Delete \"{{name}}\"?",
-                "delete_success": "Video deleted successfully"
+                "delete_confirm": "Delete \"{{name}}\"?"
             },
             "unit": {
                 "count": "pc(s)",
@@ -1059,19 +1062,25 @@
             "request_invalid": "The request cannot be processed. Check the submitted data.",
             "internal_error": "Internal server error. Please try again later.",
             "session_expired": "Your session has expired. Please log in again.",
-            "login_failed": "Incorrect username or password",
-            "validation_required": "Required fields are missing",
-            "validation_invalid": "Some submitted values have an invalid format",
-            "clip_platform_mismatch": "The video URL does not match the selected platform",
-            "clip_not_found": "The video does not exist or has been deleted",
-            "store_tab_not_found": "Top-level category not found",
-            "store_page_size_invalid": "The page size must be between 1 and 200",
-            "store_current_page_invalid": "The current page number must be greater than or equal to 1",
-            "store_sub_not_found": "Subcategory not found",
-            "store_picture_invalid": "The image must be a valid jpg, png, webp, or gif file no larger than 100KB",
-            "store_item_not_found": "The item does not exist or has been deleted",
-            "store_category_mismatch": "The selected category does not match the item's current category",
-            "delete_success": "Deleted"
+            "login_failed": "Incorrect username or password!",
+            "current_password_invalid": "The current password is incorrect!",
+            "password_mismatch": "The two new passwords do not match!",
+            "password_too_short": "The new password must be at least 5 characters!",
+            "password_too_long": "The new password must be no more than 16 characters!",
+            "validation_required": "Required fields are missing!",
+            "validation_invalid": "Some submitted values have an invalid format!",
+            "clip_platform_mismatch": "The video URL does not match the selected platform!",
+            "clip_not_found": "The video does not exist or has been deleted.",
+            "store_tab_not_found": "Top-level category not found.",
+            "store_page_size_invalid": "The page size must be between 1 and 50!",
+            "store_price_digits_invalid": "The price cannot exceed 9999.9 and can have at most 1 decimal place!",
+            "store_sub_not_found": "Subcategory not found.",
+            "store_picture_invalid": "The image must be a valid jpg, png, webp, or gif file no larger than 100KB!",
+            "store_item_not_found": "The item does not exist or has been deleted."        },
+        "okays": {
+            "common_desc": "The operation completed successfully!",
+            "account_updated": "Account settings saved. Please log in again with your new password!",
+            "nickname_updated": "Nickname saved!"
         }
     }
 }

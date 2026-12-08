@@ -109,10 +109,9 @@ export class ApiInterceptor implements HttpInterceptor {
 
     private notifyError(error: any): void {
         this.notifications.create(
-            this.translate.instant('alert.error_title'),
+            this.translate.instant('alert.notification-error'),
             this.errorMessage(error),
-            NotificationType.Error,
-            { theClass: 'outline', timeOut: 4000, showProgressBar: false }
+            NotificationType.Error
         );
     }
 

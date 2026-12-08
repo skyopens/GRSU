@@ -297,7 +297,7 @@ export class StoreComponent implements OnDestroy {
             const request = payload.id ? this.store.updateItem(payload) : this.store.createItem(payload);
             request.subscribe(() => {
                 this.editorModal.hide();
-                this.notify('qt.branch.store.save_success');
+                this.notify();
                 this.requestData();
             });
         }
@@ -319,18 +319,17 @@ export class StoreComponent implements OnDestroy {
                 if (this.detailModal) {
                     this.detailModal.hide();
                 }
-                this.notify('qt.branch.store.delete_success');
+                this.notify();
                 this.requestData();
             });
         }
     }
 
-    private notify(message: string): void {
+    private notify(): void {
         this.notifications.create(
-            this.translate.instant('alert.success'),
-            this.translate.instant(message),
-            NotificationType.Success,
-            { theClass: 'outline', timeOut: 3000, showProgressBar: false }
+            this.translate.instant('alert.notification-success'),
+            this.translate.instant('qt.okays.common_desc'),
+            NotificationType.Success
         );
     }
 

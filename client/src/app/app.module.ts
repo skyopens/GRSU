@@ -28,7 +28,7 @@ import { CommonLoadingComponent } from './components/common_loading/common_loadi
         ModalModule.forRoot(),
         HttpClientModule,
         AngularFireModule.initializeApp(environment.firebase),
-        SimpleNotificationsModule.forRoot()
+        SimpleNotificationsModule.forRoot({ theClass: 'outline', timeOut: 2200, showProgressBar: false })
     ],
     declarations: [
         AppComponent,
