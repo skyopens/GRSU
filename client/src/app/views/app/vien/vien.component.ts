@@ -71,13 +71,13 @@ export class VienComponent implements AfterViewInit, OnDestroy {
     private langSub: Subscription;
 
     constructor(private translate: TranslateService, private sanitizer: DomSanitizer) {
-        this.refreshText();
+        this.loadData();
         this.langSub = this.translate.onLangChange.subscribe(() => {
-            this.refreshText();
+            this.loadData();
         });
     }
 
-    private refreshText(): void {
+    private loadData(): void {
         this.stats = this.listOf('qt.branch.guide.stats');
         this.timeline = this.listOf('qt.branch.guide.timeline');
         this.loopSteps = this.listOf('qt.branch.guide.loop.steps');

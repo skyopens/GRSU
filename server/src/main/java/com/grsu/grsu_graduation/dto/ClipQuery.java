@@ -1,15 +1,11 @@
 package com.grsu.grsu_graduation.dto;
 
-/**
- * Query parameters for the clip list.
- * Spring binds ?category=&search=&lang= onto this object automatically, which is the same shape as the
- * queries passed by getClips in the frontend apis/clip.ts.
- * category / search / lang are optional: the defaults below mean "all categories, no filter, Chinese".
- */
+/** 视频列表的查询参数，字段名跟前端apis/clip.ts里getClips传的对象一一对应。 */
 public class ClipQuery {
     private String category = "";
     private String search = "";
     private String lang = "zh_CN";
+    private boolean recheck = false;
 
     public String getCategory() {
         return category;
@@ -33,5 +29,13 @@ public class ClipQuery {
 
     public void setLang(String lang) {
         this.lang = lang;
+    }
+
+    public boolean isRecheck() {
+        return recheck;
+    }
+
+    public void setRecheck(boolean recheck) {
+        this.recheck = recheck;
     }
 }

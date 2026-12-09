@@ -29,6 +29,10 @@ export class ResetPasswordComponent {
         if (info) {
             this.nickname = info.displayName;
         }
+        this.loadData();
+    }
+
+    private loadData(): void {
         this.authService.getAccount().subscribe((res) => {
             this.account = res.data.username;
             this.nickname = res.data.displayName;

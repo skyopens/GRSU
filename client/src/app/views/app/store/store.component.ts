@@ -146,10 +146,10 @@ export class StoreComponent implements OnDestroy {
         this.dataList = [];
         this.pager.total = 0;
         this.searchKey = '';
-        this.requestData();
+        this.loadData();
     }
 
-    requestData(): void {
+    loadData(): void {
         const sub = this.tabList[this.activeIdx];
         if (sub) {
             const queries = {
@@ -165,7 +165,7 @@ export class StoreComponent implements OnDestroy {
                 const maxPage = Math.max(1, Math.ceil(res.total / this.pager.size));
                 if (this.pager.page > maxPage) {
                     this.pager.page = maxPage;
-                    this.requestData();
+                    this.loadData();
                 } else {
                     this.dataList = res.items;
                     this.pager.total = res.total;
@@ -178,19 +178,19 @@ export class StoreComponent implements OnDestroy {
         // 切 tab 时 pager.page 已被重置为 1，ngModel 会回写并再触发一次 pageChanged，这里挡掉重复请求
         if (ev.page !== this.pager.page) {
             this.pager.page = ev.page;
-            this.requestData();
+            this.loadData();
         }
     }
 
     handleSearch(): void {
         this.pager.page = 1;
-        this.requestData();
+        this.loadData();
     }
 
     onChangeOrderBy(item: { label: string; value: string; }): void {
         this.itemOrder = item;
         this.pager.page = 1;
-        this.requestData();
+        this.loadData();
     }
 
     openModal(item: StoreItem): void {
@@ -298,7 +298,7 @@ export class StoreComponent implements OnDestroy {
             request.subscribe(() => {
                 this.editorModal.hide();
                 this.notify();
-                this.requestData();
+                this.loadData();
             });
         }
     }
@@ -320,7 +320,7 @@ export class StoreComponent implements OnDestroy {
                     this.detailModal.hide();
                 }
                 this.notify();
-                this.requestData();
+                this.loadData();
             });
         }
     }

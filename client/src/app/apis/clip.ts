@@ -18,6 +18,7 @@ export interface IClip {
     platform: 'youtube' | 'bilibili' | 'mp4';
     src: string;
     poster: string;
+    prohibited?: boolean;
 }
 
 export interface IClipSaveData {
@@ -34,7 +35,7 @@ export interface IClipSaveData {
 export type ClipListResponse = ApisResponse<IClip[]>;
 
 export interface ClipApi {
-    getClips(queries: { category: string; search: string; lang: string; }): Observable<ClipListResponse>;
+    getClips(queries: { category: string; search: string; lang: string; recheck: boolean; }): Observable<ClipListResponse>;
     postCreate(data: IClipSaveData): Observable<ApisResponse<number>>;
     putUpdate(data: IClipSaveData): Observable<ApisResponse<number>>;
     requestDelete(queries: { id: number; }): Observable<ApisResponse<string>>;
@@ -42,8 +43,9 @@ export interface ClipApi {
 
 export function loadClipApi(http: HttpClient, baseURL: string): ClipApi {
     return {
-        getClips(queries: { category: string; search: string; lang: string; }): Observable<ClipListResponse> {
-            return http.get<ClipListResponse>(`${baseURL}/apis/clips`, { params: queries });
+        getClips(queries: { category: string; search: string; lang: string; recheck: boolean; }): Observable<ClipListResponse> {
+            const queriesParams = Object.assign(queries, { recheck: queries.recheck.toString() });
+            return http.get<ClipListResponse>(`${baseURL}/apis/clips`, { params: queriesParams });
         },
 
         postCreate(data: IClipSaveData): Observable<ApisResponse<number>> {

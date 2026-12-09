@@ -14,7 +14,7 @@ export class ClipService {
 
     constructor(private api: ApiService) { }
 
-    getClips(queries: { category: string; search: string; lang: string; }): Observable<IClip[]> {
+    getClips(queries: { category: string; search: string; lang: string; recheck: boolean; }): Observable<IClip[]> {
         let result: Observable<IClip[]>;
 
         if (environment.hasBackend) {
@@ -60,7 +60,7 @@ export class ClipService {
         return this.cache;
     }
 
-    // 本地模式没有 SQL，分类筛选和标题搜索在这里模拟，口径与后端保持一致
+    // 本地模式没有SQL，分类筛选和标题搜索在这里模拟，口径与后端保持一致
     private filterClips(all: IClip[], queries: { category: string; search: string; lang: string; }): IClip[] {
         const keyword = queries.search.trim().toLowerCase();
         return all.filter((item) => {

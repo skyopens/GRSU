@@ -15,7 +15,7 @@ export class ModeComponent implements AfterViewInit {
     constructor(private cdr: ChangeDetectorRef, private translate: TranslateService) { }
 
     dataList: Mode[] = [];
-    getData(): void {
+    loadData(): void {
         const result = this.translate.instant(`qt.branch.mode`);
         for (const mode of result) {
             const path = '/resources/pictures/mode/';
@@ -38,7 +38,7 @@ export class ModeComponent implements AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        this.getData();
+        this.loadData();
         this.cdr.detectChanges();
     }
 }

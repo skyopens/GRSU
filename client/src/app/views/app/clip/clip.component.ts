@@ -66,17 +66,17 @@ export class ClipComponent implements OnDestroy {
         this.langSub = this.translate.onLangChange.subscribe((ev) => {
             this.lang = ev.lang;
         });
-        this.loadClips();
+        this.loadData();
     }
 
     // Reload after the category changes, an empty string stands for all categories
     handleChangeCategory(key: string): void {
         this.category = key;
-        this.loadClips();
+        this.loadData();
     }
 
     handleSearch(): void {
-        this.loadClips();
+        this.loadData();
     }
 
     // Only selected category
@@ -84,11 +84,15 @@ export class ClipComponent implements OnDestroy {
         return this.category === key ? 'btn-primary' : 'btn-outline-primary';
     }
 
-    private loadClips(): void {
-        this.clip.getClips({ category: this.category, search: this.searchKey, lang: this.lang })
-            .subscribe((clips) => {
-                this.clips = clips;
-            });
+    private loadData(): void {
+        this.clip.getClips({
+            category: this.category,
+            search: this.searchKey,
+            lang: this.lang,
+            recheck: false
+        }).subscribe((res) => {
+            this.clips = res.filter((item) => { return item.prohibited !== true; });
+        });
     }
 
     // When switching languages, the list data remains unchanged; trackBy lets Angular reuse the existing cards.
@@ -192,7 +196,7 @@ export class ClipComponent implements OnDestroy {
             request.subscribe(() => {
                 this.editorModal.hide();
                 this.notify();
-                this.loadClips();
+                this.loadData();
             });
         }
     }
@@ -211,7 +215,7 @@ export class ClipComponent implements OnDestroy {
                 this.deleteTarget = null;
                 this.modalRef.hide();
                 this.notify();
-                this.loadClips();
+                this.loadData();
             });
         }
     }

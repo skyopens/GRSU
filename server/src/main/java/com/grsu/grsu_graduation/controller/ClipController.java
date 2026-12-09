@@ -24,11 +24,12 @@ import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /*
-    视频列表直接返回明文 JSON：从 payload 提取页面所需字段并展开为对象数组，
-    不沿用商城接口的密文信封，也不把数据库中的 payload 字符串原样交给前端。
+    视频列表直接返回明文JSON：从payload提取页面所需字段并展开为对象数组，
+    不沿用商城接口的密文信封，也不把数据库中的payload字符串原样交给前端。
 */
 @RestController
 @RequestMapping("/apis/clips")
@@ -48,6 +49,7 @@ public class ClipController {
         String namePath = "$.title." + QuerySupport.resolveLang(queries.getLang());
         String kw = QuerySupport.likeKeyword(queries.getSearch());
         List<Clip> rows = repository.findList(queries.getCategory(), namePath, kw);
+        refresh(rows, queries.isRecheck());
         ResponseEntity<ApisResponse<Object>> result = ResponseEntity.ok(
             new ApisResponse<>(StatusCode.OKAY, flatten(rows))
         );
@@ -97,7 +99,19 @@ public class ClipController {
         return result;
     }
 
-    // 只保留视频页面使用的字段，避免把 payload 中已废弃的键继续暴露给前端。
+    // 上次检查超过340分钟才重查；recheck为true时不管时间，每条都重查。
+    private void refresh(List<Clip> rows, boolean recheck) {
+        LocalDateTime deadline = LocalDateTime.now().minusMinutes(340);
+        for (Clip row : rows) {
+            if (recheck || row.getCheckedAt() == null || row.getCheckedAt().isBefore(deadline)) {
+                row.setIsProhibited(clipService.isProhibited(row));
+                row.setCheckedAt(LocalDateTime.now());
+                repository.save(row);
+            }
+        }
+    }
+
+    // 只保留视频页面使用的字段，避免把payload中已废弃的键继续暴露给前端。
     private ArrayNode flatten(List<Clip> rows) {
         ArrayNode array = JsonNodeFactory.instance.arrayNode();
 
@@ -111,6 +125,7 @@ public class ClipController {
             node.put("platform", payload.get("platform").asText());
             node.put("src", payload.get("src").asText());
             node.put("poster", payload.get("poster").asText());
+            node.put("prohibited", row.getIsProhibited());
             array.add(node);
         }
 

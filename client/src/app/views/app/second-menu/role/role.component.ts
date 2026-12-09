@@ -22,7 +22,7 @@ export class RoleComponent implements AfterViewInit {
     detail: { title: string; content: string; banner: string[]; } = { title: '', content: '', banner: [] };
     dataObj: Role = { name: '', introduce: '' };
 
-    getData(): void {
+    loadData(): void {
         const result = this.translate.instant(`qt.branch.role`);
         for (const key in result) {
             const path = '/resources/pictures/role/';
@@ -52,7 +52,7 @@ export class RoleComponent implements AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        this.getData();
+        this.loadData();
         this.cdr.detectChanges();
     }
 

@@ -11,8 +11,9 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 /**
- * 视频专区的一条记录。payload 以明文 JSON 保存四语标题、描述、平台、链接和封面；
- * category 单独成列用于列表筛选。createdAt 和 updatedAt 在新增时同时初始化，updatedAt 在编辑时刷新。
+ * 视频专区的一条记录。payload以明文JSON保存四语标题、描述、平台、链接和封面；
+ * category单独成列用于列表筛选。createdAt和updatedAt在新增时同时初始化，updatedAt在编辑时刷新。
+ * isProhibited表示外链已经下架或封禁，checkedAt是上次检查的时间，用来判断要不要重新检查。
  */
 @Entity
 @Table(name = "clip_video")
@@ -32,6 +33,12 @@ public class Clip {
 
     @Column(name = "is_deleted", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
     private Boolean isDeleted = false;
+
+    @Column(name = "is_prohibited", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean isProhibited = false;
+
+    @Column(name = "checked_at")
+    private LocalDateTime checkedAt;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -96,6 +103,22 @@ public class Clip {
 
     public void setIsDeleted(Boolean isDeleted) {
         this.isDeleted = isDeleted;
+    }
+
+    public Boolean getIsProhibited() {
+        return isProhibited;
+    }
+
+    public void setIsProhibited(Boolean isProhibited) {
+        this.isProhibited = isProhibited;
+    }
+
+    public LocalDateTime getCheckedAt() {
+        return checkedAt;
+    }
+
+    public void setCheckedAt(LocalDateTime checkedAt) {
+        this.checkedAt = checkedAt;
     }
 
     public LocalDateTime getCreatedAt() {
