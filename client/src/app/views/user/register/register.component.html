@@ -1,48 +1,105 @@
-<div class="card auth-card">
-    <div class="position-relative image-side ">
-        <p class=" text-white h2">MAGIC IS IN THE DETAILS</p>
-        <p class="white mb-0">
-            Please use the form to register.
-            <br>If you are a member, please
-            <a routerLink="/user/login" class="white white-underline-link">login</a>.
-        </p>
-    </div>
-    <div class="form-side">
-        <a class="c-pointer">
-            <span class="logo-single"></span>
-        </a>
-        <h6 class="mb-4">Register</h6>
-
-        <form #registerForm="ngForm" novalidate (ngSubmit)="onSubmit()">
-            <label class="form-group has-float-label">
-                <input class="form-control" required ngModel #displayName="ngModel" name="displayName" />
-                <span>{{ 'user.fullname' | translate }}</span>
-                <div *ngIf="!displayName.valid && registerForm.submitted" class="invalid-tooltip">Name is required!
-                </div>
-            </label>
-            <label class="form-group has-float-label">
-                <input class="form-control" required email ngModel #email="ngModel" name="email" />
-                <span>{{ 'user.email' | translate }}</span>
-                <div *ngIf="!email.valid && registerForm.submitted" class="invalid-tooltip">Email is required!</div>
-                <div *ngIf="email?.errors?.email && registerForm.submitted" class="invalid-tooltip">Email must be a
-                    valid address!</div>
-            </label>
-            <label class="form-group has-float-label">
-                <input class="form-control" type="password" placeholder="" required ngModel #password="ngModel"
-                    name="password" />
-                <span>{{ 'user.password' | translate }}</span>
-                <div *ngIf="!password.valid && registerForm.submitted" class="invalid-tooltip">Password is required!
-                </div>
-            </label>
-            <div class="d-flex justify-content-between align-items-center">
-                <a routerLink="/user/forgot-password">{{ 'user.forgot-password' | translate }}?</a>
-                <app-state-button [btnClass]="'btn btn-primary btn-lg btn-shadow'" [currentState]="buttonState"
-                    [isDisabled]="buttonDisabled" click="onLoginClick()">
-                    {{ 'user.register-button' | translate | uppercase }}
-                </app-state-button>
-
-            </div>
-        </form>
-
+<div class="row">
+    <div class="col-12">
+        <app-heading [title]="'qt.branch.user.title' | translate"></app-heading>
+        <app-breadcrumb [title]="'qt.branch.user.title' | translate"></app-breadcrumb>
+        <div class="separator mb-3"></div>
     </div>
 </div>
+
+<div class="row" *ngIf="!isOwner">
+    <div class="col-12">
+        <div class="card mb-4">
+            <div class="card-body">{{ 'qt.failures.no_permission' | translate }}</div>
+        </div>
+    </div>
+</div>
+
+<ng-container *ngIf="isOwner">
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-primary" (click)="openEditor()">{{ 'pages.add-new' | translate }}</button>
+    </div>
+    <div class="card mb-4">
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">{{ 'qt.branch.user.username' | translate }}</th>
+                        <th scope="col">{{ 'qt.branch.user.nickname' | translate }}</th>
+                        <th scope="col">{{ 'qt.branch.user.type' | translate }}</th>
+                        <th scope="col">{{ 'qt.branch.user.action' | translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of users">
+                        <th scope="row">{{ item.id }}</th>
+                        <td>{{ item.username }}</td>
+                        <td>{{ item.displayName }}</td>
+                        <td>{{ (item.type === 0 ? 'qt.branch.user.type_owner' : 'qt.branch.user.type_admin') | translate }}</td>
+                        <td>
+                            <button type="button" class="btn btn-xs btn-outline-primary mr-2" (click)="openEditor(item)">
+                                {{ 'pages.edit' | translate }}
+                            </button>
+                            <button type="button" class="btn btn-xs btn-outline-danger" *ngIf="!isSelf(item)"
+                                (click)="openDelete(item)">
+                                {{ 'pages.delete' | translate }}
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</ng-container>
+
+<ng-template #editorTemplate>
+    <div class="modal-header">
+        <h4 class="modal-title pull-left">
+            {{ (dataForm.id ? 'qt.branch.user.edit_title' : 'qt.branch.user.add_title') | translate }}
+        </h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <form #userForm="ngForm" novalidate (ngSubmit)="saveData(userForm)" (submit)="$event.preventDefault()">
+        <div class="modal-body">
+            <label class="form-group has-top-label">
+                <input class="form-control" name="username" required pattern="[A-Za-z0-9]{4,16}" [readonly]="dataForm.id != null"
+                    [(ngModel)]="dataForm.username" #usernameInput="ngModel" />
+                <span>{{ 'qt.branch.user.username' | translate }}:</span>
+                <div *ngIf="!usernameInput.valid && userForm.submitted" class="invalid-tooltip">
+                    {{ 'qt.failures.username_invalid' | translate }}
+                </div>
+            </label>
+            <label class="form-group has-top-label">
+                <input class="form-control" name="displayName" required maxlength="64" [(ngModel)]="dataForm.displayName"
+                    #nameInput="ngModel" />
+                <span>{{ 'qt.branch.user.nickname' | translate }}:</span>
+                <div *ngIf="!nameInput.valid && userForm.submitted" class="invalid-tooltip">
+                    {{ 'qt.branch.user.required' | translate }}
+                </div>
+            </label>
+            <!-- Password change is disabled when editing yourself, users must change their own password via Account Settings -->
+            <label class="form-group has-top-label" *ngIf="dataForm.username !== account">
+                <input class="form-control" type="password" name="password" minlength="4" maxlength="16"
+                    [required]="dataForm.id == null" [(ngModel)]="dataForm.password" #passwordInput="ngModel" />
+                <span>{{ 'user.password' | translate }}:</span>
+                <div *ngIf="!passwordInput.valid && userForm.submitted" class="invalid-tooltip">
+                    {{ 'qt.failures.password_length_invalid' | translate }}
+                </div>
+                <div class="text-muted small" *ngIf="dataForm.id != null">{{ 'qt.branch.user.password_hint' | translate }}</div>
+            </label>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">{{ 'pages.submit' | translate }}</button>
+        </div>
+    </form>
+</ng-template>
+
+<ng-template #deleteTemplate>
+    <div class="modal-body text-center">
+        <h6 class="modal-title mb-4">{{ 'qt.branch.user.delete_confirm' | translate:{ name: deleteTarget.displayName } }}</h6>
+        <button type="button" class="btn btn-outline-danger" (click)="confirmDelete()">{{ 'modal.yes' | translate }}</button>
+        <button type="button" class="btn btn-primary ml-2" (click)="modalRef.hide()">{{ 'modal.no' | translate }}</button>
+    </div>
+</ng-template>

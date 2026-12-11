@@ -110,7 +110,7 @@ export class StoreComponent implements OnDestroy {
         this.isAdmin = false;
         if (this.store.hasBackend()) {
             if (this.auth.getToken() != null && info != null) {
-                this.isAdmin = info.type === 0;
+                this.isAdmin = info.type === 0 || info.type === 1;
             }
         }
         this.lang = this.translate.currentLang;

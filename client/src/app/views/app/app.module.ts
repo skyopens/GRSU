@@ -12,9 +12,10 @@ import { SharedModule } from 'src/app/shared/shared_module';
 import { LayoutContainersModule } from 'src/app/containers/layout/layout.containers.module';
 import { FormsModule } from '@angular/forms';
 import { ResetPasswordComponent } from '../user/reset-password/reset-password.component';
+import { RegisterComponent } from '../user/register/register.component';
 
 @NgModule({
-    declarations: [BlankPageComponent, VienComponent, TodoComponent, ResetPasswordComponent, AppComponent],
+    declarations: [BlankPageComponent, VienComponent, TodoComponent, ResetPasswordComponent, RegisterComponent, AppComponent],
     imports: [
         CommonModule,
         FormsModule,

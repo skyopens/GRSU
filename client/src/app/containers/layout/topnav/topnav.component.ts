@@ -16,6 +16,8 @@ export class TopnavComponent implements OnInit, OnDestroy {
     userName = '';
     isLoggedIn = false;
     accountUrl = `${environment.adminRoot}/reset-password`;
+    usersUrl = `${environment.adminRoot}/users`;
+    isOwner = false;
     languages: Language[];
     currentLanguage: string;
     isSingleLang;
@@ -74,6 +76,7 @@ export class TopnavComponent implements OnInit, OnDestroy {
         const info = this.authService.getInfo();
         if (this.isLoggedIn && info) {
             this.userName = info.displayName || 'Admin';
+            this.isOwner = info.type === 0; // Only super admin can see the User Management entry
         }
         this.subscription = this.sidebarService.getSidebar().subscribe(
             (res) => {

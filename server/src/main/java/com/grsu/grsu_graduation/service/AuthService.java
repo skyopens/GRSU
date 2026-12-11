@@ -20,7 +20,8 @@ import java.util.HexFormat;
 /** 创建和校验管理员会话；数据库只保存令牌的 SHA-256 摘要，不保存原始令牌。 */
 @Service
 public class AuthService {
-    public static final int TYPE_ADMIN = 0;
+    public static final int TYPE_OWNER = 0;
+    public static final int TYPE_ADMIN = 1;
 
     private final UserRepository users;
     private final SessionRepository sessions;
@@ -46,7 +47,8 @@ public class AuthService {
         sessions.deleteByExpiresAtBefore(LocalDateTime.now());
         User user = users.findByUsername(username).orElse(null);
         LoginResponse result;
-        if (user != null && TYPE_ADMIN == user.getType() && hasher.verify(password, user.getPasswordHash())) {
+        if (user != null && (TYPE_OWNER == user.getType() || TYPE_ADMIN == user.getType())
+            && hasher.verify(password, user.getPasswordHash())) {
             byte[] bytes = new byte[32];
             random.nextBytes(bytes);
             String token = HexFormat.of().formatHex(bytes);
@@ -67,7 +69,7 @@ public class AuthService {
         if (changePassword) {
             if (request.getCurrentPassword() == null || !hasher.verify(request.getCurrentPassword(), user.getPasswordHash())) {
                 result = "qt.failures.current_password_invalid";
-            } else if (request.getPassword().length() < 5) {
+            } else if (request.getPassword().length() < 4) {
                 result = "qt.failures.password_too_short";
             } else if (request.getPassword().length() > 16) {
                 result = "qt.failures.password_too_long";
@@ -103,7 +105,7 @@ public class AuthService {
         User result;
         if (session != null && session.getExpiresAt().isAfter(LocalDateTime.now())) {
             User user = users.findById(session.getUserId()).orElse(null);
-            if (user != null && TYPE_ADMIN == user.getType()) {
+            if (user != null && (TYPE_OWNER == user.getType() || TYPE_ADMIN == user.getType())) {
                 result = user;
             } else {
                 result = null;

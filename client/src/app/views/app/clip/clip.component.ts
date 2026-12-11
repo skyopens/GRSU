@@ -61,7 +61,7 @@ export class ClipComponent implements OnDestroy {
         private notifications: NotificationsService
     ) {
         const info = this.auth.getInfo();
-        this.isAdmin = this.auth.getToken() != null && info != null && info.type === 0;
+        this.isAdmin = this.auth.getToken() != null && info != null && (info.type === 0 || info.type === 1);
         this.lang = this.translate.currentLang;
         this.langSub = this.translate.onLangChange.subscribe((ev) => {
             this.lang = ev.lang;

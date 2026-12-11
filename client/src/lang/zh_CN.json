@@ -774,13 +774,6 @@
         "vertical": "垂直"
     },
     "qt": {
-        "user": {
-            "account": "帐号",
-            "nickname": "昵称",
-            "current_password": "当前密码",
-            "password": "新密码",
-            "password_again": "确认新密码"
-        },
         "header": "前言",
         "title": "一些想说的话",
         "perface": "QQ堂和泡泡堂占据了我们童年的很大一部分。在那里，我们收获了很多的快乐和欢笑，当然也有气愤与无奈，我们看着它一步步壮大，成长，直至巅峰，又观望着它被外挂占据，然后一步步走向衰落。直至现在，还玩这两个游戏的，大多玩的已经不是游戏，而是情怀。泡泡堂还好说，QQ堂现在甚至已经到了需要安装虚拟机才可以玩的地步，我们在玩游戏的过程中，除了能回味当年的乐趣，还能隐约感觉到随时关服的可能性。因此，在这里，收集一些QT的资料，以防万一游戏倒闭，进入这里，也能回想起当年有着这么一段美好的回忆........",
@@ -1052,6 +1045,24 @@
                 "year": "年",
                 "month": "月",
                 "day": "日"
+            },
+            "user": {
+                "account": "帐号",
+                "nickname": "昵称",
+                "current_password": "当前密码",
+                "password": "新密码",
+                "password_again": "确认新密码",
+                "title": "用户管理",
+                "username": "用户名",
+                "type": "类型",
+                "action": "操作",
+                "type_owner": "超级管理员",
+                "type_admin": "管理员",
+                "add_title": "新增用户",
+                "edit_title": "编辑用户",
+                "required": "必填",
+                "password_hint": "留空表示不修改密码",
+                "delete_confirm": "确定删除用户{name}吗？"
             }
         },
         "failures": {
@@ -1061,7 +1072,7 @@
             "login_failed": "用户名或密码错误！",
             "current_password_invalid": "当前密码不正确！",
             "password_mismatch": "两次输入的新密码不一致！",
-            "password_too_short": "新密码长度不能少于5位！",
+            "password_too_short": "新密码长度不能少于4位！",
             "password_too_long": "新密码长度不能多于16位！",
             "validation_required": "提交内容不完整，请填写必填项！",
             "validation_invalid": "提交内容格式不正确，请检查后重试！",
@@ -1072,7 +1083,14 @@
             "store_price_digits_invalid": "价格最大9999.9，最多保留1位小数！",
             "store_sub_not_found": "二级分类不存在。",
             "store_picture_invalid": "图片必须是有效的jpg、png、webp或gif，且不超过100KB！",
-            "store_item_not_found": "道具不存在或已删除。"        },
+            "store_item_not_found": "道具不存在或已删除。",
+            "username_invalid": "用户名只能是4到16位字母或数字！",
+            "password_length_invalid": "密码长度必须在4到16位之间！",
+            "username_exists": "该用户名已存在！",
+            "user_not_found": "用户不存在或已被删除。",
+            "user_delete_self": "不能删除当前登录的账号！",
+            "no_permission": "你没有权限执行这个操作！"
+        },
         "okays": {
             "common_desc": "操作已经成功完成！",
             "account_updated": "帐号设置已保存，请使用新密码重新登录！",

@@ -41,7 +41,7 @@ export class ResetPasswordComponent {
 
     onSubmit(): void {
         if (!this.saving) {
-            if (this.password !== '' && this.password.length < 5) {
+            if (this.password !== '' && this.password.length < 4) {
                 this.showValidationError('qt.failures.password_too_short');
             } else if (!this.passwordForm.valid) {
                 this.showValidationError('qt.failures.validation_required');

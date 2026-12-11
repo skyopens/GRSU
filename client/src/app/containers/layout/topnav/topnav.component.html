@@ -76,6 +76,9 @@
 
             <div class="dropdown-menu dropdown-menu-right mt-3" *dropdownMenu role="menu">
                 <a class="dropdown-item c-pointer" [routerLink]="accountUrl">{{ 'user.account' | translate }}</a>
+                <a class="dropdown-item c-pointer" [routerLink]="usersUrl" *ngIf="isOwner">
+                    {{ 'qt.branch.user.title' | translate }}
+                </a>
                 <a class="dropdown-item c-pointer" (click)="onSignOut()">{{ 'user.sign-out' | translate }}</a>
             </div>
         </div>

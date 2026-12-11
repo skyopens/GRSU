@@ -1,17 +1,19 @@
 package com.grsu.grsu_graduation.common;
 
-// Data status code, serialized as a string for the frontend to read.
+// 接口返回的状态码，序列化成字符串给前端判断用。
 public enum StatusCode {
-    // Success
+    // 成功
     OKAY,
-    // Invalid request parameters, HTTP 400
+    // 参数不合法，返回400
     BAD_REQUEST,
-    // Data not found, HTTP 404
+    // 数据不存在，返回404
     DATA_NOT_FOUND,
-    // Page out of range: the request itself is fine, the page just exceeds the total page count, HTTP 200
+    // 页码超过总页数，但请求本身合法，仍返回200
     PAGE_OUT_OF_RANGE,
-    // Missing, unknown, or expired login session, HTTP 401
+    // 没带token、token无效或已过期，返回401
     UNAUTHORIZED,
-    // Server error, HTTP 500
+    // 登录了但没有权限调这个接口，返回403
+    FORBIDDEN,
+    // 服务端出错，返回500
     INTERNAL_ERROR
 }

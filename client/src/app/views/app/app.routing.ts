@@ -5,6 +5,7 @@ import { BlankPageComponent } from './blank-page/blank-page.component';
 import { TodoComponent } from './todo/todo.component';
 import { VienComponent } from './vien/vien.component';
 import { ResetPasswordComponent } from '../user/reset-password/reset-password.component';
+import { RegisterComponent } from '../user/register/register.component';
 
 const routes: Routes = [{
     path: '', component: AppComponent,
@@ -20,6 +21,8 @@ const routes: Routes = [{
         path: 'clip', loadChildren: () => import('./clip/clip.module').then(m => m.ClipMenuModule)
     }, {
         path: 'reset-password', component: ResetPasswordComponent
+    }, {
+        path: 'users', component: RegisterComponent
     }, {
         path: 'blank-page', component: BlankPageComponent
     }, {

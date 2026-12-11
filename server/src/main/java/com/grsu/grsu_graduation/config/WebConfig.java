@@ -21,6 +21,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/apis/store/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/clips").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
+        registry.addMapping("/apis/users").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/roles").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/todos/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/auth/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);

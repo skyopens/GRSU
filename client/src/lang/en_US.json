@@ -778,13 +778,6 @@
         "vertical": "Vertical"
     },
     "qt": {
-        "user": {
-            "account": "Account",
-            "nickname": "Nickname",
-            "current_password": "Current password",
-            "password": "New password",
-            "password_again": "Confirm new password"
-        },
         "header": "Preface",
         "title": "Some Words to Say",
         "perface": "QQ Tang and Bubble Tang took up a big part of our childhood. There, we gained a great deal of joy and laughter, and of course anger and helplessness as well. We watched them grow step by step, mature, and reach their peak, and then watched them become overrun by cheats and slowly decline. Even now, most people who still play these two games are no longer simply playing the games themselves, but the nostalgia behind them. Bubble Tang is still manageable, but QQ Tang has now even reached the point where you may need to install a virtual machine just to play it. While playing, besides reliving the fun of those years, we can also faintly feel the possibility that the servers may shut down at any time. Therefore, I am collecting some QT materials here, so that if the game ever closes, you can still come here and remember that there was once such a beautiful part of our past........",
@@ -1056,6 +1049,24 @@
                 "year": "year(s)",
                 "month": "month(s)",
                 "day": "day(s)"
+            },
+            "user": {
+                "account": "Account",
+                "nickname": "Nickname",
+                "current_password": "Current password",
+                "password": "New password",
+                "password_again": "Confirm new password",
+                "title": "User management",
+                "username": "Username",
+                "type": "Type",
+                "action": "Actions",
+                "type_owner": "Super admin",
+                "type_admin": "Admin",
+                "add_title": "Add user",
+                "edit_title": "Edit user",
+                "required": "Required",
+                "password_hint": "Leave it empty to keep the current password",
+                "delete_confirm": "Delete user {name}?"
             }
         },
         "failures": {
@@ -1065,7 +1076,7 @@
             "login_failed": "Incorrect username or password!",
             "current_password_invalid": "The current password is incorrect!",
             "password_mismatch": "The two new passwords do not match!",
-            "password_too_short": "The new password must be at least 5 characters!",
+            "password_too_short": "The new password must be at least 4 characters!",
             "password_too_long": "The new password must be no more than 16 characters!",
             "validation_required": "Required fields are missing!",
             "validation_invalid": "Some submitted values have an invalid format!",
@@ -1076,7 +1087,14 @@
             "store_price_digits_invalid": "The price cannot exceed 9999.9 and can have at most 1 decimal place!",
             "store_sub_not_found": "Subcategory not found.",
             "store_picture_invalid": "The image must be a valid jpg, png, webp, or gif file no larger than 100KB!",
-            "store_item_not_found": "The item does not exist or has been deleted."        },
+            "store_item_not_found": "The item does not exist or has been deleted.",
+            "username_invalid": "Username must be 4 to 16 letters or digits!",
+            "password_length_invalid": "Password must be 4 to 16 characters long!",
+            "username_exists": "That username is already taken!",
+            "user_not_found": "User not found or already deleted.",
+            "user_delete_self": "You cannot delete the account you are logged in with!",
+            "no_permission": "You are not allowed to do that!"
+        },
         "okays": {
             "common_desc": "The operation completed successfully!",
             "account_updated": "Account settings saved. Please log in again with your new password!",
