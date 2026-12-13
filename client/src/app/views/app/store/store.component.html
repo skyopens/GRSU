@@ -38,7 +38,7 @@
             <i class="iconsminds-magnifi-glass"></i>
         </button>
     </div>
-    <div *ngIf="isAdmin">
+    <div *appPermission="'edit'">
         <button type="button" class="btn btn-primary mr-2 mb-1" (click)="openEditor()">
             {{ 'pages.add-new' | translate }}
         </button>
@@ -133,11 +133,11 @@
                         <span class="text-right">{{ item.currency }}</span>
                     </div>
                 </alert>
-                <div class="btn_box" *ngIf="isAdmin">
+                <div class="btn_box" *appPermission="'edit'">
                     <button type="button" class="btn btn-xs btn-outline-primary" (click)="openEditor(detail)">
                         {{ 'pages.edit' | translate }}
                     </button>
-                    <button type="button" class="btn btn-xs btn-outline-danger ml-3" (click)="openDelete(detail)">
+                    <button type="button" class="btn btn-xs btn-outline-danger ml-3" *appPermission="'delete'" (click)="openDelete(detail)">
                         {{ 'pages.delete' | translate }}
                     </button>
                 </div>

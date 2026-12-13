@@ -1057,7 +1057,7 @@
                 "type": "类型",
                 "action": "操作",
                 "type_owner": "超级管理员",
-                "type_admin": "管理员",
+                "type_user": "普通用户",
                 "add_title": "新增用户",
                 "edit_title": "编辑用户",
                 "required": "必填",

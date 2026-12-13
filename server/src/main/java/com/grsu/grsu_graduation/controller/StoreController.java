@@ -1,5 +1,6 @@
 package com.grsu.grsu_graduation.controller;
 
+import com.grsu.grsu_graduation.common.ApiErrors;
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.QuerySupport;
 import com.grsu.grsu_graduation.common.StatusCode;
@@ -7,8 +8,10 @@ import com.grsu.grsu_graduation.dto.StoreItemSaveRequest;
 import com.grsu.grsu_graduation.dto.StoreItemsQuery;
 import com.grsu.grsu_graduation.entity.StoreItem;
 import com.grsu.grsu_graduation.entity.StoreSub;
+import com.grsu.grsu_graduation.entity.User;
 import com.grsu.grsu_graduation.repository.StoreItemRepository;
 import com.grsu.grsu_graduation.repository.StoreSubRepository;
+import com.grsu.grsu_graduation.service.AuthService;
 import com.grsu.grsu_graduation.service.StoreQueryService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -18,6 +21,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -34,15 +38,18 @@ public class StoreController {
     private final StoreSubRepository subRepository;
     private final StoreItemRepository itemRepository;
     private final StoreQueryService queryService;
+    private final AuthService authService;
 
     public StoreController(
         StoreSubRepository subRepository,
         StoreItemRepository itemRepository,
-        StoreQueryService queryService
+        StoreQueryService queryService,
+        AuthService authService
     ) {
         this.subRepository = subRepository;
         this.itemRepository = itemRepository;
         this.queryService = queryService;
+        this.authService = authService;
     }
 
     // 返回指定一级分类下的二级分类；每项保留空 data 数组，前端解密后与本地模式共用 IStoreSub[] 结构。
@@ -134,15 +141,26 @@ public class StoreController {
         return result;
     }
 
+    // 普通用户能增能改，只有超级管理员能删
     @DeleteMapping("/items")
-    public ResponseEntity<ApisResponse<Object>> deleteItem(@RequestParam("id") Long id) {
+    public ResponseEntity<ApisResponse<Object>> deleteItem(
+        @RequestParam("id") Long id,
+        @RequestHeader(value = "Authorization", required = false) String authorization
+    ) {
         ResponseEntity<ApisResponse<Object>> result;
-        StoreItem row = queryService.findActive(id);
-        if (row == null) {
-            result = notFound("qt.failures.store_item_not_found");
+        User me = authService.currentUser(authorization);
+        if (me == null) {
+            result = ApiErrors.unauthorized();
+        } else if (AuthService.TYPE_OWNER != me.getType()) {
+            result = ApiErrors.forbidden();
         } else {
-            queryService.softDelete(row);
-            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, null));
+            StoreItem row = queryService.findActive(id);
+            if (row == null) {
+                result = notFound("qt.failures.store_item_not_found");
+            } else {
+                queryService.softDelete(row);
+                result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, null));
+            }
         }
         return result;
     }

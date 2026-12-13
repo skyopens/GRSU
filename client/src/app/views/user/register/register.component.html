@@ -35,7 +35,7 @@
                         <th scope="row">{{ item.id }}</th>
                         <td>{{ item.username }}</td>
                         <td>{{ item.displayName }}</td>
-                        <td>{{ (item.type === 0 ? 'qt.branch.user.type_owner' : 'qt.branch.user.type_admin') | translate }}</td>
+                        <td>{{ (item.type === 0 ? 'qt.branch.user.type_owner' : 'qt.branch.user.type_user') | translate }}</td>
                         <td>
                             <button type="button" class="btn btn-xs btn-outline-primary mr-2" (click)="openEditor(item)">
                                 {{ 'pages.edit' | translate }}

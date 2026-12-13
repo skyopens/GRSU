@@ -1061,7 +1061,7 @@
                 "type": "Type",
                 "action": "Actions",
                 "type_owner": "Super admin",
-                "type_admin": "Admin",
+                "type_user": "Normal user",
                 "add_title": "Add user",
                 "edit_title": "Edit user",
                 "required": "Required",

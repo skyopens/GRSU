@@ -1,5 +1,6 @@
 package com.grsu.grsu_graduation.controller;
 
+import com.grsu.grsu_graduation.common.ApiErrors;
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.StatusCode;
 import com.grsu.grsu_graduation.dto.AccountResponse;
@@ -64,7 +65,7 @@ public class AuthController {
         ResponseEntity<ApisResponse<Object>> result;
         User user = currentUser(authorization);
         if (user == null) {
-            result = unauthorized();
+            result = ApiErrors.unauthorized();
         } else {
             result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY,
                 new AccountResponse(user.getUsername(), user.getDisplayName())));
@@ -80,7 +81,7 @@ public class AuthController {
         ResponseEntity<ApisResponse<Object>> result;
         User user = currentUser(authorization);
         if (user == null) {
-            result = unauthorized();
+            result = ApiErrors.unauthorized();
         } else {
             String failure = authService.updateAccount(user, request);
             if (!failure.isEmpty()) {
@@ -102,11 +103,5 @@ public class AuthController {
             result = null;
         }
         return result;
-    }
-
-    private ResponseEntity<ApisResponse<Object>> unauthorized() {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-            new ApisResponse<>(StatusCode.UNAUTHORIZED, "qt.failures.session_expired")
-        );
     }
 }

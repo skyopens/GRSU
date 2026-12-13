@@ -8,8 +8,16 @@ import { UnauthorizedComponent } from '../views/unauthorized/unauthorized.compon
 import { CommonModalComponent } from './common_modal/modal.component';
 import { CommonModalDirective } from './common_modal/modal.directive';
 import { ObfuscateSrcDirective } from './obfuscate_src_directive';
+import { PermissionDirective } from './permission_directive';
 @NgModule({
-    declarations: [ErrorComponent, UnauthorizedComponent, CommonModalComponent, CommonModalDirective, ObfuscateSrcDirective],
+    declarations: [
+        ErrorComponent,
+        UnauthorizedComponent,
+        CommonModalComponent,
+        CommonModalDirective,
+        ObfuscateSrcDirective,
+        PermissionDirective
+    ],
     imports: [
         RouterModule,
         CommonModule,
@@ -25,7 +33,8 @@ import { ObfuscateSrcDirective } from './obfuscate_src_directive';
         CommonModule,
         CommonModalComponent,
         CommonModalDirective,
-        ObfuscateSrcDirective
+        ObfuscateSrcDirective,
+        PermissionDirective
     ],
 })
 export class SharedModule { }

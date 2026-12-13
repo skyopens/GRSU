@@ -20,7 +20,7 @@
             {{ 'qt.branch.clip.' + item | translate }}
         </button>
     </div>
-    <div *ngIf="isAdmin">
+    <div *appPermission="'edit'">
         <button type="button" class="btn btn-primary mr-2 mb-1" (click)="openEditor()">
             {{ 'pages.add-new' | translate }}
         </button>
@@ -72,9 +72,9 @@
                 ></iframe>
             </div>
         </div>
-        <div class="modal-footer" *ngIf="isAdmin">
+        <div class="modal-footer" *appPermission="'edit'">
             <button type="button" class="btn btn-outline-primary" (click)="openEditor(current)">{{ 'pages.edit' | translate }}</button>
-            <button type="button" class="btn btn-outline-danger ml-2" (click)="openDelete(current)">{{ 'pages.delete' | translate }}</button>
+            <button type="button" class="btn btn-outline-danger ml-2" *appPermission="'delete'" (click)="openDelete(current)">{{ 'pages.delete' | translate }}</button>
         </div>
     </ng-container>
     <div class="modal-body text-center" *ngIf="deleteTarget">

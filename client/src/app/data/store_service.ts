@@ -73,11 +73,6 @@ export class StoreService {
 
     constructor(private api: ApiService) { }
 
-    // Whether a backend is configured; the page uses it to decide if the edit controls appear.
-    hasBackend(): boolean {
-        return environment.hasBackend;
-    }
-
     // Writes require the backend; static ciphertext mode never pretends to persist changes.
     createItem(data: StoreItemSaveData): Observable<ApisResponse<number>> {
         let result: Observable<ApisResponse<number>>;

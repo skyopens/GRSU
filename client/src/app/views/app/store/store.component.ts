@@ -9,7 +9,6 @@ import { take } from 'rxjs/operators';
 import { NotificationsService, NotificationType } from 'angular2-notifications';
 import { StoreService } from 'src/app/data/store_service';
 import { IStoreSub, StoreItem, StoreItemSaveData } from 'src/app/apis/store';
-import { AuthService } from 'src/app/shared/auth_service';
 
 @Component({
     selector: 'app-store-menu',
@@ -84,7 +83,6 @@ export class StoreComponent implements OnDestroy {
     pictureError = '';
     // custom-file 的 label 不会自己显示文件名，Bootstrap 4 靠插件做这件事，这里手动存一份。
     pictureName = '';
-    isAdmin = false;
     readonly languages = [{
         key: 'zh_CN', label: '中文'
     }, {
@@ -102,17 +100,9 @@ export class StoreComponent implements OnDestroy {
         private route: ActivatedRoute,
         private translate: TranslateService,
         private store: StoreService,
-        private auth: AuthService,
         private modalService: BsModalService,
         private notifications: NotificationsService
     ) {
-        const info = this.auth.getInfo();
-        this.isAdmin = false;
-        if (this.store.hasBackend()) {
-            if (this.auth.getToken() != null && info != null) {
-                this.isAdmin = info.type === 0 || info.type === 1;
-            }
-        }
         this.lang = this.translate.currentLang;
         this.refreshSorts();
         this.langSub = this.translate.onLangChange.subscribe((ev) => {

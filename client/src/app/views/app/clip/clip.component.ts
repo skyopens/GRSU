@@ -8,7 +8,6 @@ import { take } from 'rxjs/operators';
 import { NotificationsService, NotificationType } from 'angular2-notifications';
 import { ClipService } from 'src/app/data/clip_service';
 import { IClip, IClipSaveData } from 'src/app/apis/clip';
-import { AuthService } from 'src/app/shared/auth_service';
 
 @Component({
     selector: 'app-clip-menu',
@@ -42,7 +41,6 @@ export class ClipComponent implements OnDestroy {
     category = '';
     searchKey = '';
     lang = 'zh_CN';
-    isAdmin = false;
     private langSub: Subscription;
 
     // mp4 goes through video.js, platform videos go through an iframe
@@ -57,11 +55,8 @@ export class ClipComponent implements OnDestroy {
         private sanitizer: DomSanitizer,
         private translate: TranslateService,
         private clip: ClipService,
-        private auth: AuthService,
         private notifications: NotificationsService
     ) {
-        const info = this.auth.getInfo();
-        this.isAdmin = this.auth.getToken() != null && info != null && (info.type === 0 || info.type === 1);
         this.lang = this.translate.currentLang;
         this.langSub = this.translate.onLangChange.subscribe((ev) => {
             this.lang = ev.lang;

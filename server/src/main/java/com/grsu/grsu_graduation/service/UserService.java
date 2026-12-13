@@ -42,7 +42,7 @@ public class UserService {
             result = "qt.failures.username_exists";
         } else {
             users.save(new User(request.getUsername(), hasher.hash(request.getPassword()),
-                request.getDisplayName().trim(), AuthService.TYPE_ADMIN));
+                request.getDisplayName().trim(), AuthService.TYPE_USER));
         }
         return result;
     }
