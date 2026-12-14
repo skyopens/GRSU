@@ -1,0 +1,56 @@
+<div class="row">
+    <div class="col-12">
+        <app-heading></app-heading>
+        <app-breadcrumb></app-breadcrumb>
+        <div class="separator mb-3"></div>
+    </div>
+</div>
+<form class="mb-2" #memoryForm="ngForm" novalidate (ngSubmit)="submit(memoryForm)" (submit)="$event.preventDefault()">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-group has-top-label">
+                <input class="form-control" name="nickname" required minlength="4" maxlength="16" [(ngModel)]="draft.nickname" #nicknameInput="ngModel">
+                <span>{{ 'qt.branch.memory.nickname' | translate }}:</span>
+                <div *ngIf="!nicknameInput.valid && memoryForm.submitted" class="invalid-tooltip">{{ 'qt.branch.memory.nickname_invalid' | translate }}</div>
+            </label>
+        </div>
+        <div class="col-md-7">
+            <label class="form-group has-top-label">
+                <textarea class="form-control" rows="1" name="content" required minlength="4" maxlength="400" [(ngModel)]="draft.content" #contentInput="ngModel"></textarea>
+                <span>{{ 'qt.branch.memory.content' | translate }}:</span>
+                <div *ngIf="!contentInput.valid && memoryForm.submitted" class="invalid-tooltip">{{ 'qt.branch.memory.content_invalid' | translate }}</div>
+            </label>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary btn-block">{{ 'pages.submit' | translate }}</button>
+        </div>
+    </div>
+</form>
+<div class="memory_overlay" *ngIf="current" (click)="closeCard()"></div>
+<div class="memory_wall" #wall>
+    <div
+        class="card memory_card"
+        *ngFor="let item of memories"
+        [ngClass]="{'memory_card_open': item.open}"
+        [class.memory_card_anim]="item.anim"
+        [style.left.px]="item.left"
+        [style.top.px]="item.top"
+        [style.z-index]="item.z"
+        [style.width.px]="item.open ? openWidth : null"
+        (pointerdown)="startDrag(item, $event)"
+        (click)="handleCardClick(item)"
+    >
+        <p class="memory_nickname">{{ item.nickname }}</p>
+        <p class="memory_content">{{ item.content }}</p>
+        <p class="memory_date">{{ item.createdAt }}</p>
+        <div class="memory_actions" (pointerdown)="$event.stopPropagation()">
+            <button type="button" class="btn btn-xs btn-outline-dark mr-2" *ngIf="item.open" (click)="$event.stopPropagation(); closeCard()">
+                {{ 'modal.close' | translate }}
+            </button>
+            <button type="button" class="btn btn-xs btn-outline-danger" *appPermission="'delete'" (click)="remove(item, $event)">
+                {{ 'pages.delete' | translate }}
+            </button>
+        </div>
+    </div>
+    <p class="text-muted text-center pt-3" *ngIf="memories.length === 0">{{ 'qt.branch.memory.empty' | translate }}</p>
+</div>

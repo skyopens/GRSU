@@ -98,7 +98,7 @@
 
 <ng-template #deleteTemplate>
     <div class="modal-body text-center">
-        <h6 class="modal-title mb-4">{{ 'qt.branch.user.delete_confirm' | translate:{ name: deleteTarget.displayName } }}</h6>
+        <h6 class="modal-title mb-4">{{ 'qt.branch.user.delete_confirm' | translate }}</h6>
         <button type="button" class="btn btn-outline-danger" (click)="confirmDelete()">{{ 'modal.yes' | translate }}</button>
         <button type="button" class="btn btn-primary ml-2" (click)="modalRef.hide()">{{ 'modal.no' | translate }}</button>
     </div>

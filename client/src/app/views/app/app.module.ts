@@ -13,9 +13,18 @@ import { LayoutContainersModule } from 'src/app/containers/layout/layout.contain
 import { FormsModule } from '@angular/forms';
 import { ResetPasswordComponent } from '../user/reset-password/reset-password.component';
 import { RegisterComponent } from '../user/register/register.component';
+import { MemoryComponent } from './memory/memory.component';
 
 @NgModule({
-    declarations: [BlankPageComponent, VienComponent, TodoComponent, ResetPasswordComponent, RegisterComponent, AppComponent],
+    declarations: [
+        BlankPageComponent,
+        VienComponent,
+        TodoComponent,
+        ResetPasswordComponent,
+        RegisterComponent,
+        MemoryComponent,
+        AppComponent
+    ],
     imports: [
         CommonModule,
         FormsModule,

@@ -21,13 +21,14 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/apis/store/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/clips").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
+        registry.addMapping("/apis/memories").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/users").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/roles").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/todos/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/auth/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
     }
 
-    /** 将 /resources 映射到前端资源目录，使运行时上传的图片无需重新打包即可访问。 */
+    /** 将/resources映射到前端资源目录，使运行时上传的图片无需重新打包即可访问。 */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // registry.addResourceHandler("/resources/pictures/store/uploads/**")
@@ -36,11 +37,11 @@ public class WebConfig implements WebMvcConfigurer {
             .addResourceLocations("file:../client/src/resources/");
     }
 
-    /** 写请求要求有效会话；读请求、登录、登出和待办演示接口保持公开。 */
+    /** 写请求要求有效会话；读请求、登录、登出、待办和回忆墙保持公开。 */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
             .addPathPatterns("/apis/**")
-            .excludePathPatterns("/apis/auth/login", "/apis/auth/logout", "/apis/todos/**");
+            .excludePathPatterns("/apis/auth/login", "/apis/auth/logout", "/apis/todos/**", "/apis/memories");
     }
 }

@@ -6,6 +6,7 @@ import { TodoComponent } from './todo/todo.component';
 import { VienComponent } from './vien/vien.component';
 import { ResetPasswordComponent } from '../user/reset-password/reset-password.component';
 import { RegisterComponent } from '../user/register/register.component';
+import { MemoryComponent } from './memory/memory.component';
 
 const routes: Routes = [{
     path: '', component: AppComponent,
@@ -19,6 +20,8 @@ const routes: Routes = [{
         path: 'store', loadChildren: () => import('./store/store.module').then(m => m.StoreMenuModule)
     }, {
         path: 'clip', loadChildren: () => import('./clip/clip.module').then(m => m.ClipMenuModule)
+    }, {
+        path: 'memory', component: MemoryComponent
     }, {
         path: 'reset-password', component: ResetPasswordComponent
     }, {

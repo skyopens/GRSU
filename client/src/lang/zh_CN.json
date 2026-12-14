@@ -44,6 +44,7 @@
             "pet": "宠物"
         },
         "clip": "视频专区",
+        "memory": "糖泡回忆墙",
         "dashboards": "仪表板",
         "default": "默认",
         "analytics": "分析",
@@ -1062,7 +1063,15 @@
                 "edit_title": "编辑用户",
                 "required": "必填",
                 "password_hint": "留空表示不修改密码",
-                "delete_confirm": "确定删除用户{name}吗？"
+                "delete_confirm": "确定删除此用户吗？"
+            },
+            "memory": {
+                "nickname": "昵称",
+                "content": "想说的话",
+                "nickname_invalid": "昵称要填4到16位",
+                "content_invalid": "留言要写4到400字",
+                "empty": "还没有人留言，来写第一条吧",
+                "delete_confirm": "确定删掉这条留言吗？"
             }
         },
         "failures": {
@@ -1078,6 +1087,9 @@
             "validation_invalid": "提交内容格式不正确，请检查后重试！",
             "clip_platform_mismatch": "视频链接与所选平台不匹配！",
             "clip_not_found": "视频不存在或已删除。",
+            "memory_nickname_invalid": "昵称长度必须在4到16位之间！",
+            "memory_content_invalid": "留言内容必须在4到400字之间！",
+            "memory_not_found": "留言不存在或已删除。",
             "store_tab_not_found": "一级分类不存在。",
             "store_page_size_invalid": "每页数量必须在1到50之间！",
             "store_price_digits_invalid": "价格最大9999.9，最多保留1位小数！",

@@ -44,6 +44,7 @@
             "pet": "Pets"
         },
         "clip": "Video Zone",
+        "memory": "Memory Wall",
         "dashboards": "Dashboards",
         "default": "Default",
         "analytics": "Analytics",
@@ -1066,7 +1067,15 @@
                 "edit_title": "Edit user",
                 "required": "Required",
                 "password_hint": "Leave it empty to keep the current password",
-                "delete_confirm": "Delete user {name}?"
+                "delete_confirm": "Delete this user?"
+            },
+            "memory": {
+                "nickname": "Nickname",
+                "content": "Your message",
+                "nickname_invalid": "Nickname must be 4 to 16 characters",
+                "content_invalid": "Message must be 4 to 400 characters",
+                "empty": "No messages yet, be the first one",
+                "delete_confirm": "Delete this message?"
             }
         },
         "failures": {
@@ -1082,6 +1091,9 @@
             "validation_invalid": "Some submitted values have an invalid format!",
             "clip_platform_mismatch": "The video URL does not match the selected platform!",
             "clip_not_found": "The video does not exist or has been deleted.",
+            "memory_nickname_invalid": "Nickname must be 4 to 16 characters!",
+            "memory_content_invalid": "Message must be 4 to 400 characters!",
+            "memory_not_found": "The message does not exist or has been deleted.",
             "store_tab_not_found": "Top-level category not found.",
             "store_page_size_invalid": "The page size must be between 1 and 50!",
             "store_price_digits_invalid": "The price cannot exceed 9999.9 and can have at most 1 decimal place!",
