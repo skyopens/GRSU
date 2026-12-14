@@ -162,15 +162,14 @@ export class AuthService {
     }
 
     // 兼容旧调用方（sidebar 菜单过滤 / topnav）：本地有 token 会话时按 type 映射成模板角色，
-    // 否则回退到 Firebase 用户；始终返回带 role 的对象，保证未登录访客的菜单过滤不崩
+    // 没有会话时按本地存的模板角色兜底；始终返回带 role 的对象，保证未登录访客的菜单过滤不崩
     async getUser(): Promise<any> {
         let result = null;
         const info = this.getInfo();
         if (info) {
             result = Object.assign({}, info, { role: info.type === 0 ? UserRole.Admin : UserRole.Editor });
         } else {
-            const u = await this.fireAuth.currentUser;
-            result = Object.assign({}, u, { role: getUserRole() });
+            result = { role: getUserRole() };
         }
         return result;
     }

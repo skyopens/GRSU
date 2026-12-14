@@ -56,10 +56,10 @@ import { IStoreSub, StoreItem, StoreItemSaveData } from 'src/app/apis/store';
         @media (min-width: 768px) {
             .price_box { display: flex; }
         }
-	`]
+    `]
 })
 export class StoreComponent implements OnDestroy {
-    itemOrder: { label: string; value: string; } = { label: '', value: 'default' }; // 排序文案走 i18n（qt.branch.sorts），value 是后端 orderBy 的白名单键
+    itemOrder: { label: string; value: string; } = { label: '', value: 'default' }; // 排序文案走i18n（qt.branch.sorts），value是后端orderBy的白名单键
     itemOptionsOrders: { label: string; value: string; }[] = [];
     dataList: StoreItem[] = [];
     tabList: IStoreSub[] = [];
@@ -81,8 +81,7 @@ export class StoreComponent implements OnDestroy {
     currentPicture = '';
     pictureData = '';
     pictureError = '';
-    // custom-file 的 label 不会自己显示文件名，Bootstrap 4 靠插件做这件事，这里手动存一份。
-    pictureName = '';
+    pictureName = ''; // custom-file的label不会自己显示文件名，Bootstrap 4靠插件做这件事，这里手动存一份。
     readonly languages = [{
         key: 'zh_CN', label: '中文'
     }, {
@@ -111,13 +110,13 @@ export class StoreComponent implements OnDestroy {
         });
         this.routeKey = this.route.snapshot.data.tab;
         this.resetForm();
-        this.store.getSubs({ tab: this.routeKey }).subscribe((subs) => {
-            this.tabList = subs;
+        this.store.getSubs({ tab: this.routeKey }).subscribe((res) => {
+            this.tabList = res;
             this.handleChangeTab(0);
         });
     }
 
-    // 切语言时换文案、保住当前选中的 value；词条缺失就保持原样，不让整页崩掉
+    // 切语言时换文案、保住当前选中的value；词条缺失就保持原样，不让整页崩掉
     private refreshSorts(): void {
         const options = this.translate.instant('qt.branch.sorts');
 
@@ -165,7 +164,7 @@ export class StoreComponent implements OnDestroy {
     }
 
     handlePageChange(ev: PageChangedEvent): void {
-        // 切 tab 时 pager.page 已被重置为 1，ngModel 会回写并再触发一次 pageChanged，这里挡掉重复请求
+        // 切tab时pager.page已被重置为1，ngModel会回写并再触发一次pageChanged，这里挡掉重复请求
         if (ev.page !== this.pager.page) {
             this.pager.page = ev.page;
             this.loadData();
@@ -248,8 +247,8 @@ export class StoreComponent implements OnDestroy {
     }
 
     // Check MIME and the 100KB limit here; the backend independently verifies the file signature.
-    onPictureChange(event: Event): void {
-        const input = event.target as HTMLInputElement;
+    onPictureChange(ev: Event): void {
+        const input = ev.target as HTMLInputElement;
         const file = input.files && input.files[0];
         this.pictureData = '';
         this.pictureError = '';

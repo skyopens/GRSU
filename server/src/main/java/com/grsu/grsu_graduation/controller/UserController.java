@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** 用户管理接口；只有超级管理员（type=0）能读写，拦截器放行 GET，所以每个方法自己校验会话。 */
+/** 用户管理接口；只有超级管理员（type=0）能读写，拦截器放行GET，所以每个方法自己校验会话。 */
 @RestController
 @RequestMapping("/apis/users")
 public class UserController {

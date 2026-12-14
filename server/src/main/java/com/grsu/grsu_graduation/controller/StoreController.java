@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Collections;
 import java.util.List;
 
-// 查询成功时 data 是密文；删除结果和错误响应可使用 qt.failures 中的键，由前端按当前语言处理。
+// 查询成功时data是密文；删除结果和错误响应可使用qt.failures中的键，由前端按当前语言处理。
 @RestController
 @RequestMapping("/apis/store")
 public class StoreController {
@@ -52,7 +52,7 @@ public class StoreController {
         this.authService = authService;
     }
 
-    // 返回指定一级分类下的二级分类；每项保留空 data 数组，前端解密后与本地模式共用 IStoreSub[] 结构。
+    // 返回指定一级分类下的二级分类；每项保留空data数组，前端解密后与本地模式共用IStoreSub[]结构。
     @GetMapping("/subs")
     public ResponseEntity<ApisResponse<Object>> getSubs(@RequestParam("tab") String tab) {
         List<StoreSub> subs = subRepository.findByTabKeyOrderBySortOrderAsc(tab);
@@ -88,8 +88,8 @@ public class StoreController {
                 long maxPage = total == 0 ? 1 : Math.ceilDiv(total, queries.getPageSize());
 
                 /*
-                    分类存在但页码超出范围时仍返回 HTTP 200，并在密文中保留真实 total；
-                    这不属于数据不存在，因此不使用 404。
+                    分类存在但页码超出范围时仍返回HTTP200，并在密文中保留真实total；
+                    这不属于数据不存在，因此不使用404。
                 */
                 if (queries.getCurrentPage() > maxPage) {
                     result = ResponseEntity.ok(new ApisResponse<>(
@@ -165,7 +165,7 @@ public class StoreController {
         return result;
     }
 
-    // 四种排序参数分别对应固定的预写查询；未知值使用默认顺序，不把外部输入拼进排序 SQL。
+    // 四种排序参数分别对应固定的预写查询；未知值使用默认顺序，不把外部输入拼进排序SQL。
     private List<StoreItem> findPage(Long subId, String namePath, String kw, int size, int offset, String orderBy) {
         List<StoreItem> result;
         String sort = orderBy == null ? "" : orderBy;

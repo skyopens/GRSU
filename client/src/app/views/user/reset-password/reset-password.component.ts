@@ -65,7 +65,7 @@ export class ResetPasswordComponent {
                         this.authService.clearLocal();
                         this.router.navigate(['/user/login']);
                     } else {
-                        // 昵称变了，顶栏在页面加载时才读，所以重载一次让它跟上
+                        // The display name changed, and the top bar only reads it on page load
                         setTimeout(() => { window.location.reload(); }, 1000);
                     }
                 }, () => {

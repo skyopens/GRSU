@@ -3,7 +3,7 @@ package com.grsu.grsu_graduation.common;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-// 权限失败时的响应，几个 controller 共用
+// 权限失败时的响应，几个controller共用
 public final class ApiErrors {
     private ApiErrors() {
     }

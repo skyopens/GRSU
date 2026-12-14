@@ -5,11 +5,11 @@ import { environment } from '../../environments/environment';
 import { ApiService, ApisResponse, IPage } from './api_service';
 import { IStoreSub, StoreItem, StoreItemSaveData } from '../apis/store';
 
-// 运行时解密：AES-256-GCM，密钥由 environment.storeKey 经 SHA-256 派生。
-// 密文由 tool/protect.cjs 生成，放在 src/resources/data_store/，不提交仓库。
+// 运行时解密：AES-256-GCM，密钥由environment.storeKey经SHA-256派生。
+// 密文由tool/protect.cjs生成，放在src/resources/data_store/，不提交仓库。
 const encoder = new TextEncoder();
 
-// 图片密文格式：[12 字节 IV][密文 ‖ 16 字节 GCM 认证标签]
+// 图片密文格式：[12字节IV][密文 ‖ 16字节GCM认证标签]
 const PICTURE_IV_LEN = 12;
 const PICTURE_PREFIX = '/resources/pictures/store/';
 
@@ -22,7 +22,7 @@ function fromBase64(text: string): Uint8Array {
     return bytes;
 }
 
-// 派生一次就缓存住：1779 张图不必重复 digest + importKey
+// 派生一次就缓存住：1779张图不必重复digest + importKey
 let store_key: Promise<CryptoKey> | null = null;
 
 function getStoreKey(): Promise<CryptoKey> {
@@ -30,8 +30,8 @@ function getStoreKey(): Promise<CryptoKey> {
         if (!environment.storeKey) {
             return Promise.reject(new Error('environment.storeKey 缺失，无法派生解密密钥。多半是 dev server 还在用旧 bundle，重启 ng serve 即可。'));
         }
-        // TS 3.9 的 lib.dom 把 digest / importKey 声明成 PromiseLike 而不是 Promise，
-        // 包一层 Promise.resolve 才能得到真正的 Promise
+        // TS 3.9的lib.dom把digest / importKey声明成PromiseLike而不是Promise，
+        // 包一层Promise.resolve才能得到真正的Promise
         store_key = Promise.resolve(crypto.subtle.digest('SHA-256', encoder.encode(environment.storeKey)))
             .then((digest) => {
                 return crypto.subtle.importKey('raw', digest, 'AES-GCM', false, ['decrypt']);
@@ -61,9 +61,9 @@ async function decryptPicture(buffer: ArrayBuffer): Promise<Uint8Array> {
     return new Uint8Array(plain);
 }
 
-// 取数入口：按 environment.hasBackend 分叉。
-// false → 前端拉密文、解密、内存切片；true → 走 ApiService 请求后端。
-// 两条分支返回同构的 Observable，组件只认 getSubs / getData 两个方法。
+// 取数入口：按environment.hasBackend分叉。
+// false → 前端拉密文、解密、内存切片；true → 走ApiService请求后端。
+// 两条分支返回同构的Observable，组件只认getSubs / getData两个方法。
 @Injectable({
     providedIn: 'root'
 })
@@ -132,7 +132,7 @@ export class StoreService {
         return result;
     }
 
-    // 取某个二级分类的第 currentPage 页。pageSize 由前端决定，两种模式共用同一个值。
+    // 取某个二级分类的第currentPage页。pageSize由前端决定，两种模式共用同一个值。
     getData(queries: {
         tab: string;
         sub: string;
@@ -172,14 +172,14 @@ export class StoreService {
         return result;
     }
 
-    // 和后端 SQLite 的 LIKE 对齐：ASCII 大小写不敏感、其它字符（西里尔）大小写敏感，所以两边都 toLowerCase 一次。
+    // 和后端SQLite的LIKE对齐：ASCII大小写不敏感、其它字符（西里尔）大小写敏感，所以两边都toLowerCase一次。
     private matchName(item: StoreItem, lang: string, search: string): boolean {
         const name = (item.name[lang] || '').toLowerCase();
         const keyword = search.trim().toLowerCase();
         return keyword === '' || name.indexOf(keyword) >= 0;
     }
 
-    // 名称用码点序比较，和后端 SQLite 的 BINARY 排序一致；不用 localeCompare，
+    // 名称用码点序比较，和后端SQLite的BINARY排序一致；不用localeCompare，
     // 那个对中文是拼音序，会让两个模式的第一页装不同的东西。
     private sortItems(items: StoreItem[], orderBy: string, lang: string): StoreItem[] {
         switch (orderBy) {
@@ -216,10 +216,10 @@ export class StoreService {
         return result;
     }
 
-    // 拉图片密文 → 解密 → Blob。同一张图只解密一次，返回的是同一个 Blob 对象。
-    // 这里**不** createObjectURL：blob URL 是一次性的，谁用谁负责 revoke（见 ObfuscateSrcDirective）。
-    // 缓存 Blob 而不是 URL，是因为 revoke 掉的 URL 不能复用，而切 tab 时
-    // dataList 被整体替换 → *ngFor 重建 <img> → 指令会重新绑定，届时需要一个新的 URL。
+    // 拉图片密文 → 解密 → Blob。同一张图只解密一次，返回的是同一个Blob对象。
+    // 这里**不** createObjectURL：blob URL是一次性的，谁用谁负责revoke（见ObfuscateSrcDirective）。
+    // 缓存Blob而不是URL，是因为revoke掉的URL不能复用，而切tab时
+    // dataList被整体替换 → *ngFor重建 <img> → 指令会重新绑定，届时需要一个新的URL。
     loadPicture(rel_path: string): Promise<Blob> {
         if (!this.picture_cache[rel_path]) {
             const request = fetch(PICTURE_PREFIX + rel_path).then((res) => {

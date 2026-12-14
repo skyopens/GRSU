@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 用户管理的读写逻辑；只有超级管理员能调到这里，权限判断在 UserController。 */
+/** 用户管理的读写逻辑；只有超级管理员能调到这里，权限判断在UserController。 */
 @Service
 public class UserService {
     private final UserRepository users;
@@ -70,7 +70,7 @@ public class UserService {
         return result;
     }
 
-    // 硬删：先清会话再删记录，避免 session 表留下指向已删除用户的悬挂行。
+    // 硬删：先清会话再删记录，避免session表留下指向已删除用户的悬挂行。
     @Transactional
     public String delete(Long id, Long currentUserId) {
         String result = "";

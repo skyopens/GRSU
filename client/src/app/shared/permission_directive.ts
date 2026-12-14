@@ -1,7 +1,6 @@
 import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { AuthService } from './auth_service';
 
-// 按权限决定这块内容显不显示，delete 只有超级管理员能看到
 // Shows the block only when the account has the given permission
 @Directive({ selector: '[appPermission]' })
 export class PermissionDirective {
@@ -11,7 +10,7 @@ export class PermissionDirective {
         if (this.auth.getToken() != null && info != null) {
             if (level === 'delete') {
                 visible = info.type === 0;
-            } else {
+            } else if (level === 'edit') {
                 visible = info.type === 0 || info.type === 1;
             }
         }

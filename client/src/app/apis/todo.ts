@@ -61,7 +61,6 @@ export function loadTodoApi(http: HttpClient, baseURL: string) {
         },
 
         requestDelete(queries: { ids: number[]; }): Observable<ApisResponse<string>> {
-            console.log(34, queries.ids);
             return http.request<ApisResponse<string>>('DELETE', `${baseURL}/apis/todos`, { body: queries.ids, responseType: 'json' });
         }
     };

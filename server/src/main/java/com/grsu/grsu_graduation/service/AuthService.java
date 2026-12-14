@@ -17,7 +17,7 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.HexFormat;
 
-/** 创建和校验登录会话；数据库只保存令牌的 SHA-256 摘要，不保存原始令牌。 */
+/** 创建和校验登录会话；数据库只保存令牌的SHA-256摘要，不保存原始令牌。 */
 @Service
 public class AuthService {
     public static final int TYPE_OWNER = 0;
@@ -41,7 +41,7 @@ public class AuthService {
         this.sessionKeepHours = sessionKeepHours;
     }
 
-    /** 校验账号和密码；成功时创建会话并返回原始令牌，失败时返回 null。 */
+    /** 校验账号和密码；成功时创建会话并返回原始令牌，失败时返回null。 */
     @Transactional
     public LoginResponse login(String username, String password) {
         sessions.deleteByExpiresAtBefore(LocalDateTime.now());
@@ -98,7 +98,7 @@ public class AuthService {
         }
     }
 
-    /** 校验会话是否未过期，且关联用户仍是有效账号；校验失败时返回 null。 */
+    /** 校验会话是否未过期，且关联用户仍是有效账号；校验失败时返回null。 */
     @Transactional(readOnly = true)
     public User validate(String token) {
         Session session = sessions.findByTokenHash(sha256Hex(token)).orElse(null);
@@ -116,17 +116,19 @@ public class AuthService {
         return result;
     }
 
-    /** 从请求头取出当前登录的人；没登录或会话过期时返回 null。 */
+    /** 从请求头取出当前登录的人；没登录或会话过期时返回null。 */
     public User currentUser(String authorization) {
-        User result = null;
+        User result;
         String token = bearerToken(authorization);
-        if (token != null) {
+        if (token == null) {
+            result = null;
+        } else {
             result = validate(token);
         }
         return result;
     }
 
-    /** 从 Authorization 头提取 Bearer 后的令牌；格式不符时返回 null。 */
+    /** 从Authorization头提取Bearer后的令牌；格式不符时返回null。 */
     public static String bearerToken(String authorization) {
         String result = null;
         if (authorization != null && authorization.startsWith("Bearer ")) {
@@ -135,7 +137,7 @@ public class AuthService {
         return result;
     }
 
-    /** 计算 UTF-8 文本的 SHA-256 摘要，并返回小写十六进制字符串。 */
+    /** 计算UTF-8文本的SHA-256摘要，并返回小写十六进制字符串。 */
     public static String sha256Hex(String text) {
         String result;
         try {

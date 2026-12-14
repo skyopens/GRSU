@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** 提供管理员登录和登出接口；登录成功后由 AuthService 创建会话。 */
+/** 提供管理员登录和登出接口；登录成功后由AuthService创建会话。 */
 @RestController
 @RequestMapping("/apis/auth")
 public class AuthController {
@@ -63,7 +63,7 @@ public class AuthController {
         @RequestHeader(value = "Authorization", required = false) String authorization
     ) {
         ResponseEntity<ApisResponse<Object>> result;
-        User user = currentUser(authorization);
+        User user = authService.currentUser(authorization);
         if (user == null) {
             result = ApiErrors.unauthorized();
         } else {
@@ -79,7 +79,7 @@ public class AuthController {
         @RequestHeader(value = "Authorization", required = false) String authorization
     ) {
         ResponseEntity<ApisResponse<Object>> result;
-        User user = currentUser(authorization);
+        User user = authService.currentUser(authorization);
         if (user == null) {
             result = ApiErrors.unauthorized();
         } else {
@@ -90,17 +90,6 @@ public class AuthController {
                 result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY,
                     new AccountResponse(user.getUsername(), user.getDisplayName())));
             }
-        }
-        return result;
-    }
-
-    private User currentUser(String authorization) {
-        User result = null;
-        String token = AuthService.bearerToken(authorization);
-        if (token != null) {
-            result = authService.validate(token);
-        } else {
-            result = null;
         }
         return result;
     }
