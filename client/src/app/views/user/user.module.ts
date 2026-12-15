@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoginComponent } from './login/login.component';
-import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { UserComponent } from './user.component';
 import { UserRoutingModule } from './user.routing';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +8,7 @@ import { SharedModule } from 'src/app/shared/shared_module';
 import { ComponentsStateButtonModule } from 'src/app/components/state-button/components.state-button.module';
 
 @NgModule({
-    declarations: [LoginComponent, ForgotPasswordComponent, UserComponent],
+    declarations: [LoginComponent, UserComponent],
     imports: [
         CommonModule,
         UserRoutingModule,

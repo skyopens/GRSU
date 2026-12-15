@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
 import { BlankPageComponent } from './blank-page/blank-page.component';
-import { TodoComponent } from './todo/todo.component';
 import { VienComponent } from './vien/vien.component';
 import { ResetPasswordComponent } from '../user/reset-password/reset-password.component';
 import { RegisterComponent } from '../user/register/register.component';
@@ -28,8 +27,6 @@ const routes: Routes = [{
         path: 'users', component: RegisterComponent
     }, {
         path: 'blank-page', component: BlankPageComponent
-    }, {
-        path: 'todo', component: TodoComponent
     }]
 }];
 

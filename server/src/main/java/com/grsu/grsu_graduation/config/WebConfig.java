@@ -23,8 +23,6 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/apis/clips").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/memories").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/users").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
-        registry.addMapping("/apis/roles").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
-        registry.addMapping("/apis/todos/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
         registry.addMapping("/apis/auth/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
     }
 
@@ -37,11 +35,11 @@ public class WebConfig implements WebMvcConfigurer {
             .addResourceLocations("file:../client/src/resources/");
     }
 
-    /** 写请求要求有效会话；读请求、登录、登出、待办和回忆墙保持公开。 */
+    /** 写请求要求有效会话；读请求、登录、登出和回忆墙保持公开。 */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
             .addPathPatterns("/apis/**")
-            .excludePathPatterns("/apis/auth/login", "/apis/auth/logout", "/apis/todos/**", "/apis/memories");
+            .excludePathPatterns("/apis/auth/login", "/apis/auth/logout", "/apis/memories");
     }
 }

@@ -7,8 +7,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { HttpClientModule } from '@angular/common/http';
-import { AngularFireModule } from '@angular/fire';
-import { environment } from 'src/environments/environment';
 import { LayoutContainersModule } from './containers/layout/layout.containers.module';
 import { ModalModule } from 'ngx-bootstrap/modal';
 
@@ -27,7 +25,6 @@ import { CommonLoadingComponent } from './components/common_loading/common_loadi
         TranslateModule.forRoot(),
         ModalModule.forRoot(),
         HttpClientModule,
-        AngularFireModule.initializeApp(environment.firebase),
         SimpleNotificationsModule.forRoot({ theClass: 'outline', timeOut: 2200, showProgressBar: false })
     ],
     declarations: [

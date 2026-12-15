@@ -6,7 +6,6 @@ import { SecondMenuRoutingModule } from './second-menu.routing';
 import { SharedModule } from 'src/app/shared/shared_module';
 import { LayoutContainersModule } from 'src/app/containers/layout/layout.containers.module';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import { UiModalsContainersModule } from 'src/app/containers/ui/modals/ui.modals.containers.module';
 
 @NgModule({
     declarations: [SecondMenuComponent, RoleComponent, ModeComponent],
@@ -14,7 +13,6 @@ import { UiModalsContainersModule } from 'src/app/containers/ui/modals/ui.modals
         SharedModule,
         LayoutContainersModule,
         SecondMenuRoutingModule,
-        UiModalsContainersModule,
         AccordionModule.forRoot()
     ]
 })

@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AngularFireAuth } from '@angular/fire/auth';
-import { from, Observable, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { catchError, finalize, map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
@@ -14,17 +13,6 @@ export interface ISignInCredentials {
     password: string;
 }
 
-export interface ICreateCredentials {
-    email: string;
-    password: string;
-    displayName: string;
-}
-
-export interface IPasswordReset {
-    code: string;
-    newPassword: string;
-}
-
 // localStorage keys are fixed here on purpose, not added to environment.
 export const TOKEN_KEY = 'auth_token';
 export const INFO_KEY = 'auth_info';
@@ -33,7 +21,7 @@ export const INFO_KEY = 'auth_info';
 export class AuthService {
     auth: ReturnType<typeof loadAuthApi>;
 
-    constructor(private fireAuth: AngularFireAuth, private http: HttpClient) {
+    constructor(private http: HttpClient) {
         this.auth = loadAuthApi(this.http, environment.baseURL);
     }
 
@@ -120,45 +108,6 @@ export class AuthService {
     clearLocal(): void {
         localStorage.removeItem(TOKEN_KEY);
         localStorage.removeItem(INFO_KEY);
-    }
-
-    // Firebase login below ships with the template; pages no longer call it.
-    firebaseSignIn(credentials: { email: string; password: string; }): Promise<any> {
-        return this.fireAuth
-            .signInWithEmailAndPassword(credentials.email, credentials.password)
-            .then(({ user }) => {
-                return user;
-            });
-    }
-
-    firebaseSignOut(): Observable<void> {
-        return from(this.fireAuth.signOut());
-    }
-
-    register(credentials: ICreateCredentials): Promise<any> {
-        return this.fireAuth
-            .createUserWithEmailAndPassword(credentials.email, credentials.password)
-            .then(async ({ user }) => {
-                user.updateProfile({
-                    displayName: credentials.displayName,
-                });
-                this.fireAuth.updateCurrentUser(user);
-                return user;
-            });
-    }
-
-    sendPasswordEmail(email): Promise<boolean> {
-        return this.fireAuth.sendPasswordResetEmail(email).then(() => {
-            return true;
-        });
-    }
-
-    resetPassword(credentials: IPasswordReset): Promise<void> {
-        return this.fireAuth
-            .confirmPasswordReset(credentials.code, credentials.newPassword)
-            .then((data) => {
-                return data;
-            });
     }
 
     // 兼容旧调用方（sidebar 菜单过滤 / topnav）：本地有 token 会话时按 type 映射成模板角色，

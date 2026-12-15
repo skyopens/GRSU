@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BlankPageComponent } from './blank-page/blank-page.component';
-import { TodoComponent } from './todo/todo.component';
-import { ApplicationsContainersModule } from 'src/app/containers/applications/applications.containers.module';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { CollapseModule } from 'ngx-bootstrap/collapse';
 import { VienComponent } from './vien/vien.component';
@@ -19,7 +17,6 @@ import { MemoryComponent } from './memory/memory.component';
     declarations: [
         BlankPageComponent,
         VienComponent,
-        TodoComponent,
         ResetPasswordComponent,
         RegisterComponent,
         MemoryComponent,
@@ -31,7 +28,6 @@ import { MemoryComponent } from './memory/memory.component';
         AppRoutingModule,
         SharedModule,
         LayoutContainersModule,
-        ApplicationsContainersModule,
         BsDropdownModule.forRoot(),
         CollapseModule.forRoot()
     ]

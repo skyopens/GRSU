@@ -1,5 +1,7 @@
 package com.grsu.grsu_graduation.common;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +14,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 // 将控制器未单独处理的异常统一转换成前端约定的响应信封。
 @RestControllerAdvice
 public class CommonExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(CommonExceptionHandler.class);
+
     // 约束自己带了 qt.failures 文案时优先用它，个别字段可以给出更具体的说明。
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApisResponse<String>> handleValidationException(MethodArgumentNotValidException ex) {
@@ -40,6 +44,7 @@ public class CommonExceptionHandler {
         if (code != null && code.is4xxClientError()) {
             result = ResponseEntity.status(code).body(new ApisResponse<>(StatusCode.BAD_REQUEST, "qt.failures.request_invalid"));
         } else {
+            log.error("未处理的异常", ex);
             result = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
                 new ApisResponse<>(StatusCode.INTERNAL_ERROR, "qt.failures.internal_error")
             );

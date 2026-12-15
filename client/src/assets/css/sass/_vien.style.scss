@@ -2170,11 +2170,12 @@ a.btn-secondary:not([href]):not([tabindex]) {
                     flex-direction: column;
                     justify-content: center;
                     align-items: center;
+                    border-bottom: 1px solid $separator-color-light;
+                    color: $primary-color;
                     font-size: 13px;
                     font-style: normal;
                     font-weight: 400;
-                    border-bottom: 1px solid $separator-color-light;
-                    color: $primary-color;
+                    text-align: center;
                     transition: color $menu-collapse-time;
                     transition: background $menu-collapse-time;
 
@@ -3283,17 +3284,9 @@ body.default-transition main {
 
 .dashboard-top-rated {
     height: 300px;
-
-    .glide img {
-        height: 120px;
-        display: flex;
-        object-fit: cover;
-        width: 100%;
-    }
 }
 
 .rounded .border-radius,
-.rounded .dashboard-top-rated .glide img,
 .rounded .notification,
 .rounded .popover,
 .rounded .tooltip-inner {
@@ -3328,13 +3321,6 @@ body.default-transition main {
     margin-left: -5px;
     margin-right: -5px;
     margin-top: -5px;
-
-    .glide__slides .glide__slide {
-        padding-left: 5px;
-        padding-right: 5px;
-        padding-top: 5px;
-        padding-bottom: 5px;
-    }
 
     .card-body {
         padding: 2rem 0.5rem;
@@ -7214,270 +7200,6 @@ i.large-icon {
     }
 }
 
-/* 40.Details Page */
-.glide.details {
-    img {
-        margin-bottom: 0;
-    }
-
-    .glide__slides {
-        margin-bottom: 0;
-    }
-}
-
-.glide.thumbs {
-    cursor: pointer;
-    width: 340px;
-    margin: 0 auto;
-
-    @include respond-below(sm) {
-        width: 300px;
-    }
-
-    @include respond-below(xs) {
-        width: calc(100% - 80px);
-    }
-
-    li {
-        text-align: center;
-        opacity: 0.4;
-        transition: opacity $animation-time-short;
-
-        &.active,
-        &:hover {
-            opacity: 1;
-        }
-
-        img {
-            width: 60px;
-            margin-bottom: 0;
-        }
-    }
-
-    .glide__slides {
-        margin-bottom: 0;
-    }
-
-    .glide__arrows {
-        width: 100%;
-
-        .glide__arrow--left {
-            border: initial;
-            background: initial;
-            box-shadow: initial;
-            top: 23px;
-            left: -50px;
-            font-size: 20px;
-            color: $theme-color-1;
-            position: absolute;
-            transform: translateY(-50%);
-            line-height: 1;
-            text-transform: uppercase;
-            padding: 9px 12px;
-            cursor: pointer;
-        }
-
-        .glide__arrow--right {
-            border: initial;
-            background: initial;
-            box-shadow: initial;
-            top: 23px;
-            right: -50px;
-            font-size: 20px;
-            color: $theme-color-1;
-            position: absolute;
-            transform: translateY(-50%);
-            line-height: 1;
-            text-transform: uppercase;
-            padding: 9px 12px;
-            cursor: pointer;
-        }
-    }
-}
-
-.glide__slides {
-    white-space: initial;
-
-    .glide__slide {
-        padding-left: 15px;
-        padding-right: 15px;
-        padding-top: 5px;
-        padding-bottom: 5px;
-    }
-}
-
-.glide__slide {
-    display: flex;
-    height: unset;
-
-    .card {
-        display: flex;
-        flex-grow: 1;
-
-        .w-50 {
-            display: flex;
-        }
-
-        .card-body {
-            flex-direction: column;
-            display: flex;
-            justify-content: space-between;
-        }
-    }
-}
-
-.slider-nav {
-    text-align: center;
-
-    .left-arrow,
-    .right-arrow {
-        padding-top: 7px;
-        font-size: 20px;
-        color: $theme-color-1;
-        display: inline-block;
-        vertical-align: middle;
-        margin: 0 5px;
-        border: initial;
-        position: initial;
-        transform: initial;
-        top: initial;
-        left: initial;
-        right: initial;
-        padding-left: 5px;
-        padding-right: 5px;
-    }
-
-    .glide__arrow {
-        padding-top: 15px;
-    }
-
-    .slider-dot-container {
-        display: inline-block;
-        position: initial;
-        text-align: center;
-        transform: initial;
-        left: initial;
-    }
-
-    .btn {
-
-        &:hover,
-        &:focus,
-        &:active {
-            text-decoration: initial;
-        }
-    }
-}
-
-.slider-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 10px;
-    background: $separator-color;
-    outline: initial !important;
-    border: initial;
-    margin: 0 3px;
-    padding: 0;
-    cursor: pointer;
-    box-shadow: initial;
-
-    &.glide__bullet:hover,
-    &.glide__bullet:focus {
-        background: $separator-color;
-        border: initial;
-    }
-
-    &.glide__bullet--active {
-        background: $theme-color-1 !important;
-    }
-}
-
-.glide {
-    .card-img {
-        width: 100%;
-        height: auto;
-    }
-}
-
-.glide.details {
-    img {
-        margin-bottom: 0;
-    }
-
-    .glide__slides {
-        margin-bottom: 0;
-    }
-
-    .glide__slide {
-        padding: initial;
-    }
-}
-
-.glide.thumbs {
-    cursor: pointer;
-    width: 340px;
-    margin: 0 auto;
-
-    @include respond-below(sm) {
-        width: 300px;
-    }
-
-    @include respond-below(xs) {
-        width: calc(100% - 80px);
-    }
-
-    .glide__slide {
-        padding: initial;
-    }
-
-    li {
-        text-align: center;
-        opacity: 0.4;
-        transition: opacity $animation-time-short;
-        height: 45px;
-        object-fit: cover;
-
-        &.active,
-        &:hover {
-            opacity: 1;
-        }
-
-        img {
-            width: 60px;
-            margin-bottom: 0;
-            object-fit: cover;
-        }
-    }
-
-    .glide__slides {
-        margin-bottom: 0;
-    }
-
-    .glide__arrows {
-        width: 100%;
-
-        .glide__arrow--left {
-            border: initial;
-            background: initial;
-            box-shadow: initial;
-            top: 20px;
-            left: -50px;
-            font-size: 20px;
-            color: $theme-color-1;
-        }
-
-        .glide__arrow--right {
-            border: initial;
-            background: initial;
-            box-shadow: initial;
-            top: 20px;
-            right: -50px;
-            font-size: 20px;
-            color: $theme-color-1;
-        }
-    }
-}
-
 .lightbox {
     margin-top: -140px;
     text-align: center !important;
@@ -7766,18 +7488,6 @@ app-profile-who-to-follow app-user-follow:last-of-type>div {
         &::before {
             padding-left: 0.5rem;
             padding-right: initial;
-        }
-    }
-
-    .glide__arrow.glide__arrow--left {
-        .simple-icon-arrow-left:before {
-            content: "\e605";
-        }
-    }
-
-    .glide__arrow.glide__arrow--right {
-        .simple-icon-arrow-right:before {
-            content: "\e606";
         }
     }
 
@@ -8174,14 +7884,6 @@ app-profile-who-to-follow app-user-follow:last-of-type>div {
     }
 
     .ck-editor {
-        direction: rtl;
-    }
-
-    .glide__arrows.slider-nav {
-        direction: ltr;
-    }
-
-    .glide__bullets.slider-dot-container {
         direction: rtl;
     }
 
@@ -9939,10 +9641,6 @@ footer.page-footer {
                 background-position-y: -530px;
                 height: 510px;
             }
-
-            .btn-circle.hero-circle-button {
-                bottom: initial;
-            }
         }
 
         &.subpage-long {
@@ -10088,38 +9786,6 @@ footer.page-footer {
         }
     }
 
-    .home-carousel {
-        cursor: grab;
-
-        ::-moz-selection {
-            /* Code for Firefox */
-            color: inherit;
-            background: inherit;
-        }
-
-        ::selection {
-            color: inherit;
-            background: inherit;
-        }
-
-        .card {
-            .detail-text {
-                padding: 1rem 0.25rem;
-                margin-bottom: 0;
-
-                @include respond-below(sm) {
-                    padding: 0.25rem;
-                }
-            }
-
-            .btn-link {
-                @include respond-below(sm) {
-                    padding: 0.25rem;
-                }
-            }
-        }
-    }
-
     i.large-icon {
         font-size: 60px;
         line-height: 110px;
@@ -10138,17 +9804,6 @@ footer.page-footer {
         border-radius: 30px;
         text-align: center;
         font-size: 14px;
-    }
-
-    .btn-circle.hero-circle-button {
-        position: absolute;
-        bottom: 80px;
-        margin-left: 10px;
-
-        i {
-            padding-top: 18px;
-            display: inline-block;
-        }
     }
 
     .newsletter-input-container {
