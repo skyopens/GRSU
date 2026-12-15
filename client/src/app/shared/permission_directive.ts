@@ -24,6 +24,5 @@ export class PermissionDirective {
         private template: TemplateRef<any>,
         private view: ViewContainerRef,
         private auth: AuthService
-    ) {
-    }
+    ) {}
 }

@@ -15,7 +15,7 @@ export class RadarChartComponent implements AfterViewInit, OnDestroy {
 
     chart: Chart;
 
-    public constructor() { }
+    public constructor() {}
 
     ngAfterViewInit(): void {
         if (this.shadow) {

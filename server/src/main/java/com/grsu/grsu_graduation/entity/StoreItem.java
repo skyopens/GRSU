@@ -34,8 +34,7 @@ public class StoreItem {
     @Column(name = "is_deleted", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
     private Boolean isDeleted = false;
 
-    public StoreItem() {
-    }
+    public StoreItem() {}
 
     public StoreItem(Long subId, Integer sortOrder, String payload) {
         this.subId = subId;

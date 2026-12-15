@@ -8,8 +8,7 @@ public class EncryptedPayload {
     private String iv;
     private String data;
 
-    public EncryptedPayload() {
-    }
+    public EncryptedPayload() {}
 
     public EncryptedPayload(String iv, String data) {
         this.iv = iv;

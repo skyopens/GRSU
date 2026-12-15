@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 export class UnauthorizedComponent implements OnInit, OnDestroy {
     adminRoot = environment.adminRoot;
 
-    constructor() { }
+    constructor() {}
 
     ngOnInit(): void {
         document.body.classList.add('background');

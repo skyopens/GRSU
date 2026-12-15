@@ -16,7 +16,7 @@ export class LoginComponent {
     buttonDisabled = false;
     buttonState = '';
 
-    constructor(private authService: AuthService, private router: Router) { }
+    constructor(private authService: AuthService, private router: Router) {}
 
     onSubmit(): void {
         if (this.loginForm.valid && !this.buttonDisabled) {

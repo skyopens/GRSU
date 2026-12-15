@@ -21,7 +21,7 @@ export class SidebarService {
     subHiddenBreakpoint: number = environment.subHiddenBreakpoint;
     menuHiddenBreakpoint: number = environment.menuHiddenBreakpoint;
 
-    constructor() { }
+    constructor() {}
     getSidebar(): Observable<ISidebar> {
         return this.sidebar.asObservable();
     }

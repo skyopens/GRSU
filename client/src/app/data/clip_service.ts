@@ -12,7 +12,7 @@ import { IClip, IClipSaveData } from '../apis/clip';
 export class ClipService {
     private cache: Promise<IClip[]> | null = null;
 
-    constructor(private api: ApiService) { }
+    constructor(private api: ApiService) {}
 
     getClips(queries: { category: string; search: string; lang: string; recheck: boolean; }): Observable<IClip[]> {
         let result: Observable<IClip[]>;

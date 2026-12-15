@@ -6,8 +6,7 @@ public class AccountResponse {
 
     private String displayName;
 
-    public AccountResponse() {
-    }
+    public AccountResponse() {}
 
     public AccountResponse(String username, String displayName) {
         this.username = username;

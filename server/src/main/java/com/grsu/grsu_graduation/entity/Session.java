@@ -26,8 +26,7 @@ public class Session {
     @Column(name = "expires_at", nullable = false)
     private LocalDateTime expiresAt;
 
-    public Session() {
-    }
+    public Session() {}
 
     public Session(String tokenHash, Long userId, LocalDateTime expiresAt) {
         this.tokenHash = tokenHash;

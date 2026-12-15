@@ -47,4 +47,4 @@ import { ButtonsModule } from 'ngx-bootstrap/buttons';
         TypeaheadModule
     ]
 })
-export class BootstrapModule { }
+export class BootstrapModule {}

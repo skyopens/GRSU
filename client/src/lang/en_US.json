@@ -214,6 +214,9 @@
     },
     "qt": {
         "copyright": "For the record, the materials on this website are all collected from the internet. If anything involves infringement or is not allowed to be reposted, please contact the author for removal.",
+        "footer": {
+            "notice": "QQ Tang Archive © 2026 · Unofficial fan site, not affiliated with Tencent; all assets belong to their respective rights holders"
+        },
         "branch": {
             "guide": {
                 "toc": "Contents",

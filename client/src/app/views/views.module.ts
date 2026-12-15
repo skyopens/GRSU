@@ -18,4 +18,4 @@ import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
         ScrollToModule.forRoot(),
     ],
 })
-export class ViewsModule { }
+export class ViewsModule {}

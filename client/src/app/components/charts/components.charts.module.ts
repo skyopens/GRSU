@@ -39,4 +39,4 @@ import { CommonModule } from '@angular/common';
     ]
 })
 
-export class ComponentsChartModule { }
+export class ComponentsChartModule {}

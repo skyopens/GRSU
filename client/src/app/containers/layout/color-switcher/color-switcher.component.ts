@@ -26,7 +26,7 @@ export class ColorSwitcherComponent implements OnInit {
     constructor(private renderer: Renderer2) {
         this.changeRadius(this.radius);
     }
-    ngOnInit(): void { }
+    ngOnInit(): void {}
 
     changeColor(color: string): void {
         this.selectedColor = color;

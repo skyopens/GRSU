@@ -6,7 +6,7 @@ import { Component, OnInit, OnDestroy, Renderer2 } from '@angular/core';
 })
 export class UserComponent implements OnInit, OnDestroy {
 
-    constructor(private renderer: Renderer2) { }
+    constructor(private renderer: Renderer2) {}
 
     ngOnInit(): void {
         this.renderer.addClass(document.body, 'background');

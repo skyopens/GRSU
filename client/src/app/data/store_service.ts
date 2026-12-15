@@ -71,7 +71,7 @@ export class StoreService {
     private cache: { [tab_key: string]: Promise<IStoreSub[]> } = {};
     private picture_cache: { [rel_path: string]: Promise<Blob> } = {};
 
-    constructor(private api: ApiService) { }
+    constructor(private api: ApiService) {}
 
     // Writes require the backend; static ciphertext mode never pretends to persist changes.
     createItem(data: StoreItemSaveData): Observable<ApisResponse<number>> {

@@ -15,4 +15,4 @@ import { PlayerComponent } from './player.component';
     ]
 })
 
-export class ComponentsPlayerModule { }
+export class ComponentsPlayerModule {}

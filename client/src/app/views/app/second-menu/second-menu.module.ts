@@ -16,4 +16,4 @@ import { AccordionModule } from 'ngx-bootstrap/accordion';
         AccordionModule.forRoot()
     ]
 })
-export class SecondMenuModule { }
+export class SecondMenuModule {}

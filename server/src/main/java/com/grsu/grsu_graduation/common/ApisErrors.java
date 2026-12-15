@@ -5,8 +5,7 @@ import org.springframework.http.ResponseEntity;
 
 // 权限失败时的响应，几个controller共用
 public final class ApisErrors {
-    private ApisErrors() {
-    }
+    private ApisErrors() {}
 
     public static ResponseEntity<ApisResponse<Object>> unauthorized() {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(

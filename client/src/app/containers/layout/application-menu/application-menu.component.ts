@@ -8,8 +8,7 @@ import { Component, HostListener } from '@angular/core';
 export class ApplicationMenuComponent {
     isOpen = false;
 
-    constructor() {
-    }
+    constructor() {}
 
     @HostListener('document:click', ['$event'])
     handleDocumentClick(event): void {

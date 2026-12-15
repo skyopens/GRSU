@@ -16,7 +16,7 @@ export class DoughnutChartComponent implements AfterViewInit, OnDestroy {
 
     chart: Chart;
 
-    public constructor(private chartService: ChartService) { }
+    public constructor(private chartService: ChartService) {}
 
     ngAfterViewInit(): void {
         if (this.shadow) {

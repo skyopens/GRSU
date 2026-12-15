@@ -21,7 +21,7 @@ export class CommonModalDirective {
     constructor(
         private el: ElementRef,
         private commonModalService: CommonModalService
-    ) { }
+    ) {}
 
     @HostListener('click', ['$event'])
     handleClick(event: MouseEvent): void {

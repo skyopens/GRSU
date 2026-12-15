@@ -21,7 +21,7 @@ export class ObfuscateSrcDirective implements OnChanges, OnDestroy {
     // 每绑一次+1，用来丢弃过期的异步结果
     private seq = 0;
 
-    constructor(private el: ElementRef, private store: StoreService) { }
+    constructor(private el: ElementRef, private store: StoreService) {}
 
     ngOnChanges(): void {
         const rel_path = this.rel_path;

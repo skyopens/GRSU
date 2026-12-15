@@ -15,8 +15,7 @@ public class LoginResponse {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime expiresAt;
 
-    public LoginResponse() {
-    }
+    public LoginResponse() {}
 
     public LoginResponse(String token, String displayName, Integer type, LocalDateTime expiresAt) {
         this.token = token;

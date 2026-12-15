@@ -24,4 +24,4 @@ import { StoreRoutingModule } from './store.routing';
         StoreRoutingModule
     ]
 })
-export class StoreModule { }
+export class StoreModule {}

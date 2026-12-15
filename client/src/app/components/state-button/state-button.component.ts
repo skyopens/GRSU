@@ -10,7 +10,7 @@ export class StateButtonComponent {
     @Input() showMessage = false;
     @Input() isDisabled = false;
     @Input() btnClass = 'btn';
-    constructor() { }
+    constructor() {}
 
 
 }

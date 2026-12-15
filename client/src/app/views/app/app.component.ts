@@ -9,8 +9,7 @@ import { SidebarService, ISidebar } from 'src/app/containers/layout/sidebar/side
 export class AppComponent implements OnInit, OnDestroy {
     sidebar: ISidebar;
     subscription: Subscription;
-    constructor(private sidebarService: SidebarService) {
-    }
+    constructor(private sidebarService: SidebarService) {}
 
     ngOnInit(): void {
         this.subscription = this.sidebarService.getSidebar().subscribe(

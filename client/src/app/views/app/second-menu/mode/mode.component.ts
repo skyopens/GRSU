@@ -12,7 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 	`]
 })
 export class ModeComponent implements AfterViewInit {
-    constructor(private cdr: ChangeDetectorRef, private translate: TranslateService) { }
+    constructor(private cdr: ChangeDetectorRef, private translate: TranslateService) {}
 
     dataList: Mode[] = [];
     loadData(): void {

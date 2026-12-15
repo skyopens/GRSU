@@ -18,7 +18,7 @@ export class SmallLineChartComponent implements AfterViewInit, OnDestroy, AfterV
     currentLabel = '';
     chart: Chart;
 
-    constructor(private cdr: ChangeDetectorRef) { }
+    constructor(private cdr: ChangeDetectorRef) {}
     ngAfterViewChecked(): void {
         this.cdr.detectChanges();
     }

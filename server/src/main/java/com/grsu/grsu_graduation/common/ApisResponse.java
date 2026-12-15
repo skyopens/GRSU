@@ -4,8 +4,7 @@ public class ApisResponse<T> {
     private StatusCode status;
     private T data;
 
-    public ApisResponse() {
-    }
+    public ApisResponse() {}
 
     public ApisResponse(StatusCode status, T data) {
         this.status = status;

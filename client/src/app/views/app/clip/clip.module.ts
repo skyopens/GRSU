@@ -10,4 +10,4 @@ import { ClipRoutingModule } from './clip.routing';
     declarations: [ClipComponent],
     imports: [SharedModule, LayoutContainersModule, ComponentsPlayerModule, FormsModule, ClipRoutingModule]
 })
-export class ClipModule { }
+export class ClipModule {}

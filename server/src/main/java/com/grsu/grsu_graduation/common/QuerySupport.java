@@ -6,8 +6,7 @@ public final class QuerySupport {
     public static final String DEFAULT_LANG = "zh_CN";
     public static final Set<String> SUPPORTED_LANGS = Set.of("zh_CN", "en_US", "ru_RU", "be_BY");
 
-    private QuerySupport() {
-    }
+    private QuerySupport() {}
 
     public static String resolveLang(String lang) {
         String result = "";

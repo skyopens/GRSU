@@ -37,4 +37,4 @@ import { PermissionDirective } from './permission_directive';
         PermissionDirective
     ],
 })
-export class SharedModule { }
+export class SharedModule {}

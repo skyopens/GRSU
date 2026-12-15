@@ -43,4 +43,4 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
         ApplicationMenuComponent
     ]
 })
-export class LayoutContainersModule { }
+export class LayoutContainersModule {}

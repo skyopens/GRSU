@@ -9,8 +9,7 @@ public class PageResponse<T> {
     private List<T> items;
     private long total;
 
-    public PageResponse() {
-    }
+    public PageResponse() {}
 
     public PageResponse(List<T> items, long total) {
         this.items = items;

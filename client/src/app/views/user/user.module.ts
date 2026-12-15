@@ -17,4 +17,4 @@ import { ComponentsStateButtonModule } from 'src/app/components/state-button/com
         ComponentsStateButtonModule
     ]
 })
-export class UserModule { }
+export class UserModule {}

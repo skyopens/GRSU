@@ -17,4 +17,4 @@ import { PopoverModule } from 'ngx-bootstrap/popover';
     ]
 })
 
-export class ComponentsStateButtonModule { }
+export class ComponentsStateButtonModule {}

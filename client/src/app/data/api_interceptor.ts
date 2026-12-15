@@ -16,7 +16,7 @@ export class ApiInterceptor implements HttpInterceptor {
         private translate: TranslateService,
         private notifications: NotificationsService,
         private router: Router
-    ) { }
+    ) {}
 
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
         // 1. request hook

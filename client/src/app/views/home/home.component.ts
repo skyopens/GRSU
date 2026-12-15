@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
     templateUrl: './home.component.html'
 })
 export class HomeComponent implements OnInit, OnDestroy {
-    constructor(private renderer: Renderer2, private elRef: ElementRef, private scrollToService: ScrollToService, private router: Router) { }
+    constructor(private renderer: Renderer2, private elRef: ElementRef, private scrollToService: ScrollToService, private router: Router) {}
 
     showMobileMenu = false;
 

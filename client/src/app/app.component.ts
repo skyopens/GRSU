@@ -13,9 +13,7 @@ import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 @Injectable()
 export class AppComponent implements OnInit, AfterViewInit {
     isMultiColorActive = environment.isMultiColorActive;
-    constructor(private langService: LangService, private renderer: Renderer2, private router: Router, private activatedRoute: ActivatedRoute) {
-
-    }
+    constructor(private langService: LangService, private renderer: Renderer2, private router: Router, private activatedRoute: ActivatedRoute) {}
 
     ngOnInit(): void {
         this.langService.init();

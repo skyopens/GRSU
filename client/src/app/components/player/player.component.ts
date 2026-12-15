@@ -9,13 +9,12 @@ export class PlayerComponent implements AfterContentInit, OnDestroy {
     @ViewChild('videoPlayer', { static: true }) videoPlayer: ElementRef;
     @Input() options = {};
     player;
-    constructor() { }
+    constructor() {}
 
     ngAfterContentInit(): void {
         this.player = videojs(this.videoPlayer.nativeElement, this.options,
             // tslint:disable-next-line:typedef
-            function onPlayerReady() {
-            });
+            function onPlayerReady() {});
     }
 
     ngOnDestroy(): void {

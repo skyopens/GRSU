@@ -31,8 +31,7 @@ public class StoreSub {
     @Column(name = "payload", nullable = false, columnDefinition = "TEXT")
     private String payload;
 
-    public StoreSub() {
-    }
+    public StoreSub() {}
 
     public StoreSub(String tabKey, String subKey, Integer sortOrder, String payload) {
         this.tabKey = tabKey;

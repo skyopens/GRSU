@@ -38,4 +38,4 @@ import { CommonLoadingComponent } from './components/common_loading/common_loadi
     }],
     bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

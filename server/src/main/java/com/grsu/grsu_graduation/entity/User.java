@@ -27,8 +27,7 @@ public class User {
     @Column(name = "type", nullable = false)
     private Integer type;
 
-    public User() {
-    }
+    public User() {}
 
     public User(String username, String passwordHash, String displayName, Integer type) {
         this.username = username;

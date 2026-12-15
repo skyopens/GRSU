@@ -30,8 +30,7 @@ public class Memory {
     @Column(name = "is_deleted", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
     private Boolean isDeleted = false;
 
-    public Memory() {
-    }
+    public Memory() {}
 
     public Memory(String nickname, String content) {
         this.nickname = nickname;

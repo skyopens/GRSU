@@ -49,4 +49,4 @@ if (!environment.isAuthGuardActive) {
     imports: [RouterModule.forChild(routes)],
     exports: [RouterModule],
 })
-export class ViewRoutingModule { }
+export class ViewRoutingModule {}

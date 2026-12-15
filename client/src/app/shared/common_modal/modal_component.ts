@@ -30,7 +30,7 @@ export class CommonModalComponent implements OnInit, OnDestroy {
         private modalService: BsModalService,
         private changeDetection: ChangeDetectorRef,
         private globalModalService: CommonModalService
-    ) { }
+    ) {}
 
     ngOnInit(): void {
         this.globalModalService.modalState$

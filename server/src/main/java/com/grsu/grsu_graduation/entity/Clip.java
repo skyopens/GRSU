@@ -46,8 +46,7 @@ public class Clip {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public Clip() {
-    }
+    public Clip() {}
 
     public Clip(String category, Integer sortOrder, String payload) {
         this.category = category;

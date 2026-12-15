@@ -14,5 +14,5 @@ import { LoadingService } from 'src/app/shared/loading_service';
     `]
 })
 export class CommonLoadingComponent {
-    constructor(public loading: LoadingService) { }
+    constructor(public loading: LoadingService) {}
 }
