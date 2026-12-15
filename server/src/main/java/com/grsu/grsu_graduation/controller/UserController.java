@@ -1,6 +1,6 @@
 package com.grsu.grsu_graduation.controller;
 
-import com.grsu.grsu_graduation.common.ApiErrors;
+import com.grsu.grsu_graduation.common.ApisErrors;
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.StatusCode;
 import com.grsu.grsu_graduation.dto.UserCreateRequest;
@@ -40,9 +40,9 @@ public class UserController {
         ResponseEntity<ApisResponse<Object>> result;
         User me = authService.currentUser(authorization);
         if (me == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else if (AuthService.TYPE_OWNER != me.getType()) {
-            result = ApiErrors.forbidden();
+            result = ApisErrors.forbidden();
         } else {
             result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, userService.list()));
         }
@@ -57,9 +57,9 @@ public class UserController {
         ResponseEntity<ApisResponse<Object>> result;
         User me = authService.currentUser(authorization);
         if (me == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else if (AuthService.TYPE_OWNER != me.getType()) {
-            result = ApiErrors.forbidden();
+            result = ApisErrors.forbidden();
         } else {
             result = failureOrOkay(userService.create(request));
         }
@@ -74,9 +74,9 @@ public class UserController {
         ResponseEntity<ApisResponse<Object>> result;
         User me = authService.currentUser(authorization);
         if (me == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else if (AuthService.TYPE_OWNER != me.getType()) {
-            result = ApiErrors.forbidden();
+            result = ApisErrors.forbidden();
         } else {
             result = failureOrOkay(userService.update(request));
         }
@@ -91,9 +91,9 @@ public class UserController {
         ResponseEntity<ApisResponse<Object>> result;
         User me = authService.currentUser(authorization);
         if (me == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else if (AuthService.TYPE_OWNER != me.getType()) {
-            result = ApiErrors.forbidden();
+            result = ApisErrors.forbidden();
         } else {
             result = failureOrOkay(userService.delete(id, me.getId()));
         }

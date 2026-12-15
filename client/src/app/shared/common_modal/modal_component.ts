@@ -9,11 +9,11 @@ import {
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { combineLatest, Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { CommonModalConfig, CommonModalService } from './modal.service';
+import { CommonModalConfig, CommonModalService } from './modal_service';
 
 @Component({
     selector: 'app-common-modal',
-    templateUrl: './modal.component.html'
+    templateUrl: './modal_component.html'
 })
 export class CommonModalComponent implements OnInit, OnDestroy {
     @ViewChild('template') template!: TemplateRef<any>;

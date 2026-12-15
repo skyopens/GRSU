@@ -6,7 +6,7 @@ package com.grsu.grsu_graduation.dto;
  * which is the same shape as the queries passed by getData in the frontend apis/store.ts.
  * search / orderBy / lang are optional: the defaults below mean "no filter, default order, Chinese".
  */
-public class StoreItemsQuery {
+public class StoreItemQuery {
     private String tab;
     private String sub;
     private int pageSize = 20;

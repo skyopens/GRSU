@@ -1,11 +1,11 @@
 package com.grsu.grsu_graduation.controller;
 
-import com.grsu.grsu_graduation.common.ApiErrors;
+import com.grsu.grsu_graduation.common.ApisErrors;
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.QuerySupport;
 import com.grsu.grsu_graduation.common.StatusCode;
 import com.grsu.grsu_graduation.dto.ClipQuery;
-import com.grsu.grsu_graduation.dto.ClipRequest;
+import com.grsu.grsu_graduation.dto.ClipSaveRequest;
 import com.grsu.grsu_graduation.entity.Clip;
 import com.grsu.grsu_graduation.entity.User;
 import com.grsu.grsu_graduation.repository.ClipRepository;
@@ -69,7 +69,7 @@ public class ClipController {
     }
 
     @PostMapping
-    public ResponseEntity<ApisResponse<Object>> createClip(@Valid @RequestBody ClipRequest request) {
+    public ResponseEntity<ApisResponse<Object>> createClip(@Valid @RequestBody ClipSaveRequest request) {
         ResponseEntity<ApisResponse<Object>> result;
         Clip saved = clipService.create(request);
         if (saved == null) {
@@ -81,7 +81,7 @@ public class ClipController {
     }
 
     @PutMapping
-    public ResponseEntity<ApisResponse<Object>> updateClip(@Valid @RequestBody ClipRequest request) {
+    public ResponseEntity<ApisResponse<Object>> updateClip(@Valid @RequestBody ClipSaveRequest request) {
         ResponseEntity<ApisResponse<Object>> result;
         Clip row = request.getId() == null ? null : clipService.findActive(request.getId());
         if (row == null) {
@@ -106,9 +106,9 @@ public class ClipController {
         ResponseEntity<ApisResponse<Object>> result;
         User me = authService.currentUser(authorization);
         if (me == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else if (AuthService.TYPE_OWNER != me.getType()) {
-            result = ApiErrors.forbidden();
+            result = ApisErrors.forbidden();
         } else {
             Clip row = clipService.findActive(id);
             if (row == null) {

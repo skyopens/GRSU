@@ -1,18 +1,18 @@
 package com.grsu.grsu_graduation.controller;
 
-import com.grsu.grsu_graduation.common.ApiErrors;
+import com.grsu.grsu_graduation.common.ApisErrors;
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.QuerySupport;
 import com.grsu.grsu_graduation.common.StatusCode;
 import com.grsu.grsu_graduation.dto.StoreItemSaveRequest;
-import com.grsu.grsu_graduation.dto.StoreItemsQuery;
+import com.grsu.grsu_graduation.dto.StoreItemQuery;
 import com.grsu.grsu_graduation.entity.StoreItem;
 import com.grsu.grsu_graduation.entity.StoreSub;
 import com.grsu.grsu_graduation.entity.User;
 import com.grsu.grsu_graduation.repository.StoreItemRepository;
 import com.grsu.grsu_graduation.repository.StoreSubRepository;
 import com.grsu.grsu_graduation.service.AuthService;
-import com.grsu.grsu_graduation.service.StoreQueryService;
+import com.grsu.grsu_graduation.service.StoreService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,18 +37,18 @@ public class StoreController {
 
     private final StoreSubRepository subRepository;
     private final StoreItemRepository itemRepository;
-    private final StoreQueryService queryService;
+    private final StoreService storeService;
     private final AuthService authService;
 
     public StoreController(
         StoreSubRepository subRepository,
         StoreItemRepository itemRepository,
-        StoreQueryService queryService,
+        StoreService storeService,
         AuthService authService
     ) {
         this.subRepository = subRepository;
         this.itemRepository = itemRepository;
-        this.queryService = queryService;
+        this.storeService = storeService;
         this.authService = authService;
     }
 
@@ -63,7 +63,7 @@ public class StoreController {
                 new ApisResponse<>(StatusCode.DATA_NOT_FOUND, "qt.failures.store_tab_not_found")
             );
         } else {
-            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, queryService.encryptSubs(subs)));
+            result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, storeService.encryptSubs(subs)));
         }
 
         return result;
@@ -71,7 +71,7 @@ public class StoreController {
 
     // 在指定二级分类中查询未删除道具，支持名称搜索和排序，并且只返回当前页。
     @GetMapping("/items")
-    public ResponseEntity<ApisResponse<Object>> getItems(StoreItemsQuery queries) {
+    public ResponseEntity<ApisResponse<Object>> getItems(StoreItemQuery queries) {
         ResponseEntity<ApisResponse<Object>> result;
 
         if (queries.getPageSize() < 1 || queries.getPageSize() > MAX_PAGE_SIZE) {
@@ -94,13 +94,13 @@ public class StoreController {
                 if (queries.getCurrentPage() > maxPage) {
                     result = ResponseEntity.ok(new ApisResponse<>(
                         StatusCode.PAGE_OUT_OF_RANGE,
-                        queryService.encryptPage(Collections.emptyList(), total)
+                        storeService.encryptPage(Collections.emptyList(), total)
                     ));
                 } else {
                     int offset = (queries.getCurrentPage() - 1) * queries.getPageSize();
                     List<StoreItem> rows = findPage(subRow.getId(), namePath, kw, queries.getPageSize(), offset,
                         queries.getOrderBy());
-                    result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, queryService.encryptPage(rows, total)));
+                    result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, storeService.encryptPage(rows, total)));
                 }
             }
         }
@@ -114,7 +114,7 @@ public class StoreController {
         if (sub == null) {
             result = notFound("qt.failures.store_sub_not_found");
         } else {
-            StoreItem saved = queryService.create(sub, request);
+            StoreItem saved = storeService.create(sub, request);
             if (saved == null) {
                 result = badRequest("qt.failures.store_picture_invalid");
             } else {
@@ -127,11 +127,11 @@ public class StoreController {
     @PutMapping("/items")
     public ResponseEntity<ApisResponse<Object>> updateItem(@Valid @RequestBody StoreItemSaveRequest request) {
         ResponseEntity<ApisResponse<Object>> result;
-        StoreItem row = request.getId() == null ? null : queryService.findActive(request.getId());
+        StoreItem row = request.getId() == null ? null : storeService.findActive(request.getId());
         if (row == null) {
             result = notFound("qt.failures.store_item_not_found");
         } else {
-            StoreItem saved = queryService.update(row, request);
+            StoreItem saved = storeService.update(row, request);
             if (saved == null) {
                 result = badRequest("qt.failures.store_picture_invalid");
             } else {
@@ -150,15 +150,15 @@ public class StoreController {
         ResponseEntity<ApisResponse<Object>> result;
         User me = authService.currentUser(authorization);
         if (me == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else if (AuthService.TYPE_OWNER != me.getType()) {
-            result = ApiErrors.forbidden();
+            result = ApisErrors.forbidden();
         } else {
-            StoreItem row = queryService.findActive(id);
+            StoreItem row = storeService.findActive(id);
             if (row == null) {
                 result = notFound("qt.failures.store_item_not_found");
             } else {
-                queryService.softDelete(row);
+                storeService.softDelete(row);
                 result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, null));
             }
         }

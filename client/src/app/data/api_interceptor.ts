@@ -49,7 +49,7 @@ export class ApiInterceptor implements HttpInterceptor {
                 return ev;
             }),
 
-            // 3. response error 钩子：真正的 4xx/5xx 也统一处理
+            // 3.response error钩子：真正的4xx/5xx也统一处理
             catchError((error: any) => {
                 const handledError = this.handleResponseError(error);
                 if (handledError.status === 401) {
@@ -115,7 +115,7 @@ export class ApiInterceptor implements HttpInterceptor {
         );
     }
 
-    // 后端 data 是字符串，取出后翻成当前语言
+    // 后端data是字符串，取出后翻成当前语言
     private errorMessage(error: any): string {
         const data = error && error.error ? error.error.data : null;
         let result = '';
@@ -130,7 +130,7 @@ export class ApiInterceptor implements HttpInterceptor {
         return result;
     }
 
-    // 普通文字原样返回，qt.failures 的键才翻译
+    // 普通文字原样返回，qt.failures的键才翻译
     private failureText(text: string): string {
         let result = text;
         if (text.indexOf('qt.failures.') > -1) {

@@ -6,10 +6,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from 'src/app/shared/auth_service';
 
 @Component({
-    selector: 'app-reset-password',
-    templateUrl: './reset-password.component.html',
+    selector: 'app-account',
+    templateUrl: './account.component.html',
 })
-export class ResetPasswordComponent {
+export class AccountComponent {
     @ViewChild('passwordForm') passwordForm: NgForm;
     account = '';
     nickname = '';

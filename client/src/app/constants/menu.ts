@@ -12,16 +12,16 @@ export interface IMenuItem {
     roles?: UserRole[];
 }
 
-const data: IMenuItem[] = [{
+export const MENU_DATA: IMenuItem[] = [{
     icon: 'iconsminds-air-balloon-1',
     label: 'menu.perface',
     to: `${adminRoot}/vien`,
-    roles: [UserRole.Admin, UserRole.Editor]
+    roles: [UserRole.Owner, UserRole.User]
 }, {
     icon: 'simple-icon-eyeglass',
     label: 'menu.second-menu',
     to: `${adminRoot}/second-menu`,
-    // roles: [UserRole.Editor],
+    // roles: [UserRole.User],
     subs: [{
         icon: 'simple-icon-people',
         label: 'menu.second.role',
@@ -35,7 +35,7 @@ const data: IMenuItem[] = [{
     icon: 'iconsminds-clothing-store',
     label: 'menu.store-menu',
     to: `${adminRoot}/store`,
-    // roles: [UserRole.Editor],
+    // roles: [UserRole.User],
     subs: [{
         icon: 'simple-icon-organization',
         label: 'menu.store.function',
@@ -78,4 +78,3 @@ const data: IMenuItem[] = [{
     //   newWindow: true,
     // },
 ];
-export default data;

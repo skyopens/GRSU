@@ -3,7 +3,6 @@ import { Observable, of } from 'rxjs';
 import { catchError, finalize, map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { getUserRole } from 'src/app/utils/util';
 import { UserRole } from './auth_roles';
 import { loadAuthApi, IAuthInfo, IAccountInfo, IAccountUpdate } from '../apis/auth';
 import { ApisResponse } from '../data/api_service';
@@ -110,15 +109,17 @@ export class AuthService {
         localStorage.removeItem(INFO_KEY);
     }
 
-    // 兼容旧调用方（sidebar 菜单过滤 / topnav）：本地有 token 会话时按 type 映射成模板角色，
-    // 没有会话时按本地存的模板角色兜底；始终返回带 role 的对象，保证未登录访客的菜单过滤不崩
+    // sidebar菜单过滤/topnav用：登录账号按type映射角色（0 owner、1 user、其他guest），
+    // 未登录时固定为访客guest；始终返回带role的对象，保证未登录访客的菜单过滤不崩
     async getUser(): Promise<any> {
         let result = null;
         const info = this.getInfo();
         if (info) {
-            result = Object.assign({}, info, { role: info.type === 0 ? UserRole.Admin : UserRole.Editor });
+            result = Object.assign({}, info, {
+                role: info.type === UserRole.Owner ? UserRole.Owner : info.type === UserRole.User ? UserRole.User : UserRole.Guest
+            });
         } else {
-            result = { role: getUserRole() };
+            result = { role: UserRole.Guest };
         }
         return result;
     }

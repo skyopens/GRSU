@@ -1,6 +1,6 @@
 package com.grsu.grsu_graduation.controller;
 
-import com.grsu.grsu_graduation.common.ApiErrors;
+import com.grsu.grsu_graduation.common.ApisErrors;
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.StatusCode;
 import com.grsu.grsu_graduation.dto.MemoryCreateRequest;
@@ -63,9 +63,9 @@ public class MemoryController {
         ResponseEntity<ApisResponse<Object>> result;
         User me = authService.currentUser(authorization);
         if (me == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else if (AuthService.TYPE_OWNER != me.getType()) {
-            result = ApiErrors.forbidden();
+            result = ApisErrors.forbidden();
         } else {
             Memory row = repository.findByIdAndIsDeletedFalse(id).orElse(null);
             if (row == null) {

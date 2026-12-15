@@ -1,6 +1,6 @@
 package com.grsu.grsu_graduation.controller;
 
-import com.grsu.grsu_graduation.common.ApiErrors;
+import com.grsu.grsu_graduation.common.ApisErrors;
 import com.grsu.grsu_graduation.common.ApisResponse;
 import com.grsu.grsu_graduation.common.StatusCode;
 import com.grsu.grsu_graduation.dto.AccountResponse;
@@ -65,7 +65,7 @@ public class AuthController {
         ResponseEntity<ApisResponse<Object>> result;
         User user = authService.currentUser(authorization);
         if (user == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else {
             result = ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY,
                 new AccountResponse(user.getUsername(), user.getDisplayName())));
@@ -81,7 +81,7 @@ public class AuthController {
         ResponseEntity<ApisResponse<Object>> result;
         User user = authService.currentUser(authorization);
         if (user == null) {
-            result = ApiErrors.unauthorized();
+            result = ApisErrors.unauthorized();
         } else {
             String failure = authService.updateAccount(user, request);
             if (!failure.isEmpty()) {

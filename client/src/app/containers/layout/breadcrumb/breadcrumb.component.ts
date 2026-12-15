@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Router, Event, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
-import menuItems, { IMenuItem } from 'src/app/constants/menu';
+import { IMenuItem, MENU_DATA } from 'src/app/constants/menu';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -11,7 +11,7 @@ import { environment } from 'src/environments/environment';
 
 export class BreadcrumbComponent {
     @Input() title = '';
-    menuItems: IMenuItem[] = menuItems;
+    menuItems: IMenuItem[] = MENU_DATA;
 
     path = '';
     pathArr: string[] = [];

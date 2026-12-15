@@ -5,14 +5,14 @@ import java.util.List;
 /**
  * Paged response body, mapping one-to-one to IPage&lt;T&gt; in the frontend data/api_service.ts.
  */
-public class PageDto<T> {
+public class PageResponse<T> {
     private List<T> items;
     private long total;
 
-    public PageDto() {
+    public PageResponse() {
     }
 
-    public PageDto(List<T> items, long total) {
+    public PageResponse(List<T> items, long total) {
         this.items = items;
         this.total = total;
     }

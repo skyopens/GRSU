@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-// 新增和编辑共用同一个请求体；只有管理员重新选择图片时，picture 才携带 data URL。
+// 新增和编辑共用同一个请求体；只有管理员重新选择图片时，picture才携带data URL。
 public class StoreItemSaveRequest {
     private Long id;
 
@@ -128,7 +128,7 @@ public class StoreItemSaveRequest {
         this.price_member = price_member;
     }
 
-    // 属性名直接对应四语 JSON 的键，序列化时不需要再做字段映射。
+    // 属性名直接对应四语JSON的键，序列化时不需要再做字段映射。
     public static class LocalizedText {
         @NotBlank
         private String zh_CN;

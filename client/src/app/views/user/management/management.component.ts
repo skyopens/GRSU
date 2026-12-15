@@ -6,13 +6,13 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NotificationsService, NotificationType } from 'angular2-notifications';
 import { environment } from 'src/environments/environment';
 import { AuthService, INFO_KEY } from 'src/app/shared/auth_service';
-import { IUserCreate, IUserItem, IUserUpdate, loadUserApi, UserApi } from 'src/app/apis/users';
+import { IUserCreate, IUserItem, IUserUpdate, loadUserApi, UserApi } from 'src/app/apis/user';
 
 @Component({
-    selector: 'app-register',
-    templateUrl: './register.component.html',
+    selector: 'app-management',
+    templateUrl: './management.component.html',
 })
-export class RegisterComponent implements OnInit {
+export class ManagementComponent implements OnInit {
     @ViewChild('editorTemplate', { static: true }) editorTemplate: TemplateRef<any>;
     @ViewChild('deleteTemplate', { static: true }) deleteTemplate: TemplateRef<any>;
 

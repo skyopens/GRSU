@@ -1,7 +1,7 @@
 package com.grsu.grsu_graduation.service;
 
 import com.grsu.grsu_graduation.dto.EncryptedPayload;
-import com.grsu.grsu_graduation.dto.PageDto;
+import com.grsu.grsu_graduation.dto.PageResponse;
 import com.grsu.grsu_graduation.dto.StoreItemSaveRequest;
 import com.grsu.grsu_graduation.entity.StoreItem;
 import com.grsu.grsu_graduation.entity.StoreSub;
@@ -27,14 +27,14 @@ import java.util.List;
 
 // Assembles encrypted reads and persists management writes without changing the public item JSON shape.
 @Service
-public class StoreQueryService {
+public class StoreService {
     private static final int PICTURE_MAX_BYTES = 102400;
 
     private final StoreCipher cipher;
     private final ObjectMapper mapper;
     private final StoreItemRepository itemRepository;
 
-    public StoreQueryService(
+    public StoreService(
         StoreCipher cipher,
         ObjectMapper mapper,
         StoreItemRepository itemRepository
@@ -74,7 +74,7 @@ public class StoreQueryService {
             nodes.add(itemNode(item));
         }
 
-        return cipher.encrypt(mapper.writeValueAsString(new PageDto<>(nodes, total)));
+        return cipher.encrypt(mapper.writeValueAsString(new PageResponse<>(nodes, total)));
     }
 
     private ObjectNode itemNode(StoreItem item) {

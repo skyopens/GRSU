@@ -15,7 +15,7 @@ let routes: Routes = [{
 }, {
     path: adminRoot,
     loadChildren: () => import('./app/app.module').then((m) => m.AppModule),
-    data: { roles: [UserRole.Admin, UserRole.Editor] },
+    data: { roles: [UserRole.Owner, UserRole.User] },
 }, {
     path: 'user',
     loadChildren: () => import('./user/user.module').then((m) => m.UserModule),

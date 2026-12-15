@@ -9,16 +9,16 @@ import { AppRoutingModule } from './app.routing';
 import { SharedModule } from 'src/app/shared/shared_module';
 import { LayoutContainersModule } from 'src/app/containers/layout/layout.containers.module';
 import { FormsModule } from '@angular/forms';
-import { ResetPasswordComponent } from '../user/reset-password/reset-password.component';
-import { RegisterComponent } from '../user/register/register.component';
+import { AccountComponent } from '../user/account/account.component';
+import { ManagementComponent } from '../user/management/management.component';
 import { MemoryComponent } from './memory/memory.component';
 
 @NgModule({
     declarations: [
         BlankPageComponent,
         VienComponent,
-        ResetPasswordComponent,
-        RegisterComponent,
+        AccountComponent,
+        ManagementComponent,
         MemoryComponent,
         AppComponent
     ],

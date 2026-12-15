@@ -1,33 +1,33 @@
 /*
- * protect.cjs —— 构建前跑的加密 / 改名脚本
+ * protect.cjs——构建前跑的加密/改名脚本
  *
  * 干三件事：
- *   1. 图片：读 data_raw/pictures/** → 写 src/resources/pictures/**
- *        store/ 下的图片改名成 sha256(storeSalt + 原相对路径) 的前 16 位十六进制，后缀不变，
+ *   1.图片：读data_raw/pictures/**→写src/resources/pictures/**
+ *        store/下的图片改名成sha256(storeSalt+原相对路径)的前16位十六进制，后缀不变，
  *        内容按下面的开关决定是加密还是原样拷贝
- *        mode/ role/ 原样拷贝
- *   2. 数据：读 data_raw/data_store/*.json（明文）→ AES-256-GCM 加密 → 写 src/resources/data_store/*.json（密文）
- *        加密前把每条道具的 picture 换成上一步算出来的哈希路径
- *   3. 视频列表：读 data_raw/data_clip/clip.json（明文）→ 原样拷贝 → 写 src/resources/data_clip/clip.json
- *        视频列表刻意不加密，浏览器本地模式（hasBackend=false）直接 fetch 这份
+ *        mode/role/原样拷贝
+ *   2.数据：读data_raw/data_store/*.json（明文）→AES-256-GCM加密→写src/resources/data_store/*.json（密文）
+ *        加密前把每条道具的picture换成上一步算出来的哈希路径
+ *   3.视频列表：读data_raw/data_clip/clip.json（明文）→原样拷贝→写src/resources/data_clip/clip.json
+ *        视频列表刻意不加密，浏览器本地模式（hasBackend=false）直接fetch这份
  *
- * 明文 JSON 里的 picture 永远写原始文件名（如 function/function/1.png），不要手填哈希。
+ * 明文JSON里的picture永远写原始文件名（如function/function/1.png），不要手填哈希。
  *
- * 图片密文格式：[12 字节 IV][密文 ‖ 16 字节 GCM 认证标签]，二进制直接写文件。
- * 浏览器端在 src/app/data/store_service.ts 的 decryptPicture 里按同样格式切分。
+ * 图片密文格式：[12字节IV][密文‖16字节GCM认证标签]，二进制直接写文件。
+ * 浏览器端在src/app/data/store_service.ts的decryptPicture里按同样格式切分。
  *
- * 图片要不要加密，由 src/app/shared/obfuscate_src_directive.ts 里的
- * `obfuscate_src_blob` 决定 —— 和浏览器端指令共用同一个开关，两边永远一致。
- *   true  = 加密（正式模式）
- *   false = 明文拷贝（调试模式，可以直接看原图）
- * 注意：每个 npm run dev 都会重新加密一遍全部图片（GCM 的 IV 每次随机，密文必然不同）。
+ * 图片要不要加密，由src/app/shared/obfuscate_src_directive.ts里的
+ * `obfuscate_src_blob`决定——和浏览器端指令共用同一个开关，两边永远一致。
+ *   true=加密（正式模式）
+ *   false=明文拷贝（调试模式，可以直接看原图）
+ * 注意：每个npm run dev都会重新加密一遍全部图片（GCM的IV每次随机，密文必然不同）。
  *
  * 图片走的是「按清单同步」而不是「清空重建」：先算出这次应该有哪些产物，再逐张覆盖写入，
  * 最后只删掉「上次有、这次不该有」的残留。图片没增删时一个文件都不会被删。
  *
- * 密钥从 src/environments 的两个环境文件里读，两处必须一致：
- *   environment.ts       构建时用这个
- *   environment.prod.ts  浏览器运行时用这个解密
+ * 密钥从src/environments的两个环境文件里读，两处必须一致：
+ *   environment.ts构建时用这个
+ *   environment.prod.ts浏览器运行时用这个解密
  */
 const fs = require('fs');
 const path = require('path');
@@ -45,7 +45,7 @@ const CLIP_OUT = path.join(CLIP_OUT_DIR, 'clip.json');
 // 需要改名成哈希的一级分类，其余原样拷贝
 const HASH_DIRS = ['store'];
 
-// 图片加密开关所在文件 —— 和浏览器端指令共用同一个配置，避免两边不一致
+// 图片加密开关所在文件——和浏览器端指令共用同一个配置，避免两边不一致
 const DIRECTIVE_FILE = path.join(ROOT, 'src', 'app', 'shared', 'obfuscate_src_directive.ts');
 
 function readEnv(file_name) {
@@ -86,7 +86,7 @@ function readObfuscateFlag() {
 
 const obfuscate_blob = readObfuscateFlag();
 
-// 图片密文：[12 字节 IV][密文 ‖ 16 字节 GCM 认证标签]，二进制直接写文件
+// 图片密文：[12字节IV][密文‖16字节GCM认证标签]，二进制直接写文件
 function encryptPicture(buf) {
     const iv = crypto.randomBytes(12);
     const cipher = crypto.createCipheriv('aes-256-gcm', aes_key, iv);
@@ -94,7 +94,7 @@ function encryptPicture(buf) {
     return Buffer.concat([iv, body]);
 }
 
-// 递归列出目录下所有文件，返回相对路径（用 / 分隔），跳过 .DS_Store 之类的点文件
+// 递归列出目录下所有文件，返回相对路径（用/分隔），跳过.DS_Store之类的点文件
 function walk(dir, prefix, out) {
     for (const name of fs.readdirSync(dir)) {
         if (name.charAt(0) === '.') {
@@ -115,12 +115,12 @@ function hashName(orig, salt) {
     return crypto.createHash('sha256').update(salt + orig).digest('hex').slice(0, 16);
 }
 
-/* ---------- 1. 图片 ---------- */
+/* ----------1.图片---------- */
 
-// key = 相对一级分类的路径（正是 JSON 里 picture 字段的写法），value = 改名后的同格式路径
+// key=相对一级分类的路径（正是JSON里picture字段的写法），value=改名后的同格式路径
 const pic_map = {};
 const plan = [];       // 这次要写的文件
-const expected = {};   // 这次应该存在的产物（相对 PICS_OUT）
+const expected = {};   // 这次应该存在的产物（相对PICS_OUT）
 
 if (!fs.existsSync(PICS_SRC)) {
     console.error('[protect] 找不到 ' + path.relative(ROOT, PICS_SRC) + '，图片全部跳过');
@@ -180,7 +180,7 @@ console.log('[protect] 图片 ' + plan.length + ' 张 -> ' + path.relative(ROOT,
     + (obfuscate_blob ? '' : '，但开关是 false，本应加密的改成了明文拷贝')
     + '；其余原样拷贝；清掉残留 ' + removed + ' 个）');
 
-/* ---------- 2. 数据 ---------- */
+/* ----------2.数据---------- */
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -217,7 +217,7 @@ for (const name of files) {
     const raw = JSON.stringify(subs, null, 4);
     const iv = crypto.randomBytes(12);
     const cipher = crypto.createCipheriv('aes-256-gcm', aes_key, iv);
-    // 密文 + 16 字节 GCM 认证标签拼在一起，正是 Web Crypto 解密时要求的格式
+    // 密文+16字节GCM认证标签拼在一起，正是Web Crypto解密时要求的格式
     const body = Buffer.concat([cipher.update(raw, 'utf8'), cipher.final(), cipher.getAuthTag()]);
     fs.writeFileSync(path.join(OUT_DIR, name), JSON.stringify({
         iv: iv.toString('base64'),
@@ -236,7 +236,7 @@ if (missing.length) {
     }
 }
 
-/* ---------- 3. 视频列表 ---------- */
+/* ----------3.视频列表---------- */
 
 // 视频列表不加密，源文件原样拷贝；先解析一次，源文件语法坏了就立刻停，别把坏文件拷进去
 if (!fs.existsSync(CLIP_SRC)) {

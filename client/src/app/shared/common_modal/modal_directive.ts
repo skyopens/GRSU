@@ -7,7 +7,7 @@ import {
     Output,
     TemplateRef
 } from '@angular/core';
-import { CommonModalService } from './modal.service';
+import { CommonModalService } from './modal_service';
 
 @Directive({
     selector: '[appModalLongContent]'

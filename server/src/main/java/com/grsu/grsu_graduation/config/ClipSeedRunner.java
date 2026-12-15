@@ -14,8 +14,8 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.File;
 
 /**
- * 启动时将 client/data_raw/data_clip/clip.json 的明文视频列表写入 SQLite。
- * 仅在 clip_video 为空时执行，数组顺序写入 sort_order，重启不会重复导入。
+ * 启动时将client/data_raw/data_clip/clip.json的明文视频列表写入SQLite。
+ * 仅在clip_video为空时执行，数组顺序写入sort_order，重启不会重复导入。
  */
 @Component
 public class ClipSeedRunner implements CommandLineRunner {

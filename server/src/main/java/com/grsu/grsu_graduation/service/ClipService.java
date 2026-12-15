@@ -1,6 +1,6 @@
 package com.grsu.grsu_graduation.service;
 
-import com.grsu.grsu_graduation.dto.ClipRequest;
+import com.grsu.grsu_graduation.dto.ClipSaveRequest;
 import com.grsu.grsu_graduation.entity.Clip;
 import com.grsu.grsu_graduation.repository.ClipRepository;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -36,7 +36,7 @@ public class ClipService {
     }
 
     @Transactional
-    public Clip create(ClipRequest request) {
+    public Clip create(ClipSaveRequest request) {
         Clip result = null;
         if (validSource(request)) {
             ObjectNode node = JsonNodeFactory.instance.objectNode();
@@ -56,7 +56,7 @@ public class ClipService {
     }
 
     @Transactional
-    public Clip update(Clip row, ClipRequest request) {
+    public Clip update(Clip row, ClipSaveRequest request) {
         Clip result = null;
         if (validSource(request)) {
             ObjectNode node = JsonNodeFactory.instance.objectNode();
@@ -128,7 +128,7 @@ public class ClipService {
         return result;
     }
 
-    private void writeFields(ObjectNode node, ClipRequest request) {
+    private void writeFields(ObjectNode node, ClipSaveRequest request) {
         node.put("category", request.getCategory());
         node.set("title", mapper.valueToTree(request.getTitle()));
         node.set("desc", mapper.valueToTree(request.getDesc()));
@@ -137,7 +137,7 @@ public class ClipService {
         node.put("poster", request.getPoster());
     }
 
-    private boolean validSource(ClipRequest request) {
+    private boolean validSource(ClipSaveRequest request) {
         boolean result;
         if ("youtube".equals(request.getPlatform())) {
             result = request.getSrc().matches(".*(v=|youtu\\.be/|embed/)[\\w-]{11}.*");

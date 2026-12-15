@@ -41,7 +41,7 @@ export interface IStoreSub {
     data: StoreItem[];
 }
 
-// 后端返回的是密文信封，解密统一放在 StoreService 里做，这里只声明密文类型
+// 后端返回的是密文信封，解密统一放在StoreService里做，这里只声明密文类型
 export type StoreResponse = ApisResponse<EncryptedPayload>;
 
 export function loadStoreApi(http: HttpClient, baseURL: string) {
@@ -50,7 +50,7 @@ export function loadStoreApi(http: HttpClient, baseURL: string) {
             return http.get<StoreResponse>(`${baseURL}/apis/store/subs`, { params: queries });
         },
 
-        // pageSize 由前端决定，两种模式共用同一个值；后端把它写进 SQL 的 LIMIT
+        // pageSize由前端决定，两种模式共用同一个值；后端把它写进SQL的LIMIT
         getData(queries: {
             tab: string;
             sub: string;

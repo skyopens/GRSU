@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
 import { SidebarService, ISidebar } from './sidebar.service';
-import menuItems, { IMenuItem } from 'src/app/constants/menu';
+import { IMenuItem, MENU_DATA } from 'src/app/constants/menu';
 import { Subscription } from 'rxjs';
 import { UserRole } from 'src/app/shared/auth_roles';
 import { AuthService } from 'src/app/shared/auth_service';
@@ -12,7 +12,7 @@ import { AuthService } from 'src/app/shared/auth_service';
     templateUrl: './sidebar.component.html',
 })
 export class SidebarComponent implements OnInit, OnDestroy {
-    menuItems: IMenuItem[] = menuItems;
+    menuItems: IMenuItem[] = MENU_DATA;
     selectedParentMenu = '';
     viewingParentMenu = '';
     currentUrl: string;

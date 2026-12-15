@@ -3,7 +3,7 @@ package com.grsu.grsu_graduation.dto;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * POST /apis/auth/login 的请求体，只承载登录所需的用户名和密码。
+ * POST/apis/auth/login的请求体，只承载登录所需的用户名和密码。
  */
 public class LoginRequest {
     @NotBlank

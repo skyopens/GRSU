@@ -1,17 +1,17 @@
 /*
- * check.cjs —— 录入数据时的自检脚本（只读，不改任何文件）
+ * check.cjs——录入数据时的自检脚本（只读，不改任何文件）
  *
  *   node tool/check.cjs
  *
- * 检查 data_raw/data_store/*.json：
- *   - 每个二级的 title 四语是否齐全
- *   - 每条道具的 name / desc 四语是否齐全
- *   - picture 是否能在 data_raw/pictures/store/ 下找到对应文件
- *   - 同一条 picture 是否被多条道具重复引用
- *   - amount / unit / price_normal / price_member 是否合法
- * 另外统计 data_raw/pictures/store/ 里有多少图片还没被任何道具引用。
+ * 检查data_raw/data_store/*.json：
+ *   -每个二级的title四语是否齐全
+ *   -每条道具的name/desc四语是否齐全
+ *   -picture是否能在data_raw/pictures/store/下找到对应文件
+ *   -同一条picture是否被多条道具重复引用
+ *   -amount/unit/price_normal/price_member是否合法
+ * 另外统计data_raw/pictures/store/里有多少图片还没被任何道具引用。
  *
- * 有问题时退出码为 1，可以直接串到别的命令里。
+ * 有问题时退出码为1，可以直接串到别的命令里。
  */
 const fs = require('fs');
 const path = require('path');
@@ -30,7 +30,7 @@ function bad(where, msg) {
     problems.push(where + '  ' + msg);
 }
 
-// 递归列出目录下所有文件，返回相对路径（用 / 分隔），跳过点文件
+// 递归列出目录下所有文件，返回相对路径（用/分隔），跳过点文件
 function walk(dir, prefix, out) {
     for (const name of fs.readdirSync(dir)) {
         if (name.charAt(0) === '.') {
@@ -63,7 +63,7 @@ function isNum(v) {
     return typeof v === 'number' && isFinite(v);
 }
 
-/* ---------- 读取单位字典 ---------- */
+/* ----------读取单位字典---------- */
 
 let unit_keys = null;
 const zh_path = path.join(LANG_DIR, 'zh_CN.json');
@@ -74,9 +74,9 @@ if (fs.existsSync(zh_path)) {
     }
 }
 
-/* ---------- 逐条检查 ---------- */
+/* ----------逐条检查---------- */
 
-const used = {};       // picture -> 第一条引用它的位置
+const used = {};       // picture->第一条引用它的位置
 const dup = {};
 let item_total = 0;
 
@@ -131,7 +131,7 @@ for (const name of files) {
                 used[item.picture] = at;
             }
 
-            // picture 形如 <一级>/<二级>/<文件名>，第二段必须和所在二级的 key 一致
+            // picture形如<一级>/<二级>/<文件名>，第二段必须和所在二级的key一致
             if (typeof item.picture === 'string' && item.picture && typeof sub.key === 'string' && sub.key) {
                 const seg = item.picture.split('/');
                 if (seg.length > 1 && seg[1] !== sub.key) {
@@ -169,7 +169,7 @@ for (const name of files) {
 console.log('--------------------------------');
 console.log('合计'.padEnd(16) + String(files.length).padStart(4) + String(item_total).padStart(7) + '  条道具');
 
-/* ---------- 未被引用的图片 ---------- */
+/* ----------未被引用的图片---------- */
 
 if (fs.existsSync(PICS_DIR)) {
     const all = walk(PICS_DIR, '', []);
@@ -186,7 +186,7 @@ if (fs.existsSync(PICS_DIR)) {
     }
 }
 
-/* ---------- 报告 ---------- */
+/* ----------报告---------- */
 
 const dup_list = Object.keys(dup);
 if (dup_list.length) {

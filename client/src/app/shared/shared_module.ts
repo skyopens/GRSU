@@ -5,8 +5,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { UnauthorizedComponent } from '../views/unauthorized/unauthorized.component';
-import { CommonModalComponent } from './common_modal/modal.component';
-import { CommonModalDirective } from './common_modal/modal.directive';
+import { CommonModalComponent } from './common_modal/modal_component';
+import { CommonModalDirective } from './common_modal/modal_directive';
 import { ObfuscateSrcDirective } from './obfuscate_src_directive';
 import { PermissionDirective } from './permission_directive';
 @NgModule({

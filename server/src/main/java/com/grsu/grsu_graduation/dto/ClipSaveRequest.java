@@ -6,8 +6,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-// 新增和编辑共用同一个请求体；本期只接受 YouTube 和 B 站外链。
-public class ClipRequest {
+// 新增和编辑共用同一个请求体；本期只接受YouTube和B站外链。
+public class ClipSaveRequest {
     private Long id;
 
     @NotBlank

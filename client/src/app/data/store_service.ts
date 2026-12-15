@@ -9,7 +9,7 @@ import { IStoreSub, StoreItem, StoreItemSaveData } from '../apis/store';
 // 密文由tool/protect.cjs生成，放在src/resources/data_store/，不提交仓库。
 const encoder = new TextEncoder();
 
-// 图片密文格式：[12字节IV][密文 ‖ 16字节GCM认证标签]
+// 图片密文格式：[12字节IV][密文‖16字节GCM认证标签]
 const PICTURE_IV_LEN = 12;
 const PICTURE_PREFIX = '/resources/pictures/store/';
 
@@ -22,7 +22,7 @@ function fromBase64(text: string): Uint8Array {
     return bytes;
 }
 
-// 派生一次就缓存住：1779张图不必重复digest + importKey
+// 派生一次就缓存住：1779张图不必重复digest+importKey
 let store_key: Promise<CryptoKey> | null = null;
 
 function getStoreKey(): Promise<CryptoKey> {
@@ -30,7 +30,7 @@ function getStoreKey(): Promise<CryptoKey> {
         if (!environment.storeKey) {
             return Promise.reject(new Error('environment.storeKey 缺失，无法派生解密密钥。多半是 dev server 还在用旧 bundle，重启 ng serve 即可。'));
         }
-        // TS 3.9的lib.dom把digest / importKey声明成PromiseLike而不是Promise，
+        // TS 3.9的lib.dom把digest/importKey声明成PromiseLike而不是Promise，
         // 包一层Promise.resolve才能得到真正的Promise
         store_key = Promise.resolve(crypto.subtle.digest('SHA-256', encoder.encode(environment.storeKey)))
             .then((digest) => {
@@ -62,8 +62,8 @@ async function decryptPicture(buffer: ArrayBuffer): Promise<Uint8Array> {
 }
 
 // 取数入口：按environment.hasBackend分叉。
-// false → 前端拉密文、解密、内存切片；true → 走ApiService请求后端。
-// 两条分支返回同构的Observable，组件只认getSubs / getData两个方法。
+// false→前端拉密文、解密、内存切片；true→走ApiService请求后端。
+// 两条分支返回同构的Observable，组件只认getSubs/getData两个方法。
 @Injectable({
     providedIn: 'root'
 })
@@ -216,10 +216,10 @@ export class StoreService {
         return result;
     }
 
-    // 拉图片密文 → 解密 → Blob。同一张图只解密一次，返回的是同一个Blob对象。
-    // 这里**不** createObjectURL：blob URL是一次性的，谁用谁负责revoke（见ObfuscateSrcDirective）。
+    // 拉图片密文→解密→Blob。同一张图只解密一次，返回的是同一个Blob对象。
+    // 这里**不**createObjectURL：blob URL是一次性的，谁用谁负责revoke（见ObfuscateSrcDirective）。
     // 缓存Blob而不是URL，是因为revoke掉的URL不能复用，而切tab时
-    // dataList被整体替换 → *ngFor重建 <img> → 指令会重新绑定，届时需要一个新的URL。
+    // dataList被整体替换→*ngFor重建<img>→指令会重新绑定，届时需要一个新的URL。
     loadPicture(rel_path: string): Promise<Blob> {
         if (!this.picture_cache[rel_path]) {
             const request = fetch(PICTURE_PREFIX + rel_path).then((res) => {
