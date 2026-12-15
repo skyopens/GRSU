@@ -3,7 +3,7 @@ package com.grsu.grsu_graduation.dto;
 import java.util.List;
 
 /**
- * Paged response body, mapping one-to-one to IPage&lt;T&gt; in the frontend data/api_service.ts.
+ * 分页响应体：当前页条目items与匹配总数total，对应前端data/api_service.ts里的IPage&lt;T&gt;。
  */
 public class PageResponse<T> {
     private List<T> items;

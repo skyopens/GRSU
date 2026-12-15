@@ -1,8 +1,8 @@
 package com.grsu.grsu_graduation.dto;
 
 /**
- * Ciphertext envelope, mapping one-to-one to the input of decryptStore in the frontend store_service.ts.
- * The field names must stay iv / data, because the frontend decrypts with {iv, data} directly.
+ * 密文信封，与前端store_service.ts里decryptStore的入参一一对应。
+ * 字段名必须保持iv和data，前端按这两个字段直接解密。
  */
 public class EncryptedPayload {
     private String iv;

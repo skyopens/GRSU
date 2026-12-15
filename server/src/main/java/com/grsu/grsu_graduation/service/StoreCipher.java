@@ -15,10 +15,10 @@ import java.security.SecureRandom;
 import java.util.Base64;
 
 /**
- * Encryption/decryption and picture renaming for the store. The parameters must match client/tool/protect.cjs exactly:
- *   key       = sha256(storeKey), 32 bytes, used directly as the raw AES-256 key
- *   text      = AES-256-GCM, random 12-byte IV, 16-byte auth tag at the end of the ciphertext, standard base64
- *   file name = first 16 chars of sha256hex(storeSalt + "store/" + original relative path) + original extension
+ * 商城数据的加解密和图片重命名，参数必须与client/tool/protect.cjs完全一致：
+ *   密钥：sha256(storeKey)，32字节，直接作为AES-256原始密钥
+ *   文本：AES-256-GCM，随机12字节IV，密文末尾附16字节认证标签，标准base64编码
+ *   文件名：sha256hex(storeSalt+"store/"+原始相对路径)的前16个十六进制字符加原扩展名
  */
 @Component
 public class StoreCipher {
@@ -36,8 +36,7 @@ public class StoreCipher {
     }
 
     /**
-     * Plaintext -> {iv, data}. The format matches the ciphertext files produced by protect.cjs,
-     * so the frontend decryptStore needs no change at all.
+     * 明文加密成{iv,data}信封，格式与protect.cjs生成的密文一致，前端decryptStore无需改动。
      */
     public EncryptedPayload encrypt(String plain) {
         byte[] iv = new byte[IV_LEN];
@@ -46,7 +45,7 @@ public class StoreCipher {
         try {
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, iv));
-            // doFinal already appends the 16-byte GCM auth tag, which is exactly what Web Crypto expects on decrypt
+            // doFinal已经把16字节GCM认证标签附在密文末尾，正好符合Web Crypto解密时的格式要求
             byte[] body = cipher.doFinal(plain.getBytes(StandardCharsets.UTF_8));
             return new EncryptedPayload(base64(iv), base64(body));
         } catch (GeneralSecurityException ex) {
@@ -55,8 +54,8 @@ public class StoreCipher {
     }
 
     /**
-     * Picture bytes -> [12-byte IV][ciphertext and 16-byte GCM tag], the raw layout protect.cjs writes.
-     * The text method above returns a base64 envelope, so uploaded pictures need this separate one.
+     * 图片字节加密成[12字节IV][密文+16字节GCM标签]，与protect.cjs写出的二进制布局一致。
+     * 上面的文本方法返回base64信封，上传图片需要单独走这个方法。
      */
     public byte[] encryptBytes(byte[] plain) {
         byte[] iv = new byte[IV_LEN];
@@ -76,9 +75,9 @@ public class StoreCipher {
     }
 
     /**
-     * Original relative path -> hashed name. Same rule as hashName in protect.cjs:
-     * the input is salt + "store/" + relative path, take the first 16 hex chars of sha256, keep the extension.
-     * For example pet/skill/1.png -> pet/skill/ee6eded97ca6165b.png
+     * 原始相对路径转公开文件名，规则与protect.cjs里的hashName一致：
+     * 对salt+"store/"+相对路径取sha256，保留目录和扩展名，文件名取前16个十六进制字符。
+     * 例如pet/skill/1.png变成pet/skill/ee6eded97ca6165b.png。
      */
     public String hashPicture(String relPath) {
         String hashed = hex(sha256(salt + PICTURE_PREFIX + relPath)).substring(0, 16);

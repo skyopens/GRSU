@@ -20,10 +20,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Seeds the plaintext JSON under client/data_raw/data_store/*.json into SQLite on startup.
- * Runs only when store_sub is empty, so restarting never inserts duplicates.
- * payload holds the original JSON text, and picture keeps the original relative path
- * (the hashed name is computed by the API layer).
+ * 启动时把client/data_raw/data_store/*.json的明文数据导入SQLite。
+ * 仅当store_sub为空时执行，重启不会重复插入。
+ * payload保存原始JSON文本，picture保留原始相对路径，哈希文件名由API层计算。
  */
 @Component
 public class StoreSeedRunner implements CommandLineRunner {
@@ -89,7 +88,7 @@ public class StoreSeedRunner implements CommandLineRunner {
         }
     }
 
-    // Keep only title; the key lives in the sub_key column and the API layer appends an empty data array.
+    // payload只保留title；key单独存sub_key列，data空数组由API层返回时补上。
     private String subPayload(JsonNode sub) {
         ObjectNode node = JsonNodeFactory.instance.objectNode();
         node.set("title", sub.get("title"));

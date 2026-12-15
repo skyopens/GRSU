@@ -8,14 +8,14 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
-// name and price are inside the payload JSON, so json_extract is the only way to filter or sort on them.
+// name和price都在payload JSON里，只能靠json_extract筛选和排序。
 public interface StoreItemRepository extends JpaRepository<StoreItem, Long> {
     String FILTER = " FROM store_item WHERE sub_id = :subId AND is_deleted = FALSE"
         + " AND json_extract(payload, :namePath) LIKE :keyword ESCAPE '\\'";
 
     Optional<StoreItem> findByIdAndIsDeletedFalse(Long id);
 
-    // Deleted rows also occupy their old sort positions, so a replacement must not reuse them.
+    // 软删除的行仍占着原sort_order，新增时不能复用这些序号，所以这里不过滤is_deleted。
     Optional<StoreItem> findTopBySubIdOrderBySortOrderDesc(Long subId);
 
     @Query(value = "SELECT *" + FILTER + " ORDER BY sort_order ASC" + " LIMIT :size OFFSET :offset", nativeQuery = true)
@@ -69,7 +69,7 @@ public interface StoreItemRepository extends JpaRepository<StoreItem, Long> {
         @Param("offset") int offset
     );
 
-    // the total is the number of matches, not the number of rows in the category
+    // total是命中筛选条件的条数，不是分类下的总行数。
     @Query(value = "SELECT COUNT(*)" + FILTER, nativeQuery = true)
     long countPage(@Param("subId") Long subId, @Param("namePath") String namePath, @Param("keyword") String keyword);
 }

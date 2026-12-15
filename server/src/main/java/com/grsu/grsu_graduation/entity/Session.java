@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/** A login session containing the token hash, user id and expiry time. */
+/** 登录会话：保存令牌的SHA-256摘要、用户id和过期时间，不保存原始令牌。 */
 @Entity
 @Table(name = "session")
 public class Session {

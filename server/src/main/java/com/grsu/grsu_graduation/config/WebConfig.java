@@ -29,8 +29,7 @@ public class WebConfig implements WebMvcConfigurer {
     /** 将/resources映射到前端资源目录，使运行时上传的图片无需重新打包即可访问。 */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // registry.addResourceHandler("/resources/pictures/store/uploads/**")
-        //     .addResourceLocations("file:../client/src/resources/pictures/store/uploads/");
+        // 上传目录已由下面的/resources/**统一映射，不再单独注册。
         registry.addResourceHandler("/resources/**")
             .addResourceLocations("file:../client/src/resources/");
     }

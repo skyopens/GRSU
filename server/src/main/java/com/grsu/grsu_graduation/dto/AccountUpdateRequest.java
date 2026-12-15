@@ -3,13 +3,13 @@ package com.grsu.grsu_graduation.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-// Updates the nickname and password together in one request.
+// 一次请求同时提交昵称和密码修改。
 public class AccountUpdateRequest {
     @NotBlank
     @Size(max = 64)
     private String displayName;
 
-    // An empty password means the nickname is the only field being changed.
+    // 密码留空表示只改昵称，不校验也不更新密码。
     private String currentPassword;
 
     private String password;

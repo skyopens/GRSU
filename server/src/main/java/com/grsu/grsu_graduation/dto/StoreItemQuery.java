@@ -1,10 +1,10 @@
 package com.grsu.grsu_graduation.dto;
 
 /**
- * Query parameters for the store item list.
- * Spring binds ?tab=&sub=&pageSize=&currentPage=&search=&orderBy=&lang= onto this object automatically,
- * which is the same shape as the queries passed by getData in the frontend apis/store.ts.
- * search / orderBy / lang are optional: the defaults below mean "no filter, default order, Chinese".
+ * 商城道具列表的查询参数。
+ * Spring自动把?tab=&sub=&pageSize=&currentPage=&search=&orderBy=&lang=绑定到本对象，
+ * 字段与前端apis/store.ts里getData传入的查询参数一致。
+ * search、orderBy、lang可省略，默认分别是不筛选、默认排序、中文。
  */
 public class StoreItemQuery {
     private String tab;

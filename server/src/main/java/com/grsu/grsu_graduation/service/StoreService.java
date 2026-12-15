@@ -25,7 +25,7 @@ import java.util.Base64;
 import java.util.HexFormat;
 import java.util.List;
 
-// Assembles encrypted reads and persists management writes without changing the public item JSON shape.
+// 组装加密后的读取响应并持久化管理端写操作，对外道具JSON结构保持不变。
 @Service
 public class StoreService {
     private static final int PICTURE_MAX_BYTES = 102400;
@@ -45,8 +45,7 @@ public class StoreService {
     }
 
     /**
-     * List of second-level categories. The payload holds only the title, so the key is taken from the
-     * sub_key column and an empty data array is appended to match the frontend IStoreSub shape.
+     * 二级分类列表：payload只有title，key从sub_key列取，并补一个空的data数组以对齐前端IStoreSub结构。
      */
     public EncryptedPayload encryptSubs(List<StoreSub> subs) {
         ArrayNode array = JsonNodeFactory.instance.arrayNode();
@@ -62,10 +61,8 @@ public class StoreService {
     }
 
     /**
-     * One page of items: deserialize each row -> rewrite picture from the original path to the hashed name
-     * -> build {items, total} -> encrypt the whole thing.
-     * Deserializing instead of string-replacing keeps this independent of the payload text format,
-     * so a reformatted payload will not silently break it.
+     * 一页道具：逐行反序列化payload，把picture从原始路径改成哈希文件名，组装成{items,total}后整体加密。
+     * 先反序列化而不是直接替换字符串，这样不依赖payload的文本格式，重新格式化JSON也不会悄悄弄坏数据。
      */
     public EncryptedPayload encryptPage(List<StoreItem> items, long total) {
         List<JsonNode> nodes = new ArrayList<>(items.size());
@@ -152,7 +149,7 @@ public class StoreService {
         return result;
     }
 
-    // Store an encrypted upload under a content-derived original path, then apply the same public path hash as seeded images.
+    // 上传图片按内容SHA-256前16位生成uploads/下的原始路径，加密落盘到哈希后的公开路径，payload里存原始路径。
     private String savePicture(String dataUrl) {
         String result = null;
         int comma = dataUrl.indexOf(',');

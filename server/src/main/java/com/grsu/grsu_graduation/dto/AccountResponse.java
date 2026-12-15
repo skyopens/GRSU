@@ -1,6 +1,6 @@
 package com.grsu.grsu_graduation.dto;
 
-// Public account fields returned to the current administrator.
+// 当前登录账号的公开资料，只含用户名和昵称。
 public class AccountResponse {
     private String username;
 

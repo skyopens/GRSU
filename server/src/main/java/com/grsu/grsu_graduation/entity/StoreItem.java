@@ -9,9 +9,9 @@ import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 
 /**
- * A store item. payload holds the raw JSON of a single item (picture / name / desc / amount / unit / price_*),
- * stored as plaintext; picture holds the original relative path (e.g. decoration/sugar_bubbles/1.png)
- * and is hashed with storeSalt when it goes out through the API.
+ * 商城道具。payload保存单条道具的明文JSON（picture/name/desc/amount/unit/price_*），
+ * 其中picture存原始相对路径（如decoration/sugar_bubbles/1.png），
+ * 通过API返回时才用storeSalt哈希成公开文件名。
  */
 @Entity
 @Table(name = "store_item", indexes = {

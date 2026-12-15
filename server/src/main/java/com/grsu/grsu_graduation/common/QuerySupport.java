@@ -18,7 +18,7 @@ public final class QuerySupport {
         return result;
     }
 
-    // An empty search term becomes '%%', which matches everything. Backslash, percent and underscore are escaped first.
+    // 空关键词转成%%匹配全部；反斜杠、百分号和下划线先转义，避免被当成通配符。
     public static String likeKeyword(String search) {
         String keyword = search == null ? "" : search.trim();
         String result = "";

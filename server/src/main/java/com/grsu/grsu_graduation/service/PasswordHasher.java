@@ -10,7 +10,7 @@ import java.security.SecureRandom;
 import java.security.spec.InvalidKeySpecException;
 import java.util.HexFormat;
 
-/** PBKDF2-HMAC-SHA256 password hashing with a random salt for each password. */
+/** 密码哈希工具：每个密码用独立随机盐迭代210000次，存成pbkdf2-sha256$次数$盐$摘要。 */
 @Component
 public class PasswordHasher {
     public static final int ITERATIONS = 210_000;
@@ -19,7 +19,7 @@ public class PasswordHasher {
 
     private final SecureRandom random = new SecureRandom();
 
-    /** Hashes a plaintext password with a new random salt. */
+    /** 用新的随机盐计算明文密码的哈希。 */
     public String hash(String password) {
         byte[] salt = new byte[SALT_BYTES];
         random.nextBytes(salt);
@@ -27,7 +27,7 @@ public class PasswordHasher {
         return "pbkdf2-sha256$" + ITERATIONS + "$" + HexFormat.of().formatHex(salt) + "$" + HexFormat.of().formatHex(hash);
     }
 
-    /** Checks a plaintext password against the stored hash. */
+    /** 校验明文密码与已存哈希是否匹配，格式不对或解析失败一律返回false。 */
     public boolean verify(String password, String stored) {
         boolean result = false;
         if (stored != null) {

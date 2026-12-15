@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 
 import java.time.LocalDateTime;
 
-/** Successful login response returned to the client. */
+/** 登录成功返回给客户端的会话信息：令牌、昵称、账号类型和过期时间。 */
 public class LoginResponse {
     private String token;
 

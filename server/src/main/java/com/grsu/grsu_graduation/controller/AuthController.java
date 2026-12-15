@@ -57,7 +57,7 @@ public class AuthController {
         return ResponseEntity.ok(new ApisResponse<>(StatusCode.OKAY, result));
     }
 
-    // Returns the current administrator; the interceptor allows GET requests, so the session is checked here.
+    // 返回当前登录账号；拦截器不拦GET，会话在这里手动校验。
     @GetMapping("/account")
     public ResponseEntity<ApisResponse<Object>> getAccount(
         @RequestHeader(value = "Authorization", required = false) String authorization

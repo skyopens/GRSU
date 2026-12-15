@@ -7,7 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** A portal account; type 0 is the administrator. */
+/** 后台账号；type为0是owner（超级管理员），1是user（普通管理员）。 */
 @Entity
 @Table(name = "user")
 public class User {
