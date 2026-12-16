@@ -5,7 +5,7 @@
         "ng": "ng",
         "dev": "npm run protect && ng serve",
         "protect": "node tool/protect.cjs",
-        "build": "ng build",
+        "build": "ng build --prod",
         "build:protected": "npm run protect && ng build --prod",
         "lint": "ng lint",
         "lint_fast": "node tool/tslint_rules/lint_fast.cjs",

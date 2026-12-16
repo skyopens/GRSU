@@ -10,6 +10,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
     private static final String[] ALLOWED_METHODS = {"GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS"};
+    private static final String[] ALLOWED_SRCS = {"http://localhost:7070", "https://aesthetic-mousse-77d3c2.netlify.app"};
 
     private final AuthInterceptor authInterceptor;
 
@@ -19,11 +20,11 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/apis/store/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
-        registry.addMapping("/apis/clips").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
-        registry.addMapping("/apis/memories").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
-        registry.addMapping("/apis/users").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
-        registry.addMapping("/apis/auth/**").allowedOrigins("*").allowedMethods(ALLOWED_METHODS);
+        registry.addMapping("/apis/store/**").allowedOrigins(ALLOWED_SRCS).allowedMethods(ALLOWED_METHODS);
+        registry.addMapping("/apis/clips").allowedOrigins(ALLOWED_SRCS).allowedMethods(ALLOWED_METHODS);
+        registry.addMapping("/apis/memories").allowedOrigins(ALLOWED_SRCS).allowedMethods(ALLOWED_METHODS);
+        registry.addMapping("/apis/users").allowedOrigins(ALLOWED_SRCS).allowedMethods(ALLOWED_METHODS);
+        registry.addMapping("/apis/auth/**").allowedOrigins(ALLOWED_SRCS).allowedMethods(ALLOWED_METHODS);
     }
 
     /** 将/resources映射到前端资源目录，使运行时上传的图片无需重新打包即可访问。 */

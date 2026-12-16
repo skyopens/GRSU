@@ -16,7 +16,7 @@ export const MENU_DATA: IMenuItem[] = [{
     icon: 'iconsminds-air-balloon-1',
     label: 'menu.perface',
     to: `${adminRoot}/vien`,
-    roles: [UserRole.Owner, UserRole.User]
+    // roles: [UserRole.Owner, UserRole.User]
 }, {
     icon: 'simple-icon-eyeglass',
     label: 'menu.second-menu',
@@ -35,7 +35,6 @@ export const MENU_DATA: IMenuItem[] = [{
     icon: 'iconsminds-clothing-store',
     label: 'menu.store-menu',
     to: `${adminRoot}/store`,
-    // roles: [UserRole.User],
     subs: [{
         icon: 'simple-icon-organization',
         label: 'menu.store.function',
